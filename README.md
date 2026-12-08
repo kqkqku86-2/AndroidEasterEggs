@@ -7,7 +7,7 @@
 **[English](./README.md) • [Indonesia](./README_id.md)**
 
 
-[![Hits](https://hits.sh/github.com/kqkqku86-2/AndroidEasterEggs.svg?style=for-the-badge&label=Page%20Views)](https://hits.sh/github.com/kqkqku86-a11y/AndroidEasterEggs/)
+[![Hits](https://hits.sh/github.com/kqkqku86-2/AndroidEasterEggs.svg?style=for-the-badge&label=Page%20Views)](https://hits.sh/github.com/kqkqku86-2/AndroidEasterEggs/)
 ![Downloads](https://img.shields.io/github/downloads/kqkqku86-2/AndroidEasterEggs/v4.4.5-alpha-fork/total.svg?style=for-the-badge&label=downloads)
 ![GitHub Repo Stars](https://img.shields.io/github/stars/kqkqku86-2/AndroidEasterEggs?style=for-the-badge)
 </br>
