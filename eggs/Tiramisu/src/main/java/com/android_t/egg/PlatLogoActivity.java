@@ -77,53 +77,213 @@ public class PlatLogoActivity extends Activity {
 
     private static final String S_EGG_UNLOCK_SETTING = "t_egg_mode";
     private static final int REQ_STORAGE = 100;
+    private boolean mWaitingForAllFilesPermission = false;
 
     private SettableAnalogClock mClock;
     private ImageView mLogo;
     private BubblesDrawable mBg;
 
-//    @Override
-//    protected void onPause() {
-//        super.onPause();
-//    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mWaitingForAllFilesPermission
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && android.os.Environment.isExternalStorageManager()) {
+            mWaitingForAllFilesPermission = false;
+            recreate();
+        }
+    }
 
     @Override
-protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-    getWindow().setNavigationBarColor(0);
-    getWindow().setStatusBarColor(0);
-    getWindow().getDecorView().setSystemUiVisibility(
-        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-        | View.SYSTEM_UI_FLAG_FULLSCREEN
-        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        getWindow().setNavigationBarColor(0);
+        getWindow().setStatusBarColor(0);
+        getWindow().getDecorView().setSystemUiVisibility(
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+            | View.SYSTEM_UI_FLAG_FULLSCREEN
+            | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
 
-    final ActionBar ab = getActionBar();
-    if (ab != null) ab.hide();
+        final ActionBar ab = getActionBar();
+        if (ab != null) ab.hide();
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-    if (checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES)
-            != PackageManager.PERMISSION_GRANTED) {
-        requestPermissions(
-                new String[]{Manifest.permission.READ_MEDIA_IMAGES},
-                REQ_STORAGE
-        );
-        return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (!android.os.Environment.isExternalStorageManager()) {
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Easter Egg Permission")
+                        .setMessage("To access the Easter Egg wallpaper on Android 13+, you need to allow All Files Access permission. Don't worry, we don't take your data.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", (dialog, which) -> {
+                            mWaitingForAllFilesPermission = true;
+                            try {
+                                Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+                                intent.setData(Uri.fromParts("package", getPackageName(), null));
+                                startActivity(intent);
+                            } catch (Exception e) {
+                                Intent intent = new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                                startActivity(intent);
+                            }
+                        })
+                        .setNegativeButton("Back", (dialog, which) -> finish())
+                        .show();
+                return;
+            }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(
+                        new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
+                        REQ_STORAGE
+                );
+                return;
+            }
+        }
+
+        final FrameLayout layout = new FrameLayout(this);
+
+        mClock = new SettableAnalogClock(this);
+
+        final DisplayMetrics dm = getResources().getDisplayMetrics();
+        final float dp = dm.density;
+        final int minSide = Math.min(dm.widthPixels, dm.heightPixels);
+        final int widgetSize = (int) (minSide * 0.75);
+        final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(widgetSize, widgetSize);
+        lp.gravity = Gravity.CENTER;
+        layout.addView(mClock, lp);
+
+        mLogo = new ImageView(this);
+        mLogo.setVisibility(View.GONE);
+        mLogo.setImageResource(R.drawable.t_platlogo);
+        layout.addView(mLogo, lp);
+
+        mBg = new BubblesDrawable();
+        mBg.setLevel(0);
+        mBg.avoid = widgetSize / 2;
+        mBg.padding = 0.5f * dp;
+        mBg.minR = 1 * dp;
+
+        Drawable wallpaper = null;
+        try {
+            WallpaperManager wm = WallpaperManager.getInstance(this);
+            wallpaper = wm.getDrawable();
+        } catch (SecurityException e) {
+            Log.w(TAG, "Cannot access wallpaper drawable", e);
+        }
+
+        if (wallpaper != null) {
+            Drawable[] layers = new Drawable[]{
+                    wallpaper,
+                    mBg
+            };
+            LayerDrawable layerDrawable = new LayerDrawable(layers);
+            layout.setBackground(layerDrawable);
+        } else {
+            layout.setBackground(mBg);
+        }
+        layout.setOnLongClickListener(mBg);
+
+        setContentView(layout);
     }
-} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-    if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
-            != PackageManager.PERMISSION_GRANTED) {
 
-        requestPermissions(
-                new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
-                REQ_STORAGE
-        );
-        return;
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == REQ_STORAGE) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                recreate();
+            } else {
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Easter Egg Permission")
+                        .setMessage("To access the Easter Egg, you need to allow the Photos & Media permission. Don't worry, we don't take your data.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", (dialog, which) -> {
+                            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            intent.setData(Uri.fromParts("package", getPackageName(), null));
+                            startActivity(intent);
+                        })
+                        .setNegativeButton("Back", (dialog, which) -> finish())
+                        .show();
+            }
+        }
     }
-}
+
+
+        final FrameLayout layout = new FrameLayout(this);
+
+        mClock = new SettableAnalogClock(this);
+
+        final DisplayMetrics dm = getResources().getDisplayMetrics();
+        final float dp = dm.density;
+        final int minSide = Math.min(dm.widthPixels, dm.heightPixels);
+        final int widgetSize = (int) (minSide * 0.75);
+        final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(widgetSize, widgetSize);
+        lp.gravity = Gravity.CENTER;
+        layout.addView(mClock, lp);
+
+        mLogo = new ImageView(this);
+        mLogo.setVisibility(View.GONE);
+        mLogo.setImageResource(R.drawable.t_platlogo);
+        layout.addView(mLogo, lp);
+
+        mBg = new BubblesDrawable();
+        mBg.setLevel(0);
+        mBg.avoid = widgetSize / 2;
+        mBg.padding = 0.5f * dp;
+        mBg.minR = 1 * dp;
+
+        Drawable wallpaper = null;
+        try {
+            WallpaperManager wm = WallpaperManager.getInstance(this);
+            wallpaper = wm.getDrawable();
+        } catch (SecurityException e) {
+            Log.w(TAG, "Cannot access wallpaper drawable", e);
+        }
+
+        if (wallpaper != null) {
+            Drawable[] layers = new Drawable[]{
+                    wallpaper,
+                    mBg
+            };
+            LayerDrawable layerDrawable = new LayerDrawable(layers);
+            layout.setBackground(layerDrawable);
+        } else {
+            layout.setBackground(mBg);
+        }
+        layout.setOnLongClickListener(mBg);
+
+        setContentView(layout);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == REQ_STORAGE) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                recreate();
+            } else {
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Easter Egg Permission")
+                        .setMessage("To access the Easter Egg, you need to allow the Photos & Media permission. Don't worry, we don't take your data.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", (dialog, which) -> {
+                            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            intent.setData(Uri.fromParts("package", getPackageName(), null));
+                            startActivity(intent);
+                        })
+                        .setNegativeButton("Back", (dialog, which) -> finish())
+                        .show();
+            }
+        }
+    }
+
 
     final FrameLayout layout = new FrameLayout(this);
 
