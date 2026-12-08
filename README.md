@@ -28,7 +28,7 @@ This project contains the complete code for all Android Easter eggs, aiming to o
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/kqkqku86-2/AndroidEasterEggs?logo=github&label=release-fork&style=for-the-badge)](https://github.com/kqkqku86-2/AndroidEasterEggs/releases/latest)
 [![GitHub release (includes prereleases)](https://img.shields.io/github/v/release/kqkqku86-2/AndroidEasterEggs?logo=github&label=Beta-fork&include_prereleases&style=for-the-badge)](https://github.com/kqkqku86-2/AndroidEasterEggs/releases)
 
-[Or debug version here](https://github.com/kqkqku86-2/AndroidEasterEggs/actions/workflows/artifact.yml)
+[Or debug version here](https://nightly.link/kqkqku86-2/AndroidEasterEggs/workflows/artifact/main/build-outputs?preview)
 </div>
 
 * **Play Store** uses [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756). This will cause app updates from other sources to fail. You will need to uninstall the Play Store version and install the other source's version to update from another source and vice versa.
