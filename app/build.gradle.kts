@@ -1,12 +1,13 @@
-@file:Suppress("UnstableApiUsage")
+@file:Suppress("UnstableApiUsage", "AvoidDuplicateDependencies")
 
+import com.android.build.api.variant.HostTestBuilder
 import com.dede.android_eggs.dls.marketImplementation
 
 plugins {
     id("easter.eggs.app")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.aboutlibraries)
-    alias(libs.plugins.stability.analyzer)
+    alias(libs.plugins.androidx.baselineprofile)
 }
 
 android {
@@ -20,14 +21,14 @@ android {
             "in-rID", "hr-rHR", "la-rLA", "el-rGR", "no-rNO",
             "ja-rJP", "ko-rKR", "vi-rVN", "th-rTH", "fil-rPH", "lo-rLA",
             "ar-rSA", "cs-rCZ", "ta-rIN", "ro-rRO", "sv-rSE", "my-rMM",
-            "bn-rBD", "sq"
+            "bn-rBD", "sq", "bg-rBG", "fa",
         )
     }
 
     defaultConfig {
         applicationId = "com.dede.android_eggs"
-        versionCode = 75
-        versionName = "4.4.5-alpha-fork"
+        versionCode = 86
+        versionName = "5.8.2-alpha-fork"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         base.archivesName.set("easter_eggs_${versionName}_${versionCode}")
@@ -46,13 +47,9 @@ android {
             dimension = "app"
         }
 
-        create("alpha") {
-            dimension = "track"
-            versionNameSuffix = "-alpha"
-        }
         create("beta") {
             dimension = "track"
-            versionNameSuffix = "-beta01"
+            versionNameSuffix = "-beta"
         }
         create("product") {
             dimension = "track"
@@ -62,7 +59,7 @@ android {
     with(androidComponents) {
         onVariants(selector().withBuildType("release")) { variant ->
             with(variant.packaging.resources.excludes) {
-                // keep compose ui version for layout inspector
+                // Keep compose ui version for layout inspector on debug
                 // https://issuetracker.google.com/issues/246355403
                 add("META-INF/*.version")
             }
@@ -75,11 +72,31 @@ android {
             // Enable product only for market build
             variantBuilder.enable = track == "product"
         }
+
+        // The Baseline Profile plugin turns unit tests off on its nonMinified/benchmark variants,
+        // but AGP 9.5's Compose Preview task requires them on every variant. Registered after
+        // the plugin's own callback so that this one wins.
+        beforeVariants { variantBuilder ->
+            variantBuilder.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
+        }
     }
 
 }
 
+baselineProfile {
+    // The rules are class/method based, so one profile in src/main/generated/baselineProfiles
+    // serves every flavor; without this each variant gets its own copy in src/<variant>/.
+    mergeIntoMain = true
+    warnings {
+        // The disabled market + beta variants are intentional, see beforeVariants above.
+        disabledVariants = false
+    }
+}
+
 dependencies {
+    ksp(libs.kotlin.metadata.jvm)
+    implementation(libs.androidx.appfunctions)
+    ksp(libs.androidx.appfunctions.compiler)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core)
     implementation(libs.androidx.activity)
@@ -88,6 +105,7 @@ dependencies {
     implementation(libs.androidx.livedata)
     implementation(libs.androidx.startup)
     implementation(libs.androidx.splashscreen)
+    implementation(libs.androidx.dynamicanimation)
     implementation(libs.androidx.compose.activity)
     implementation(libs.androidx.compose.lifecycle)
     implementation(libs.androidx.compose.viewmodel)
@@ -95,20 +113,22 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.navigationevent.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.livedata)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
-    implementation(libs.androidx.compose.constraintlayout)
     implementation(libs.google.accompanist.drawablepainter)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.dionsegijn.konfetti)
     implementation(libs.squareup.okio)
-    implementation(libs.blurhash.android)
+    implementation(libs.blurhash)
     implementation(libs.squircle.shape)
+    implementation(libs.haze.blur)
+    implementation(libs.material.kolor.utilities)
     debugImplementation(libs.squareup.leakcanary)
     implementation(libs.ktor.core)
     implementation(libs.ktor.android)
@@ -120,23 +140,29 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:theme"))
     implementation(project(":core:icons"))
-    implementation(project(":core:settings"))
+    implementation(project(":core:icon-shape"))
+    implementation(project(":core:color-picker"))
+    implementation(project(":core:settings-state"))
+    implementation(project(":core:settings-ui"))
     implementation(project(":core:composable"))
     implementation(project(":core:shortcut"))
+    implementation(project(":core:egg-stats"))
     implementation(project(":core:activity-actions"))
     implementation(project(":core:resources"))
     implementation(project(":core:alterable-adaptive-icon"))
     implementation(project(":core:custom-tab-browser"))
+    implementation(project(":core:system-colors"))
+    implementation(project(":core:provider"))
 
     implementation(project(":feature:cat-editor"))
-    implementation(project(":feature:widget"))
+    implementation(project(":feature:analog-clock-widget"))
     implementation(project(":feature:neko-controls-widget"))
     implementation(project(":feature:crash"))
-    implementation(project(":feature:embedding-splits"))
     implementation(project(":feature:libraries-info"))
+    implementation(project(":feature:my-eggs"))
 
     implementation(project(":eggs:RocketLauncher"))
-    implementation(project(":eggs:AndroidNext"))
+    implementation(project(":eggs:CinnamonBun"))
     implementation(project(":eggs:Baklava"))
     implementation(project(":eggs:VanillaIceCream"))
     implementation(project(":eggs:UpsideDownCake"))
@@ -159,9 +185,12 @@ dependencies {
     marketImplementation(libs.google.play.review)
     marketImplementation(libs.google.play.update)
 
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
+
     testImplementation(libs.junit)
-    androidTestImplementation(libs.nanohttpd)
     androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.nanohttpd)
     androidTestImplementation(libs.bundles.android.test)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
