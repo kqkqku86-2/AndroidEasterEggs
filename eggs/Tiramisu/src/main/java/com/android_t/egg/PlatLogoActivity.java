@@ -58,7 +58,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import androidx.annotation.Nullable;
 
-import com.dede.basic.views.AnalogClock;
+import com.dede.android_eggs.analog_clock.AnalogClock;
 import com.dede.basic.DrawableKt;
 import com.dede.basic.SpUtils;
 
