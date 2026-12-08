@@ -3,8 +3,10 @@
 ![featureGraphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
 
 <div align="center">
+
 A continuation of:
-[Abandoned project](https://github.com/kqkqku86-a11y/AndroidEasterEggs)
+<a href="https://github.com/kqkqku86-a11y/AndroidEasterEggs">Abandoned project</a>
+
 
 **[English](./README.md) • [Indonesia](./README_id.md)**
 
