@@ -1,5 +1,7 @@
 package com.android_r.egg
 
+import com.dede.basic.provider.AndroidVersion
+
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
@@ -10,6 +12,7 @@ import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.ComponentProvider
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EasterEggProvider
+import com.dede.basic.provider.EggPrivacySpec
 import com.dede.basic.provider.TimelineEvent
 import com.dede.basic.provider.TimelineEvent.Companion.timelineEvent
 import dagger.Module
@@ -31,11 +34,21 @@ object AndroidREasterEgg : EasterEggProvider, ComponentProvider {
             iconRes = R.drawable.r_icon,
             nameRes = R.string.r_egg_name,
             nicknameRes = R.string.r_android_nickname,
-            apiLevel = Build.VERSION_CODES.R,
+            version = AndroidVersion.R,
             actionClass = PlatLogoActivity::class.java
         ) {
             override fun provideSnapshotProvider(): SnapshotProvider {
                 return SnapshotProvider()
+            }
+
+            override fun providePrivacySpec(): EggPrivacySpec {
+                return EggPrivacySpec(
+                    consentPolicy = EggPrivacySpec.ConsentPolicy.NONE,
+                    runtimePermissions = listOf(
+                        EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS,
+                        EggPrivacySpec.PermissionSpec.WRITE_EXTERNAL_STORAGE_LEGACY,
+                    ),
+                )
             }
         }
     }
@@ -46,7 +59,7 @@ object AndroidREasterEgg : EasterEggProvider, ComponentProvider {
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
             timelineEvent(
-                Build.VERSION_CODES.R,
+                AndroidVersion.R,
                 "R.\nReleased publicly as Android 11 in September 2020."
             )
         )
@@ -60,7 +73,7 @@ object AndroidREasterEgg : EasterEggProvider, ComponentProvider {
             iconRes = R.drawable.r_ic_fullcat_icon,
             nameRes = R.string.r_egg_name,
             nicknameRes = R.string.r_android_nickname,
-            apiLevel = Build.VERSION_CODES.R
+            version = AndroidVersion.R
         ) {
             @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.R)
             override fun isSupported(): Boolean {

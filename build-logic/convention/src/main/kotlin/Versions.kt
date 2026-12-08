@@ -5,18 +5,18 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 object Versions {
 
     val compileSdk: CompileSdkSpec.() -> Unit = {
-        version = release(36) {
-            minorApiLevel = 1
+        version = release(37) {
+            minorApiLevel = 2
         }
     }
 
-    const val BUILD_TOOLS = "36.1.0"
+    const val BUILD_TOOLS = "37.0.0"
 
     val targetSdk: TargetSdkSpec.() -> Unit = {
-        version = release(36)
+        version = release(37)
     }
 
-    const val MIN_SDK = 23
+    const val MIN_SDK = 24
 
     val JAVA_VERSION: JavaLanguageVersion = JavaLanguageVersion.of(17)
 

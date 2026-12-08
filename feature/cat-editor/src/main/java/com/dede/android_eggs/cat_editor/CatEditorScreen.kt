@@ -1,80 +1,18 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
-
 package com.dede.android_eggs.cat_editor
 
-import android.app.Activity
-import android.content.Intent
-import android.graphics.Bitmap
-import android.net.Uri
 import android.util.Log
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.CenterFocusWeak
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Draw
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Flip
-import androidx.compose.material.icons.rounded.GridOff
-import androidx.compose.material.icons.rounded.GridOn
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.ZoomIn
-import androidx.compose.material.icons.rounded.ZoomOut
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults.cardColors
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults.rememberTooltipPositionProvider
-import androidx.compose.material3.rememberTooltipState
-import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,52 +23,59 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
 import androidx.navigation3.runtime.NavKey
-import com.dede.android_eggs.cat_editor.CaptureControllerDelegate.Companion.rememberCaptureControllerDelegate
-import com.dede.android_eggs.cat_editor.CatEditorRecords.Companion.rememberCatEditorRecords
+import com.dede.android_eggs.cat_editor.editor.CatEditor
+import com.dede.android_eggs.cat_editor.editor.CatEditorController
+import com.dede.android_eggs.cat_editor.editor.CatEditorRecords
+import com.dede.android_eggs.cat_editor.editor.CatEditorRecords.Companion.rememberCatEditorRecords
+import com.dede.android_eggs.cat_editor.editor.rememberCatEditorController
+import com.dede.android_eggs.cat_editor.gallery.CatGalleryResult
+import com.dede.android_eggs.cat_editor.model.CatParts
+import com.dede.android_eggs.cat_editor.ui.CatEditorFloatingToolbar
+import com.dede.android_eggs.cat_editor.ui.CatSeedInputDialog
+import com.dede.android_eggs.cat_editor.ui.CatSvgCodeDialog
+import com.dede.android_eggs.cat_editor.ui.ZoomHapticFeedback
+import com.dede.android_eggs.cat_editor.ui.ZoomValuePopup
+import com.dede.android_eggs.cat_editor.util.CaptureControllerDelegate.Companion.rememberCaptureControllerDelegate
+import com.dede.android_eggs.cat_editor.util.Utilities
+import com.dede.android_eggs.cat_editor.util.rememberPrintCatAction
+import com.dede.android_eggs.cat_editor.util.rememberSaveCatAction
+import com.dede.android_eggs.color_picker.ColorPickerDialog
+import com.dede.android_eggs.color_picker.ColorPickerUtilities
+import com.dede.android_eggs.composable.appbar.HazeScaffold
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
-import com.dede.android_eggs.ui.composes.icons.rounded.Cat
-import com.dede.android_eggs.views.settings.compose.basic.rememberPrefBoolState
+import com.dede.android_eggs.navigation.ResultEffect
 import com.dede.basic.copy
-import com.dede.basic.toast
 import com.dede.basic.trimZeroAndDot
-import com.dede.basic.utils.ShareCatUtils
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import androidx.appcompat.R as AppCompatR
+import javax.inject.Inject
 import com.dede.android_eggs.resources.R as StringR
 
 @Module
 @InstallIn(SingletonComponent::class)
 object CatEditorScreen : EasterEggsDestination, EasterEggsDestination.Provider {
-    override val route: NavKey = EasterEggsDestination.CatEditor
+    override val route: NavKey = EasterEggsDestination.CatEditor()
 
     @Composable
-    override fun Content() {
-        CatEditorScreen()
+    override fun Content(route: NavKey) {
+        val editorRoute = route as? EasterEggsDestination.CatEditor
+        CatEditorScreen(
+            initialSeed = editorRoute?.seed,
+            initialFavoriteId = editorRoute?.favoriteId,
+        )
     }
 
     @IntoSet
@@ -138,18 +83,46 @@ object CatEditorScreen : EasterEggsDestination, EasterEggsDestination.Provider {
     override fun provider(): EasterEggsDestination = this
 }
 
+@HiltViewModel
+internal class CatEditorViewModel @Inject constructor(
+    private val catRepository: CatRepository,
+) : ViewModel() {
+
+    suspend fun remember(seed: Long, colors: List<Color>? = null) {
+        catRepository.remember(seed, colors)
+    }
+
+    suspend fun forget(seed: Long, colors: List<Color>? = null) {
+        catRepository.forget(seed, colors)
+    }
+
+    suspend fun isFavorite(seed: Long, colors: List<Color>): Boolean {
+        return catRepository.isFavorite(seed, colors)
+    }
+
+    suspend fun getCatById(id: Long): Cat? {
+        return catRepository.getCatById(id)
+    }
+}
+
 @Composable
-fun CatEditorScreen() {
+internal fun CatEditorScreen(
+    initialSeed: Long? = null,
+    initialFavoriteId: Long? = null,
+    viewModel: CatEditorViewModel = hiltViewModel(),
+) {
     val captureController = rememberCaptureControllerDelegate()
 
     val navigator = LocalNavigator.current
     val context = LocalContext.current
 
-    val catSeedState = rememberSaveable { mutableLongStateOf(Utilities.randomSeed()) }
+    val catSeedState = rememberSaveable {
+        mutableLongStateOf(initialSeed ?: Utilities.randomSeed())
+    }
     var catSeed by catSeedState
     val catName = stringResource(R.string.default_cat_name, catSeed)// full seed name
 
-    val colorPaletteState = rememberSaveable { mutableStateOf(false) }
+    var colorPaletteVisible by rememberSaveable { mutableStateOf(false) }
 
     val catEditorRecords = rememberCatEditorRecords(firstRecord = CatEditorRecords.seed(catSeed))
     // split with cat seed
@@ -159,29 +132,16 @@ fun CatEditorScreen() {
         snapshotFlow { catEditorController.selectPart }
             .distinctUntilChanged()
             .collect { part ->
-                colorPaletteState.value = part != CatEditorController.UNSELECTED_PART
+                colorPaletteVisible = part != CatEditorController.UNSELECTED_PART
             }
     }
 
-    var moreOptionsPopVisible by remember { mutableStateOf(false) }
-    val inputSeedDialogState = remember { mutableStateOf(false) }
+    var inputSeedDialogVisible by remember { mutableStateOf(false) }
 
-    val rememberCatsDialogState = rememberSaveable { mutableStateOf(false) }
     var isRememberCat by remember { mutableStateOf(false) }
     var isRememberCatProcessing by remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
-
-    LaunchedEffect(catSeed, catEditorController.colorListVersion, rememberCatsDialogState.value) {
-        if (rememberCatsDialogState.value) {
-            return@LaunchedEffect
-        }
-        isRememberCatProcessing = true
-        launch {
-            isRememberCat = CatRememberDataStore.isFavorite(catSeed, catEditorController.colorList)
-            isRememberCatProcessing = false
-        }
-    }
 
     fun updateCatSeed(seed: Long, colors: List<Color>? = null) {
         catSeed = seed
@@ -194,265 +154,62 @@ fun CatEditorScreen() {
         }
     }
 
-    val catSvgDialogState = remember { mutableStateOf(false) }
+    var favoriteApplied by rememberSaveable(initialFavoriteId) { mutableStateOf(false) }
+    LaunchedEffect(initialFavoriteId) {
+        if (initialFavoriteId != null && !favoriteApplied) {
+            favoriteApplied = true
+            val favoriteCat = viewModel.getCatById(initialFavoriteId)
+            if (favoriteCat != null) {
+                catSeed = favoriteCat.seed
+                catEditorController.updateColors(favoriteCat.colors)
+            }
+        }
+    }
+
+    ResultEffect<CatGalleryResult>(CatGalleryResult.RESULT_KEY) { result ->
+        val favoriteId = result.favoriteId
+        if (favoriteId != null) {
+            val favoriteCat = viewModel.getCatById(favoriteId)
+            if (favoriteCat != null) {
+                updateCatSeed(favoriteCat.seed, favoriteCat.colors)
+            } else {
+                updateCatSeed(result.seed)
+            }
+        } else {
+            updateCatSeed(result.seed)
+        }
+    }
+
+    LaunchedEffect(catSeed, catEditorController.colorListVersion) {
+        isRememberCatProcessing = true
+        try {
+            isRememberCat = viewModel.isFavorite(catSeed, catEditorController.colorList)
+        } finally {
+            isRememberCatProcessing = false
+        }
+    }
+
+    var catSvgDialogVisible by remember { mutableStateOf(false) }
     var catSvgText by remember { mutableStateOf("") }
 
-    val goBackButton: @Composable () -> Unit = {
-        IconButton(
-            onClick = {
-                CatEditorRecords.restoreRecord(
-                    catEditorRecords.goBack(),
-                    catEditorController,
-                    catSeedState
-                )
-            },
-            enabled = catEditorRecords.canGoBack()
-        ) {
-            Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
-        }
-    }
-    val goNextButton: @Composable () -> Unit = {
-        IconButton(
-            onClick = {
-                CatEditorRecords.restoreRecord(
-                    catEditorRecords.goNext(),
-                    catEditorController,
-                    catSeedState
-                )
-            },
-            enabled = catEditorRecords.canGoNext()
-        ) {
-            Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
-        }
-    }
-    val paletteButton: @Composable () -> Unit = {
-        IconButton(
-            onClick = { colorPaletteState.value = true },
-            enabled = catEditorController.hasSelectedPart
-        ) {
-            Icon(imageVector = Icons.Rounded.Palette, contentDescription = null)
-        }
-    }
-    val gridButton: @Composable () -> Unit = {
-        IconButton(
-            onClick = { catEditorController.isGridVisible = !catEditorController.isGridVisible }
-        ) {
-            Crossfade(catEditorController.isGridVisible) {
-                if (it) {
-                    Icon(imageVector = Icons.Rounded.GridOff, contentDescription = null)
-                } else {
-                    Icon(imageVector = Icons.Rounded.GridOn, contentDescription = null)
-                }
-            }
-        }
-    }
-    val mirrorButton: @Composable () -> Unit = {
-        IconButton(onClick = {
-            catEditorController.resetGraphicsLayer()
-            catEditorController.isMirrorMode = !catEditorController.isMirrorMode
-        }) {
-            val rotationY by animateFloatAsState(if (catEditorController.isMirrorMode) 180f else 0f)
-            Icon(
-                modifier = Modifier.graphicsLayer {
-                    this.rotationY = rotationY
-                },
-                imageVector = Icons.Rounded.Flip,
-                contentDescription = null
-            )
-        }
-    }
-    val zoomIn: @Composable () -> Unit = {
-        IconButton(
-            onClick = { catEditorController.zoom *= S_STEP },
-            enabled = catEditorController.zoom < S_MAX
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.ZoomIn,
-                contentDescription = null
-            )
-        }
-    }
-    val zoomOut: @Composable () -> Unit = {
-        IconButton(
-            onClick = { catEditorController.zoom /= S_STEP },
-            enabled = catEditorController.zoom > S_MIN
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.ZoomOut,
-                contentDescription = null
-            )
-        }
-    }
-    val resetGraphicsLayer: @Composable () -> Unit = {
-        IconButton(
-            onClick = { catEditorController.resetGraphicsLayer() },
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.CenterFocusWeak,
-                contentDescription = null
-            )
-        }
-    }
-    val saveButton: @Composable () -> Unit = {
-        SaveCatButton(
-            catName = catName,
-            captureController = captureController,
-        )
-    }
-    val shareButton: @Composable () -> Unit = {
-        SaveCatButton(
-            imageVector = Icons.Rounded.Share,
-            catName = catName,
-            captureController = captureController,
-            onCatSaved = { _, uri, catName ->
-                if (uri != null) {
-                    ShareCatUtils.shareCatOnly(context, uri, catName)
-                }
-            }
-        )
-    }
-    val copyButton: @Composable () -> Unit = {
-        IconButton(onClick = { context.copy(catSeed.toString()) }) {
-            Icon(
-                imageVector = Icons.Rounded.ContentCopy,
-                contentDescription = stringResource(android.R.string.copy)
-            )
-        }
-    }
-    val svgButton: @Composable () -> Unit = {
-        IconButton(onClick = {
-            catSvgText = CatParts.toSvg(
-                catEditorController.colorList, catEditorController.isMirrorMode
-            )
-            Log.i("CatEditor", "\n" + catSvgText)
-            catSvgDialogState.value = true
-        }) {
-            Icon(
-                imageVector = Icons.Rounded.Code,
-                contentDescription = null
-            )
-        }
-    }
-    val inputCatButton: @Composable () -> Unit = {
-        IconButton(onClick = { inputSeedDialogState.value = true }) {
-            Icon(imageVector = Icons.Rounded.Draw, contentDescription = null)
-        }
-    }
-    val refreshButton: @Composable () -> Unit = {
-        IconButton(onClick = {
-            updateCatSeed(Utilities.randomSeed())
-        }) {
-            Icon(imageVector = Icons.Rounded.Refresh, contentDescription = null)
-        }
-    }
-    val favoriteButton: @Composable () -> Unit = {
-        IconButton(
-            onClick = {
-                isRememberCatProcessing = true
-                scope.launch {
-                    if (isRememberCat) {
-                        CatRememberDataStore.forget(catSeed, catEditorController.colorList)
-                    } else {
-                        CatRememberDataStore.remember(catSeed, catEditorController.colorList)
-                    }
-                    isRememberCat = !isRememberCat
-                    isRememberCatProcessing = false
-                }
-            },
-            enabled = !isRememberCatProcessing
-        ) {
-            Crossfade(targetState = isRememberCat) {
-                if (it) {
-                    Icon(imageVector = Icons.Rounded.Favorite, contentDescription = null)
-                } else {
-                    Icon(imageVector = Icons.Rounded.FavoriteBorder, contentDescription = null)
-                }
-            }
-        }
-    }
+    val saveCatAction = rememberSaveCatAction(catName, captureController)
+    val printCatAction = rememberPrintCatAction(catName, captureController)
 
-    val bottomMenuButtonList = remember {
-        listOf(
-            goBackButton, goNextButton,
-            paletteButton, gridButton,
-            favoriteButton, saveButton,
-            mirrorButton, zoomIn, zoomOut, resetGraphicsLayer,
-            shareButton, copyButton, svgButton,
-            inputCatButton, refreshButton,
-        )
-    }
-
-    var bottomButtonCount by remember { mutableIntStateOf(bottomMenuButtonList.size) }
-
-    Scaffold(
-        topBar = {
-            CenterAlignedTopAppBar(
-                navigationIcon = {
-                    TooltipBox(
-                        positionProvider = rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
-                        tooltip = {
-                            PlainTooltip { Text(stringResource(StringR.string.label_back)) }
-                        },
-                        state = rememberTooltipState(),
-                    ) {
-                        IconButton(
-                            onClick = {
-                                navigator.goBack()
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = null,
-                                tint = colorScheme.onSurface
-                            )
-                        }
-                    }
+    HazeScaffold(
+        title = stringResource(StringR.string.cat_editor),
+        subtitle = stringResource(R.string.label_cat_seed, catSeed),
+        onBackClick = navigator::goBack,
+        actions = {
+            IconButton(
+                onClick = {
+                    navigator.navigate(EasterEggsDestination.CatGallery(pickMode = true))
                 },
-                title = {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = stringResource(StringR.string.cat_editor),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Text(
-                            text = stringResource(R.string.label_cat_seed, catSeed),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = typography.labelSmall.copy(
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Normal
-                            ),
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { rememberCatsDialogState.value = true }) {
-                        Icon(
-                            imageVector = Icons.Rounded.Cat,
-                            contentDescription = null,
-                            tint = colorScheme.onSurface
-                        )
-                    }
-                }
-            )
-        },
-        bottomBar = {
-            BottomOptionsBar(
-                totalOptionsCount = bottomMenuButtonList.size,
-                onVisibleOptionCountChanged = { visibleCount, _ ->
-                    bottomButtonCount = visibleCount
-                },
-                onMoreOptionsClick = {
-                    moreOptionsPopVisible = !moreOptionsPopVisible
-                }
             ) {
-                for (i in 0..<bottomButtonCount) {
-                    bottomMenuButtonList[i]()
-                }
+                Icon(
+                    imageVector = Icons.Rounded.Pets,
+                    contentDescription = stringResource(StringR.string.cat_gallery),
+                    tint = colorScheme.onSurface
+                )
             }
         }
     ) { contentPadding ->
@@ -468,7 +225,7 @@ fun CatEditorScreen() {
             )
 
             val zoomValue by remember(catEditorController) {
-                derivedStateOf { "x${"%.1f".format(catEditorController.zoom).trimZeroAndDot()}" }
+                computedStateOf { "x${"%.1f".format(catEditorController.zoom).trimZeroAndDot()}" }
             }
             ZoomValuePopup(
                 zoomValue = zoomValue,
@@ -479,32 +236,13 @@ fun CatEditorScreen() {
 
             ZoomHapticFeedback(zoom = catEditorController.zoom)
 
-            val eyeDropperLauncher =
-                rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) eyeDropperResult@{
-                    if (it.resultCode == Activity.RESULT_OK) {
-                        val colorInt = it.data?.getIntExtra(Utilities.EXTRA_COLOR, 0) ?: 0
-                        if (colorInt != 0) {
-                            if (!catEditorController.hasSelectedPart) {
-                                return@eyeDropperResult
-                            }
-
-                            val color = Color(colorInt)
-                            catEditorController.setSelectedPartColor(color)
-                            catEditorRecords.addRecord(
-                                CatEditorRecords.colors(
-                                    catEditorController.colorList,
-                                    catSeed
-                                )
-                            )
-                        }
-                    }
-                }
-            ColorPaletteDialog(
-                visibleState = colorPaletteState,
-                selectedColor = catEditorController.getSelectedPartColor(Color.White),
+            ColorPickerDialog(
+                visible = colorPaletteVisible,
+                initialColor = catEditorController.getSelectedPartColor(Color.White),
+                withAlphaPalette = true,
                 onColorSelected = { color ->
                     if (!catEditorController.hasSelectedPart) {
-                        return@ColorPaletteDialog
+                        return@ColorPickerDialog
                     }
 
                     catEditorController.setSelectedPartColor(color)
@@ -515,19 +253,20 @@ fun CatEditorScreen() {
                         )
                     )
                 },
-                isColorStrawEnabled = remember { Utilities.isEyeDropperSupported(context) },
-                onColorStrawClick = {
-                    val intent = Intent(Utilities.ACTION_OPEN_EYE_DROPPER)
-                    eyeDropperLauncher.launch(intent)
-                }
+                isColorStrawEnabled = remember { ColorPickerUtilities.isEyeDropperSupported(context) },
+                onDismiss = { colorPaletteVisible = false }
             )
 
-            CatSeedInputDialog(inputSeedDialogState, onConfirm = { seed ->
-                updateCatSeed(seed)
-            })
+            CatSeedInputDialog(
+                visible = inputSeedDialogVisible,
+                onConfirm = { seed ->
+                    updateCatSeed(seed)
+                },
+                onDismiss = { inputSeedDialogVisible = false }
+            )
 
             CatSvgCodeDialog(
-                catSvgDialogState,
+                visible = catSvgDialogVisible,
                 cat = remember(
                     catSeed,
                     catEditorController.colorListVersion,
@@ -540,223 +279,78 @@ fun CatEditorScreen() {
                     )
                 },
                 svg = catSvgText,
+                onDismiss = { catSvgDialogVisible = false },
             )
 
-            if (bottomButtonCount < bottomMenuButtonList.size) {
-                MoreOptionsPopup(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(horizontal = 14.dp),
-                    visible = moreOptionsPopVisible,
-                ) {
-                    for (i in bottomButtonCount..<bottomMenuButtonList.size) {
-                        bottomMenuButtonList[i]()
-                    }
-                }
-            }
-        }
-    }
-
-    CatRememberBottomSheet(
-        visibleState = rememberCatsDialogState,
-        onCatSelected = { cat ->
-            updateCatSeed(cat.seed, cat.colors)
-        }
-    )
-}
-
-@Composable
-private fun SaveCatButton(
-    catName: String,
-    captureController: CaptureControllerDelegate,
-    imageVector: ImageVector = Icons.Rounded.Save,
-    contentDescription: String? = null,
-    onCatSaved: (bitmap: Bitmap, uri: Uri?, catName: String) -> Unit = { _, _, _ -> },
-) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-
-    var isSaving by remember { mutableStateOf(false) }
-
-    fun saveCatToAlbum() {
-        isSaving = true
-        val deferred = captureController.captureAsync()
-        scope.launch {
-            val bitmap = deferred.await().asAndroidBitmap()
-            val uri = ShareCatUtils.saveCat(context, bitmap, catName)
-            onCatSaved(bitmap, uri, catName)
-            if (uri != null) {
-                context.toast("🐱")
-            } else {
-                context.toast("🚫")
-            }
-            isSaving = false
-        }
-    }
-
-    val storagePermissionState = rememberMultiplePermissionsStateCompat(
-        permissions = ShareCatUtils.storagePermissions,
-        isNotRequire = ShareCatUtils.isNotRequireStoragePermissions,
-        onPermissionsResult = { result ->
-            if (result.all { it.value }) {
-                saveCatToAlbum()
-            } else {
-                context.toast("🚫")
-            }
-        }
-    )
-    IconButton(
-        onClick = {
-            when {
-                storagePermissionState.allPermissionsGranted -> saveCatToAlbum()
-                storagePermissionState.shouldShowRationale -> context.toast("🚫")
-                else -> storagePermissionState.launchMultiplePermissionRequest()
-            }
-        },
-        enabled = !isSaving
-    ) {
-        Icon(imageVector = imageVector, contentDescription = contentDescription)
-    }
-}
-
-@Composable
-private fun ZoomHapticFeedback(
-    zoom: Float,
-    hapticZoomStep: Float = 0.1f,
-    hapticInterval: Long = 80L,
-) {
-    val hapticFeedback = LocalHapticFeedback.current
-    var lastHapticTime by remember(hapticInterval) { mutableLongStateOf(System.currentTimeMillis()) }
-    var lastHapticZoom by remember(hapticZoomStep) { mutableFloatStateOf(zoom) }
-    LaunchedEffect(zoom) {
-        val now = System.currentTimeMillis()
-        if ((now - lastHapticTime) >= hapticInterval && abs(lastHapticZoom - zoom) > hapticZoomStep) {
-            hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-            lastHapticTime = now
-            lastHapticZoom = zoom
-        }
-    }
-}
-
-@Composable
-private fun ZoomValuePopup(zoomValue: String, modifier: Modifier = Modifier) {
-    var visible by remember { mutableStateOf(true) }
-    LaunchedEffect(zoomValue) {
-        visible = true
-        delay(1000)
-        visible = false
-    }
-    AnimatedVisibility(
-        visible = visible,
-        modifier = modifier,
-        enter = fadeIn(tween(500)),
-        exit = fadeOut(tween(500)),
-    ) {
-        Card(
-            shape = CircleShape,
-            colors = cardColors(containerColor = colorScheme.surfaceColorAtElevation(4.dp))
-        ) {
-            Text(
-                text = zoomValue,
+            CatEditorFloatingToolbar(
                 modifier = Modifier
-                    .padding(12.dp)
-                    .sizeIn(minWidth = 30.dp),
-                style = typography.labelMedium,
-                textAlign = TextAlign.Center,
-            )
-        }
-    }
-}
-
-@Composable
-private fun BottomOptionsBar(
-    totalOptionsCount: Int,
-    onVisibleOptionCountChanged: (visibleCount: Int, hasMoreOptions: Boolean) -> Unit,
-    onMoreOptionsClick: () -> Unit,
-    options: @Composable RowScope.() -> Unit,
-) {
-    BottomAppBar(
-        actions = {
-            var moreOptionsVisible by remember { mutableStateOf(false) }
-            var iconButtonCount by remember { mutableIntStateOf(totalOptionsCount) }
-
-            LaunchedEffect(iconButtonCount) {
-                onVisibleOptionCountChanged(iconButtonCount, iconButtonCount < totalOptionsCount)
-            }
-
-            val density = LocalDensity.current
-            val componentSize = LocalMinimumInteractiveComponentSize.current
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .onSizeChanged {
-                        val groupWidth = with(density) { it.width.toDp() }
-                        val count = (groupWidth / componentSize).toInt()
-                        if (count < totalOptionsCount) {
-                            // Add 'more options' button
-                            iconButtonCount = count - 1
-                            moreOptionsVisible = true
+                    .align(Alignment.BottomCenter)
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 16.dp),
+                canGoBack = catEditorRecords.canGoBack(),
+                canGoNext = catEditorRecords.canGoNext(),
+                onGoBack = {
+                    CatEditorRecords.restoreRecord(
+                        catEditorRecords.goBack(),
+                        catEditorController,
+                        catSeedState
+                    )
+                },
+                onGoNext = {
+                    CatEditorRecords.restoreRecord(
+                        catEditorRecords.goNext(),
+                        catEditorController,
+                        catSeedState
+                    )
+                },
+                hasSelectedPart = catEditorController.hasSelectedPart,
+                onPaletteClick = { colorPaletteVisible = true },
+                isMirrorMode = catEditorController.isMirrorMode,
+                onMirrorClick = {
+                    catEditorController.resetGraphicsLayer()
+                    catEditorController.isMirrorMode = !catEditorController.isMirrorMode
+                },
+                isFavorite = isRememberCat,
+                isFavoriteProcessing = isRememberCatProcessing,
+                onFavoriteClick = {
+                    isRememberCatProcessing = true
+                    scope.launch {
+                        if (isRememberCat) {
+                            viewModel.forget(catSeed, catEditorController.colorList)
                         } else {
-                            // Show all options
-                            iconButtonCount = totalOptionsCount
-                            moreOptionsVisible = false
+                            viewModel.remember(catSeed, catEditorController.colorList)
                         }
+                        isRememberCat = !isRememberCat
+                        isRememberCatProcessing = false
                     }
-            ) {
-                options()
-
-                // more options button
-                if (moreOptionsVisible) {
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    FilledTonalIconButton(onClick = onMoreOptionsClick) {
-                        Icon(
-                            imageVector = Icons.Rounded.MoreVert,
-                            contentDescription = stringResource(AppCompatR.string.abc_action_menu_overflow_description)
-                        )
-                    }
+                },
+                onRefreshClick = {
+                    updateCatSeed(Utilities.randomSeed())
+                },
+                onSaveClick = saveCatAction.save,
+                onShareClick = saveCatAction.share,
+                onCopySeedClick = {
+                    context.copy(catSeed.toString())
+                },
+                onExportSvgClick = {
+                    catSvgText = CatParts.toSvg(
+                        catEditorController.colorList, catEditorController.isMirrorMode
+                    )
+                    Log.i("CatEditor", "\n" + catSvgText)
+                    catSvgDialogVisible = true
+                },
+                onPrintClick = printCatAction,
+                isGridVisible = catEditorController.isGridVisible,
+                onToggleGridClick = {
+                    catEditorController.isGridVisible = !catEditorController.isGridVisible
+                },
+                onResetViewClick = {
+                    catEditorController.resetGraphicsLayer()
+                },
+                onInputSeedClick = {
+                    inputSeedDialogVisible = true
                 }
-            }
-        }
-    )
-}
-
-@Composable
-private fun MoreOptionsPopup(
-    modifier: Modifier = Modifier,
-    visible: Boolean,
-    content: @Composable RowScope.() -> Unit
-) {
-    AnimatedVisibility(
-        visible = visible,
-        modifier = modifier,
-        label = "More Options Visibility",
-        enter = slideInVertically(spring(Spring.DampingRatioLowBouncy)) { it / 2 } + fadeIn(),
-        exit = slideOutVertically(spring(Spring.DampingRatioLowBouncy)) { it / 2 } + fadeOut(),
-    ) {
-        Card(
-            modifier = Modifier.padding(vertical = 14.dp),
-            shape = CircleShape,
-            colors = cardColors(containerColor = colorScheme.surfaceColorAtElevation(4.dp))
-        ) {
-            var moreOptionGuide by rememberPrefBoolState("cat_editor_more_option_guide", true)
-            val scrollState = rememberScrollState()
-            LaunchedEffect(scrollState) {
-                if (moreOptionGuide && scrollState.canScrollForward) {
-                    scrollState.animateScrollTo(scrollState.maxValue, tween(600, delayMillis = 200))
-                    scrollState.animateScrollTo(0, tween(600, delayMillis = 500))
-                    moreOptionGuide = false
-                }
-            }
-            Row(
-                modifier = Modifier
-                    .padding(4.dp)
-                    .horizontalScroll(scrollState),
-            ) {
-                Spacer(modifier = Modifier.width(4.dp))
-                content()
-                Spacer(modifier = Modifier.width(4.dp))
-            }
+            )
         }
     }
 }

@@ -1,15 +1,15 @@
 package com.android_o.egg;
 
+import com.dede.basic.provider.AndroidVersion;
+
 import static com.dede.basic.provider.TimelineEvent.timelineEvent;
 
-import android.os.Build;
 
 import androidx.annotation.NonNull;
 
 import com.dede.basic.provider.BaseEasterEgg;
 import com.dede.basic.provider.EasterEgg;
 import com.dede.basic.provider.EasterEggGroup;
-import com.dede.basic.provider.EasterEggProvider;
 import com.dede.basic.provider.TimelineEvent;
 
 import java.util.List;
@@ -24,37 +24,36 @@ import dagger.multibindings.IntoSet;
 
 @Module
 @InstallIn(SingletonComponent.class)
-public class AndroidOreoEasterEgg implements EasterEggProvider {
+public class AndroidOreoEasterEgg {
 
     @NonNull
     @IntoSet
     @Provides
     @Singleton
-    @Override
-    public BaseEasterEgg provideEasterEgg() {
+    public static BaseEasterEgg provideEasterEgg() {
         return new EasterEggGroup(
                 new EasterEgg(
                         R.drawable.o_android_logo,
                         R.string.o_app_name,
                         R.string.o_android_nickname,
-                        Build.VERSION_CODES.O,
-                        PlatLogoActivity.class
+                        AndroidVersion.O_MR1,
+                        PlatLogoActivity.Point1.class
                 ) {
                     @Override
                     public SnapshotProvider provideSnapshotProvider() {
-                        return new SnapshotProvider();
+                        return new SnapshotProvider(true);
                     }
                 },
                 new EasterEgg(
                         R.drawable.o_android_logo,
                         R.string.o_app_name,
                         R.string.o_android_nickname,
-                        Build.VERSION_CODES.O_MR1,
-                        PlatLogoActivity.Point1.class
+                        AndroidVersion.O,
+                        PlatLogoActivity.class
                 ) {
                     @Override
                     public SnapshotProvider provideSnapshotProvider() {
-                        return new SnapshotProvider(true);
+                        return new SnapshotProvider();
                     }
                 }
         );
@@ -64,15 +63,14 @@ public class AndroidOreoEasterEgg implements EasterEggProvider {
     @Provides
     @Singleton
     @NonNull
-    @Override
-    public List<TimelineEvent> provideTimelineEvents() {
+    public static List<TimelineEvent> provideTimelineEvents() {
         return List.of(
                 timelineEvent(
-                        Build.VERSION_CODES.O_MR1,
+                        AndroidVersion.O_MR1,
                         "O MR1.\nReleased publicly as Android 8.1 in December 2017."
                 ),
                 timelineEvent(
-                        Build.VERSION_CODES.O,
+                        AndroidVersion.O,
                         "O.\nReleased publicly as Android 8.0 in August 2017."
                 )
         );

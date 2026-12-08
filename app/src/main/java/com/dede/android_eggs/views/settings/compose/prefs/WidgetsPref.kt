@@ -19,23 +19,36 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.dede.android_eggs.ui.composes.LoopHorizontalPager
 import com.dede.android_eggs.ui.composes.LoopPagerIndicator
 import com.dede.android_eggs.ui.composes.rememberLoopPagerState
-import com.dede.android_eggs.views.settings.compose.basic.ExpandOptionsPref
-import com.dede.android_eggs.views.settings.compose.widgets.WidgetPreviewProvider
+import com.dede.android_eggs.data.EasterEggRepository
+import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
+import com.dede.android_eggs.settings_ui.widgets.WidgetPreviewProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import com.dede.android_eggs.resources.R as StringsR
 
 @Composable
-fun WidgetsPref(viewModel: WidgetsPrefViewModel = hiltViewModel()) {
-    val widgets = viewModel.widgets
+fun WidgetsPref() {
+    val widgets = if (LocalInspectionMode.current) {
+        emptyList()
+    } else {
+        hiltViewModel<WidgetsPrefViewModel>().widgets
+    }
+    WidgetsPrefContent(widgets)
+}
+
+@Preview
+@Composable
+internal fun WidgetsPrefContent(widgets: List<WidgetPreviewProvider> = emptyList()) {
     if (widgets.isEmpty()) {
         return
     }
@@ -99,7 +112,7 @@ fun WidgetsPref(viewModel: WidgetsPrefViewModel = hiltViewModel()) {
 
 @HiltViewModel
 class WidgetsPrefViewModel @Inject constructor(
-    widgetSet: Set<@JvmSuppressWildcards WidgetPreviewProvider>,
+    repository: EasterEggRepository,
 ) : ViewModel() {
-    val widgets: List<WidgetPreviewProvider> = widgetSet.sortedBy { it.order }
+    val widgets = repository.widgets
 }

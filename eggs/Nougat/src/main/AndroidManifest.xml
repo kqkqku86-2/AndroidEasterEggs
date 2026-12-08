@@ -20,15 +20,23 @@ Copyright (C) 2016 The Android Open Source Project
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
-    <uses-permission
+<!--    <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
+        android:maxSdkVersion="28" />-->
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application>
         <activity
             android:name=".PlatLogoActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:exported="true"
+            android:icon="@drawable/n_icon"
+            android:label="@string/n_app_name"
+            android:theme="@android:style/Theme.Wallpaper.NoTitleBar.Fullscreen" />
+
+        <activity
+            android:name=".preview.PlatLogoActivity"
             android:configChanges="orientation|keyboardHidden"
             android:exported="true"
             android:icon="@drawable/n_icon"

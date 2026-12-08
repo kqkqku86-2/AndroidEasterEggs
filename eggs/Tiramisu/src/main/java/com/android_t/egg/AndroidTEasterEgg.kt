@@ -1,5 +1,7 @@
 package com.android_t.egg
 
+import com.dede.basic.provider.AndroidVersion
+
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
@@ -11,14 +13,17 @@ import com.android_t.egg.widget.PaintChipsWidget
 import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.ComponentProvider
 import com.dede.basic.provider.EasterEgg
+import com.dede.basic.provider.EasterEggGroup
 import com.dede.basic.provider.EasterEggProvider
+import com.dede.basic.provider.EggPrivacySpec
+import com.dede.basic.provider.SnapshotProvider
 import com.dede.basic.provider.TimelineEvent
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import javax.inject.Singleton
 
 @Module
@@ -29,17 +34,40 @@ object AndroidTEasterEgg : EasterEggProvider, ComponentProvider {
     @IntoSet
     @Singleton
     override fun provideEasterEgg(): BaseEasterEgg {
-        return object : EasterEgg(
-            iconRes = R.drawable.t_android_logo,
-            nameRes = R.string.t_egg_name,
-            nicknameRes = R.string.t_android_nickname,
-            apiLevel = Build.VERSION_CODES.TIRAMISU,
-            actionClass = PlatLogoActivity::class.java
-        ) {
-            override fun provideSnapshotProvider(): SnapshotProvider {
-                return SnapshotProvider()
+        return EasterEggGroup(
+            object : EasterEgg(
+                iconRes = R.drawable.t_android_logo,
+                nameRes = R.string.t_egg_name,
+                nicknameRes = R.string.t_android_nickname,
+                version = AndroidVersion.TIRAMISU,
+                actionClass = PlatLogoActivity::class.java
+            ) {
+                override fun provideSnapshotProvider(): SnapshotProvider {
+                    return com.android_t.egg.SnapshotProvider()
+                }
+
+                override fun providePrivacySpec(): EggPrivacySpec {
+                    return EggPrivacySpec(
+                        consentPolicy = EggPrivacySpec.ConsentPolicy.NONE,
+                        runtimePermissions = listOf(
+                            EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS,
+                            EggPrivacySpec.PermissionSpec.WRITE_EXTERNAL_STORAGE_LEGACY,
+                        ),
+                    )
+                }
+            },
+            object : EasterEgg(
+                iconRes = R.drawable.t_android_logo_beta,
+                nameRes = R.string.t_egg_name,
+                nicknameRes = R.string.t_android_nickname_beta,
+                version = AndroidVersion.T_BETA,
+                actionClass = com.android_t.egg.beta.PlatLogoActivity::class.java,
+            ) {
+                override fun provideSnapshotProvider(): SnapshotProvider {
+                    return com.android_t.egg.beta.SnapshotProvider()
+                }
             }
-        }
+        )
     }
 
     @Provides
@@ -47,9 +75,16 @@ object AndroidTEasterEgg : EasterEggProvider, ComponentProvider {
     @Singleton
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
+            // Release date source: Android Developers Blog, "The Beta for Android 13 is out now: Android 13 Beta 1" (2022-04-26).
+            // https://android-developers.googleblog.com/2022/04/android-13-beta-1-blog.html
             TimelineEvent(
-                2022, Calendar.SEPTEMBER,
-                Build.VERSION_CODES.TIRAMISU,
+                2022, Month.APRIL,
+                AndroidVersion.T_BETA,
+                "T Beta.\nBeta released in April 2022."
+            ),
+            TimelineEvent(
+                2022, Month.SEPTEMBER,
+                AndroidVersion.TIRAMISU,
                 "Tiramisu."
             )
         )
@@ -63,7 +98,7 @@ object AndroidTEasterEgg : EasterEggProvider, ComponentProvider {
             iconRes = R.drawable.t_ic_fullcat_icon,
             nameRes = R.string.t_egg_name,
             nicknameRes = R.string.t_android_nickname,
-            apiLevel = Build.VERSION_CODES.TIRAMISU
+            version = AndroidVersion.TIRAMISU
         ) {
             @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.R)
             override fun isSupported(): Boolean {

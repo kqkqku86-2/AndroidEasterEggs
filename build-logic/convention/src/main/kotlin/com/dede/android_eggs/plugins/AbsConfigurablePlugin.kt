@@ -11,7 +11,7 @@ import com.dede.android_eggs.dls.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
-import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidExtension
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 
 abstract class AbsConfigurablePlugin(
@@ -94,11 +94,12 @@ abstract class AbsConfigurablePlugin(
             languageVersion.set(Versions.JAVA_VERSION)
         }
 
-        extensions.configure<KotlinAndroidProjectExtension>("kotlin") {
+        extensions.configure<KotlinAndroidExtension>("kotlin") {
             compilerOptions {
-                // https://kotlinlang.org/docs/annotations.html#annotation-use-site-targets
-                // https://youtrack.jetbrains.com/issue/KT-73255
-                freeCompilerArgs.addAll("-Xannotation-default-target=param-property")
+                freeCompilerArgs.add(
+                    // https://kotlinlang.org/docs/whatsnew24.html#support-for-collection-literals
+                    "-Xcollection-literals",
+                )
             }
         }
     }
@@ -107,6 +108,11 @@ abstract class AbsConfigurablePlugin(
         android<CommonExtension> {
             compileSdk(Versions.compileSdk)
             buildToolsVersion = Versions.BUILD_TOOLS
+
+            // java.time needs API 26; core library desugaring backports it to
+            // minSdk. Declaring it here also makes lint's fatal NewApi check
+            // accept desugared API usage in every module.
+            compileOptions.isCoreLibraryDesugaringEnabled = true
 
             with(defaultConfig) {
                 minSdk = Versions.MIN_SDK
@@ -119,6 +125,15 @@ abstract class AbsConfigurablePlugin(
             with(buildFeatures) {
                 buildConfig = configurable.moduleType == ModuleType.APP
                 compose = configurable.isComposeEnabled
+            }
+
+            // AGP 9.5 registers GenerateComposePreviewRunfilesTask on every
+            // compose-enabled module; task creation fails unless unit tests
+            // include Android resources. The project has no unit tests, so
+            // this only satisfies that task's resource APK requirement.
+            // Property chain: CommonExtension has no testOptions{} DSL function.
+            if (configurable.isComposeEnabled) {
+                testOptions.unitTests.isIncludeAndroidResources = true
             }
 
             when (configurable.moduleType) {
@@ -154,7 +169,7 @@ abstract class AbsConfigurablePlugin(
 
             with(lint) {
                 fatal += listOf("NewApi", "InlinedApi")
-                checkReleaseBuilds = false
+                //checkReleaseBuilds = false
                 if (configurable.isBaselineEnabled) {
                     baseline = project.file("lint-baseline.xml")
                 }
@@ -165,10 +180,12 @@ abstract class AbsConfigurablePlugin(
 
     private fun Project.addDependencies(configurable: Configurable) {
         dependencies {
+            "coreLibraryDesugaring"(libs.library("desugar.jdk.libs"))
+
             when (configurable.moduleType) {
                 ModuleType.APP,
                 ModuleType.LIBRARY -> {
-                    "implementation"(project(":basic"))
+                    "implementation"(project(":core:basic"))
                 }
                 ModuleType.BASIC -> {
                     "api"(project(":jvm-basic"))

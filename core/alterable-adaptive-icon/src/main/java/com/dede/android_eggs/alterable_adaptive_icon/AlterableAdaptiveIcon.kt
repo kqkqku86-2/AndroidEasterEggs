@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -24,9 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.isIdentity
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -123,10 +124,11 @@ fun AlterableAdaptiveIcon(
     modifier: Modifier = Modifier,
     clipShape: Shape,
     @DrawableRes res: Int,
-    foregroundMatrix: Matrix = Matrix(),
+    foregroundTransformState: AdaptiveIconForegroundTransformState = rememberAdaptiveIconForegroundTransformState(),
 ) {
     val context = LocalContext.current
-    val childDrawables = remember(res, context.theme) {
+    val colorScheme = MaterialTheme.colorScheme
+    val childDrawables = remember(res, context.theme, colorScheme) {
         buildChildDrawableArray(context, res)
     }
     val isAdaptiveIcon = childDrawables.size >= 2
@@ -155,16 +157,23 @@ fun AlterableAdaptiveIcon(
 
         val foreground: Drawable? = childDrawables.getForeground()
         if (foreground != null) {
-            Image(
-                painter = rememberDrawablePainter(foreground),
-                modifier = Modifier
-                    .drawWithContent {
+            val foregroundTransformModifier = remember(foregroundTransformState) {
+                Modifier.drawWithContent {
+                    val matrix = foregroundTransformState.obtainMatrix()
+                    if (matrix.isIdentity()) {
+                        drawContent()
+                    } else {
                         withTransform({
-                            transform(foregroundMatrix)
+                            transform(matrix)
                         }) {
                             this@drawWithContent.drawContent()
                         }
                     }
+                }
+            }
+            Image(
+                painter = rememberDrawablePainter(foreground),
+                modifier = foregroundTransformModifier
                     .adaptiveIconChild(),
                 contentDescription = null,
             )

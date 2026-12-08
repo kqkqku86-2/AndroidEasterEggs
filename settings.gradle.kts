@@ -14,6 +14,7 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
@@ -21,7 +22,7 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google{
+        google {
             content {
                 includeGroupByRegex("com\\.android.*")
                 includeGroupByRegex("com\\.google.*")
@@ -35,6 +36,7 @@ dependencyResolutionManagement {
 
 include(
     ":app",
+    ":baselineprofile",
 
     ":core:composable",
     ":core:theme",
@@ -43,19 +45,26 @@ include(
     ":core:resources",
     ":core:icons",
     ":core:activity-actions",
-    ":core:settings",
+    ":core:icon-shape",
+    ":core:color-picker",
+    ":core:settings-state",
+    ":core:settings-ui",
     ":core:shortcut",
+    ":core:egg-stats",
     ":core:alterable-adaptive-icon",
     ":core:custom-tab-browser",
+    ":core:system-colors",
+    ":core:analog-clock",
+    ":core:provider",
+    ":core:basic",
 
     ":feature:cat-editor",
-    ":feature:widget",
+    ":feature:analog-clock-widget",
     ":feature:neko-controls-widget",
     ":feature:crash",
-    ":feature:embedding-splits",
     ":feature:libraries-info",
+    ":feature:my-eggs",
 
-    ":basic",
     ":jvm-basic",
 
     ":eggs:Base",
@@ -76,10 +85,11 @@ include(
     ":eggs:UpsideDownCake",
     ":eggs:VanillaIceCream",
     ":eggs:Baklava",
+    ":eggs:CinnamonBun",
     ":eggs:AndroidNext",
     ":eggs:RocketLauncher",
 
     ":script:compose-material-icons-generator",
     ":script:emoji-svg-xml-convertor",
 )
-rootProject.name = "Easter Eggs"
+rootProject.name = "AndroidEasterEggs"

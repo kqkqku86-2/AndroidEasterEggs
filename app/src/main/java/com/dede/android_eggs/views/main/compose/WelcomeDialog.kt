@@ -19,59 +19,43 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.R
-import com.dede.android_eggs.navigation.EasterEggsDestination
-import com.dede.android_eggs.util.CustomTabsBrowser
-import com.dede.android_eggs.util.pref
-import com.dede.android_eggs.views.settings.compose.basic.SettingPrefUtil.KEY_PRIVACY_POLICY_AGREED
-import com.dede.android_eggs.views.settings.compose.basic.rememberPrefBoolState
-import com.dede.android_eggs.views.settings.compose.prefs.SnapshotDialogView
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import dagger.multibindings.IntoSet
+import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.settings_state.rememberPrefBoolState
+import com.dede.android_eggs.system_colors.wallpaper.WallpaperTonalColors
+import com.dede.android_eggs.views.settings.compose.prefs.SnapshotCarousel
 import com.dede.android_eggs.resources.R as StringsR
 
 fun isAgreedPrivacyPolicy(context: Context): Boolean {
-    return context.pref.getBoolean(KEY_PRIVACY_POLICY_AGREED, false)
+    return AppSettings.isPrivacyPolicyAgreed(context)
 }
 
-@Module
-@InstallIn(SingletonComponent::class)
-object WelcomeDialog : EasterEggsDestination, EasterEggsDestination.Provider {
-
-    override val type: EasterEggsDestination.Type = EasterEggsDestination.Type.Dialog
-
-    override val route: NavKey = EasterEggsDestination.WelcomeDialog
-
-    @Composable
-    override fun Content(properties: EasterEggsDestination.DestinationProps) {
-        WelcomeDialog(onDismiss = properties.onBack)
-    }
-
-    @Provides
-    @IntoSet
-    override fun provider(): EasterEggsDestination = this
-}
-
+/**
+ * Displays the welcome and privacy policy dialog. [showKonfetti] should only be `true` for the
+ * normal app startup consent flow; feature-triggered prompts keep it `false`.
+ */
 @Preview
 @Composable
-fun WelcomeDialog(onDismiss: () -> Unit = {}) {
-    var privacyPolicyAgreed by rememberPrefBoolState(KEY_PRIVACY_POLICY_AGREED, false)
+fun WelcomeDialog(
+    showKonfetti: Boolean = false,
+    onDismiss: () -> Unit = {},
+) {
     val context = LocalContext.current
-    var konfettiState by LocalKonfettiState.current
+    var privacyPolicyAgreed by rememberPrefBoolState(AppSettings.privacyPolicyAgreed)
+    val uriHandler = LocalUriHandler.current
+    val privacyUrl = stringResource(R.string.url_privacy)
+    val konfettiController = LocalKonfettiState.current
     AlertDialog(
         title = {
             Text(text = stringResource(StringsR.string.label_welcome))
         },
         text = {
             Column {
-                SnapshotDialogView(showEasterEggName = false, carouselFeedback = false)
+                SnapshotCarousel(showEasterEggName = false, carouselFeedback = false)
                 Text(
                     text = stringResource(StringsR.string.summary_browse_privacy_policy),
                     modifier = Modifier.padding(vertical = 12.dp)
@@ -80,7 +64,7 @@ fun WelcomeDialog(onDismiss: () -> Unit = {}) {
                     modifier = Modifier.align(Alignment.End),
                     contentPadding = PaddingValues(horizontal = 14.dp),
                     onClick = {
-                        CustomTabsBrowser.launchUrl(context, R.string.url_privacy)
+                        uriHandler.openUri(privacyUrl)
                     }
                 ) {
                     Icon(
@@ -101,7 +85,10 @@ fun WelcomeDialog(onDismiss: () -> Unit = {}) {
         confirmButton = {
             TextButton(onClick = {
                 privacyPolicyAgreed = true
-                konfettiState = true
+                WallpaperTonalColors.initialize(context)
+                if (showKonfetti) {
+                    konfettiController.trigger()
+                }
                 onDismiss()
             }) {
                 Text(text = stringResource(StringsR.string.action_agree))

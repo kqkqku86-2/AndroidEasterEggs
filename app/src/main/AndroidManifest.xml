@@ -4,11 +4,23 @@
     xmlns:tools="http://schemas.android.com/tools"
     dede:once="🍃">
 
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <uses-permission
         android:name="com.android.launcher.permission.INSTALL_SHORTCUT"
         android:maxSdkVersion="26" />
+
+    <!-- Prevent Manifest Merger from implicitly adding READ_EXTERNAL_STORAGE without maxSdkVersion
+         when library modules declare WRITE_EXTERNAL_STORAGE (maxSdkVersion="28"). -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        tools:node="remove" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
 
     <application
         android:name=".EasterEggsApp"
@@ -16,13 +28,33 @@
         android:dataExtractionRules="@xml/backup_rules"
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_config_old"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_17"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/ic_launcher_17_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.EasterEggs"
         tools:targetApi="tiramisu">
+
+        <service
+            android:name="com.dede.android_eggs.appfunctions.EasterEggAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:exported="true"
+            tools:targetApi="36">
+            <property
+                android:name="android.app.appfunctions.schema"
+                android:value="app_functions_schema.xsd" />
+            <property
+                android:name="android.app.appfunctions.v2"
+                android:value="easter_egg_app_function_service.xml" />
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService" />
+            </intent-filter>
+        </service>
+
+        <property
+            android:name="android.app.appfunctions.app_metadata"
+            android:resource="@xml/app_metadata" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
@@ -50,12 +82,6 @@
             android:theme="@style/Theme.EasterEggs.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <intent-filter>
                 <!-- egg://easter_egg/api/26 -->
                 <data
                     android:host="easter_egg"
@@ -71,6 +97,74 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
+
+        <activity
+            android:name=".views.main.Android16SplashActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.EasterEggs.Starting.Android16"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".views.main.Android15SplashActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.EasterEggs.Starting.Android15"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity-alias
+            android:name=".Android17IconAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_17"
+            android:roundIcon="@mipmap/ic_launcher_17_round"
+            android:targetActivity=".views.main.EasterEggsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".Android16IconAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_16"
+            android:roundIcon="@mipmap/ic_launcher_16_round"
+            android:targetActivity=".views.main.Android16SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name=".Android15IconAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_15"
+            android:roundIcon="@mipmap/ic_launcher_15_round"
+            android:targetActivity=".views.main.Android15SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
     </application>
 
 </manifest>

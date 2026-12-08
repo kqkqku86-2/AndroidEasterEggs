@@ -3,8 +3,11 @@ package com.dede.android_eggs.plugins
 import com.android.build.api.dsl.ApplicationExtension
 import com.dede.android_eggs.dls.android
 import com.dede.android_eggs.dls.keyprops
+import com.dede.android_eggs.tasks.CheckManifestPermissionsTask
 import com.dede.android_eggs.tasks.UpdateChangelogsTask
+import com.dede.android_eggs.tasks.UpdateModularizationGraphTask
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.dependencies
 
 class EasterEggsApp : AbsConfigurablePlugin(
     moduleType = ModuleType.APP,
@@ -50,9 +53,9 @@ class EasterEggsApp : AbsConfigurablePlugin(
                     "META-INF/NOTICE.*",
                     "META-INF/LICENSE",
                     "META-INF/**/LICENSE.txt",
+                    "META-INF/**/*.properties",
                     "kotlin/**.kotlin_builtins",
                     "DebugProbesKt.bin",
-                    "*.properties"
                 )
             }
 
@@ -63,10 +66,25 @@ class EasterEggsApp : AbsConfigurablePlugin(
             }
         }
 
+        dependencies {
+            val enableAndroidNext = providers.gradleProperty(KEY_ENABLE_ANDROID_NEXT).orNull?.toBoolean()
+            println("Enable Android Next: $enableAndroidNext")
+            if (enableAndroidNext == true) {
+                add("implementation", project(":eggs:AndroidNext"))
+            }
+        }
+
         registerTasks()
     }
 
     private fun Project.registerTasks() {
         UpdateChangelogsTask.register(this)
+        UpdateModularizationGraphTask.register(rootProject)
+        CheckManifestPermissionsTask.register(this)
+    }
+
+
+    companion object {
+        private const val KEY_ENABLE_ANDROID_NEXT = "eggs.androidNext.enable"
     }
 }

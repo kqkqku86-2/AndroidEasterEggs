@@ -31,7 +31,6 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.text.format.Time;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
@@ -45,12 +44,16 @@ import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
-import com.dede.basic.views.AnalogClock;
-import com.dede.basic.DrawableKt;
+import com.dede.android_eggs.analog_clock.AnalogClock;
+import com.dede.android_eggs.system_colors.SystemColor;
+import com.dede.android_eggs.system_colors.SystemColors;
 import com.dede.basic.SpUtils;
 
 import java.io.File;
-import java.util.Calendar;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 /**
  * @hide
@@ -93,7 +96,8 @@ public class PlatLogoActivity extends Activity {
 
         mLogo = new ImageView(this);
         mLogo.setVisibility(View.GONE);
-        mLogo.setImageResource(R.drawable.t_platlogo);
+//        mLogo.setImageResource(R.drawable.t_platlogo);
+        mLogo.setImageDrawable(createDrawable());
         layout.addView(mLogo, lp);
 
         mBg = new BubblesDrawable();
@@ -105,6 +109,11 @@ public class PlatLogoActivity extends Activity {
         layout.setOnLongClickListener(mBg);
 
         setContentView(layout);
+    }
+
+    private Drawable createDrawable() {
+        return SystemColors.createDrawable(this, SystemColor.ACCENT1_400,
+                R.drawable.t_platlogo_bg, R.drawable.t_platlogo_nobg, R.drawable.t_platlogo);
     }
 
     private boolean shouldWriteSettings() {
@@ -236,37 +245,23 @@ public class PlatLogoActivity extends Activity {
             super(context);
         }
 
-//        @Override
-//        protected Instant now() {
-//            final Instant realNow = super.now();
-//            final ZoneId tz = Clock.systemDefaultZone().getZone();
-//            final ZonedDateTime zdTime = realNow.atZone(tz);
-//            if (mOverride) {
-//                if (mOverrideHour < 0) {
-//                    mOverrideHour = zdTime.getHour();
-//                }
-//                return Clock.fixed(zdTime
-//                        .withHour(mOverrideHour)
-//                        .withMinute(mOverrideMinute)
-//                        .withSecond(0)
-//                        .toInstant(), tz).instant();
-//            } else {
-//                return realNow;
-//            }
-//        }
-
         @Override
-        public Calendar now() {
-            Calendar realNow = super.now();
+        protected Instant now() {
+            final Instant realNow = super.now();
+            final ZoneId tz = Clock.systemDefaultZone().getZone();
+            final ZonedDateTime zdTime = realNow.atZone(tz);
             if (mOverride) {
                 if (mOverrideHour < 0) {
-                    mOverrideHour = realNow.get(Calendar.HOUR_OF_DAY);
+                    mOverrideHour = zdTime.getHour();
                 }
-                realNow.set(Calendar.HOUR_OF_DAY, mOverrideHour);
-                realNow.set(Calendar.MINUTE, mOverrideMinute);
-                realNow.set(Calendar.SECOND, 0);
+                return Clock.fixed(zdTime
+                        .withHour(mOverrideHour)
+                        .withMinute(mOverrideMinute)
+                        .withSecond(0)
+                        .toInstant(), tz).instant();
+            } else {
+                return realNow;
             }
-            return realNow;
         }
 
         double toPositiveDegrees(double rad) {
@@ -377,14 +372,14 @@ public class PlatLogoActivity extends Activity {
 //                android.R.color.system_accent2_500,
 //                android.R.color.system_accent2_600,
 //        };
-        private final String[] mColorIds = {
-                "system_accent1_400",
-                "system_accent1_500",
-                "system_accent1_600",
+        private final SystemColor[] mColorIds = {
+                SystemColor.ACCENT1_400,
+                SystemColor.ACCENT1_500,
+                SystemColor.ACCENT1_600,
 
-                "system_accent2_400",
-                "system_accent2_500",
-                "system_accent2_600"
+                SystemColor.ACCENT2_400,
+                SystemColor.ACCENT2_500,
+                SystemColor.ACCENT2_600
         };
 
         //        private int[] mColors = new int[mColorIds.length];
@@ -404,7 +399,7 @@ public class PlatLogoActivity extends Activity {
         BubblesDrawable() {
             try {
                 for (int i = 0; i < mColorIds.length; i++) {
-                    mColors[i] = DrawableKt.getSystemColor(PlatLogoActivity.this, mColorIds[i]);
+                    mColors[i] = SystemColors.getColor(PlatLogoActivity.this, mColorIds[i]);
                 }
             } catch (Exception ignore) {
             }

@@ -1,59 +1,67 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.android_next.egg
 
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
-import com.dede.android_eggs.navigation.EasterEggsDestination
-import com.dede.android_eggs.util.CustomTabsBrowser
-import com.dede.android_eggs.views.settings.compose.prefs.IconShapePrefUtil
+import com.dede.android_eggs.composable.ScrollableModalBottomSheet
+import com.dede.android_eggs.icon_shape.IconShapePrefUtil
+import com.dede.android_eggs.navigation.OverlayContentProvider
+import com.dede.android_eggs.navigation.OverlayRoute
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+
+object AndroidNextTimelineRoute : OverlayRoute
 
 @Module
 @InstallIn(SingletonComponent::class)
-object AndroidNextTimelineDialog : EasterEggsDestination, EasterEggsDestination.Provider {
-    override val type: EasterEggsDestination.Type = EasterEggsDestination.Type.Dialog
+object AndroidNextOverlayProvider : OverlayContentProvider {
 
-    override val route: NavKey = EasterEggsDestination.AndroidNextTimelineDialog
-
-    @Composable
-    override fun Content(properties: EasterEggsDestination.DestinationProps) {
-        AndroidNextTimelineDialog(onDismiss = properties.onBack)
-    }
+    override val route: OverlayRoute = AndroidNextTimelineRoute
 
     @Provides
     @IntoSet
-    override fun provider(): EasterEggsDestination = this
+    fun provide(): OverlayContentProvider = this
+
+    @Composable
+    override fun Content(onDismiss: () -> Unit) {
+        AndroidNextTimelineDialog(
+            logoRes = R.drawable.android_18_platlogo,
+            onDismiss = onDismiss
+        )
+    }
 }
 
 @Composable
@@ -63,9 +71,29 @@ fun AndroidNextTimelineDialog(
     onDismiss: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    AlertDialog(
+    val uriHandler = LocalUriHandler.current
+    val androidReleasesUrl = stringResource(R.string.url_android_releases)
+    val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    val paddingValues = WindowInsets.safeDrawing.asPaddingValues()
+
+    ScrollableModalBottomSheet(
         onDismissRequest = onDismiss,
-        title = {
+        sheetState = sheetState,
+        scrollState = scrollState,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(state = scrollState)
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 12.dp + paddingValues.calculateBottomPadding()),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -75,59 +103,53 @@ fun AndroidNextTimelineDialog(
                     clipShape = IconShapePrefUtil.getIconShape(),
                     res = logoRes,
                 )
-                Text(text = stringResource(id = titleRes))
-            }
-        },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
                 Text(
-                    text = getTimelineMessage(context),
-                    style = MaterialTheme.typography.bodyMedium
+                    text = stringResource(id = titleRes),
+                    style = MaterialTheme.typography.titleLarge,
                 )
-                Text(
-                    text = stringResource(id = R.string.label_timeline_title),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Android17Schedule()
             }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                onDismiss()
-                CustomTabsBrowser.launchUrl(context, R.string.url_android_releases)
-            }) {
-                Text(text = stringResource(id = R.string.label_timeline_releases))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(id = android.R.string.cancel))
-            }
-        },
-    )
-}
 
-@Preview
-@Composable
-private fun Android17Schedule() {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Image(
-            painter = painterResource(id = R.drawable.android_17_schedule),
-            contentDescription = null,
-            modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .height(160.dp)
-                .aspectRatio(949f / 396),
-        )
+            Text(
+                text = getTimelineMessage(context),
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            AndroidScheduleArtist(
+                betaReleaseMonth = AndroidNextEasterEgg.BETA_RELEASE_MONTH,
+                platformStabilityMonth = AndroidNextEasterEgg.PLATFORM_STABILITY_MONTH,
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TextButton(onClick = {
+                    scope.launch {
+                        sheetState.hide()
+                        onDismiss()
+                    }
+                }) {
+                    Text(text = stringResource(id = android.R.string.cancel))
+                }
+                TextButton(onClick = {
+                    scope.launch {
+                        sheetState.hide()
+                        onDismiss()
+                    }
+                    uriHandler.openUri(androidReleasesUrl)
+                }) {
+                    Text(text = stringResource(id = R.string.label_timeline_releases))
+                }
+            }
+        }
     }
 }
 
 private fun getTimelineMessage(context: Context): String {
-    val nowDate = Calendar.getInstance().setDateZero()
+    val nowDate = LocalDate.now()
     val releaseDate = getReleaseDate()
-    return if (nowDate.after(releaseDate)) {
+    return if (nowDate.isAfter(releaseDate)) {
         context.getString(R.string.summary_android_release_pushed)
     } else {
         context.getString(R.string.summary_android_waiting)

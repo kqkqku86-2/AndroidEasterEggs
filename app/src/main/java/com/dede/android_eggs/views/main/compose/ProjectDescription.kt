@@ -9,14 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,7 +26,7 @@ import com.dede.android_eggs.resources.R as StringsR
 @Preview(showBackground = true)
 @Composable
 fun ProjectDescription() {
-    var konfettiState by LocalKonfettiState.current
+    val konfettiController = LocalKonfettiState.current
 
     Column(
         modifier = Modifier
@@ -41,14 +38,14 @@ fun ProjectDescription() {
             modifier = Modifier.padding(horizontal = 4.dp)
         ) {
             EasterEggLogo(
-                res = R.mipmap.ic_launcher_round,
+                res = R.mipmap.ic_launcher_17_round,
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(44.dp)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = ripple(false)
                     ) {
-                        konfettiState = true
+                        konfettiController.trigger()
                     },
                 contentDescription = stringResource(id = StringsR.string.app_name)
             )
@@ -76,8 +73,7 @@ fun ProjectDescription() {
         Wavy(
             modifier = Modifier.fillMaxWidth()
                 .padding(vertical = 26.dp),
-            color = colorScheme.secondaryContainer,
-            strokeWidth = 0.9.dp,
+            strokeWidth = 1.dp,
             amplitude = 0.7f,
             wavelength = 26.dp,
         )

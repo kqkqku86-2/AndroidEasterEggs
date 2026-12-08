@@ -1,19 +1,18 @@
 package com.android_k.egg;
 
+import com.dede.basic.provider.AndroidVersion;
+
 import static com.dede.basic.provider.TimelineEvent.timelineEvent;
 
 import android.content.ComponentName;
 import android.content.Context;
-import android.os.Build;
 
 import androidx.annotation.NonNull;
 
 import com.dede.basic.provider.BaseEasterEgg;
-import com.dede.basic.provider.ComponentProvider;
+import com.dede.basic.provider.ComponentProvider.Component;
 import com.dede.basic.provider.EasterEgg;
 import com.dede.basic.provider.EasterEggGroup;
-import com.dede.basic.provider.EasterEggProvider;
-import com.dede.basic.provider.EasterEggProviderKt;
 import com.dede.basic.provider.SnapshotProvider;
 import com.dede.basic.provider.TimelineEvent;
 
@@ -26,25 +25,24 @@ import dagger.Provides;
 import dagger.hilt.InstallIn;
 import dagger.hilt.components.SingletonComponent;
 import dagger.multibindings.IntoSet;
-import kotlin.ranges.IntRange;
 
 @Module
 @InstallIn(SingletonComponent.class)
-public class AndroidKitKatEasterEgg implements EasterEggProvider, ComponentProvider {
+public class AndroidKitKatEasterEgg {
 
     @NonNull
     @IntoSet
     @Provides
     @Singleton
-    @Override
-    public BaseEasterEgg provideEasterEgg() {
+    public static BaseEasterEgg provideEasterEgg() {
         return new EasterEggGroup(
                 new EasterEgg(
                         R.drawable.k_android_logo,
                         R.string.k_dessert_case,
                         R.string.k_android_nickname,
-                        new IntRange(Build.VERSION_CODES.KITKAT, Build.VERSION_CODES.KITKAT_WATCH),
-                        PlatLogoActivity.class
+                        AndroidVersion.KITKAT,
+                        PlatLogoActivity.class,
+                        List.of(AndroidVersion.KITKAT_WATCH)
                 ) {
                     @Override
                     public SnapshotProvider provideSnapshotProvider() {
@@ -55,9 +53,8 @@ public class AndroidKitKatEasterEgg implements EasterEggProvider, ComponentProvi
                         R.drawable.k_platlogo_preview,
                         R.string.k_key_lime_pie,
                         R.string.k_preview_nickname,
-                        EasterEggProviderKt.toRange(Build.VERSION_CODES.KITKAT),
-                        com.android_k.egg.preview.PlatLogoActivity.class,
-                        EasterEggProviderKt.toRange(EasterEgg.VERSION_CODES_FULL.K_PREVIEW)
+                        AndroidVersion.KITKAT_PREVIEW,
+                        com.android_k.egg.preview.PlatLogoActivity.class
                 ) {
                     @Override
                     public com.android_k.egg.preview.SnapshotProvider provideSnapshotProvider() {
@@ -71,13 +68,12 @@ public class AndroidKitKatEasterEgg implements EasterEggProvider, ComponentProvi
     @IntoSet
     @Provides
     @Singleton
-    @Override
-    public Component provideComponent() {
+    public static Component provideComponent() {
         return new Component(
                 R.drawable.k_platlogo,
                 R.string.k_dessert_case,
                 R.string.k_android_nickname,
-                new IntRange(Build.VERSION_CODES.KITKAT, Build.VERSION_CODES.KITKAT_WATCH)
+                AndroidVersion.KITKAT, List.of(AndroidVersion.KITKAT_WATCH)
         ) {
             @Override
             public boolean isSupported() {
@@ -102,17 +98,22 @@ public class AndroidKitKatEasterEgg implements EasterEggProvider, ComponentProvi
     @Provides
     @Singleton
     @NonNull
-    @Override
-    public List<TimelineEvent> provideTimelineEvents() {
+    public static List<TimelineEvent> provideTimelineEvents() {
         TimelineEvent e2 = timelineEvent(
-                Build.VERSION_CODES.KITKAT,
+                AndroidVersion.KITKAT,
                 "K.\nReleased publicly as Android 4.4 in October 2013."
         );
         e2.setAndroidLogo(R.drawable.k_android_logo_2014_2015);
         return List.of(
                 timelineEvent(
-                        Build.VERSION_CODES.KITKAT_WATCH,
+                        AndroidVersion.KITKAT_WATCH,
                         "K for watches.\nReleased publicly as Android 4.4W in June 2014."
+                ),
+                // Release date source: AOSP commit 06c0e408 "OK, now it's a release." (2013-08-08).
+                // https://android.googlesource.com/platform/frameworks/base/+/06c0e408
+                timelineEvent(
+                        AndroidVersion.KITKAT_PREVIEW,
+                        "K Preview.\nKey Lime Pie preview build in August 2013."
                 ),
                 e2
         );

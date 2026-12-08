@@ -2,16 +2,7 @@ package com.dede.android_eggs.crash
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.BitmapFactory
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,11 +23,9 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Screenshot
 import androidx.compose.material.icons.rounded.SentimentDissatisfied
 import androidx.compose.material3.Card
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.colorScheme
@@ -51,41 +39,54 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.crash.Utilities.getCrashTitle
 import com.dede.android_eggs.crash.Utilities.getDeviceInfo
-import com.dede.android_eggs.crash.Utilities.getStackTraceString
 import com.dede.basic.Utils
 import kotlin.system.exitProcess
+
+@Composable
+private fun IconActionButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    imageVector: ImageVector,
+    contentDescription: String? = null,
+) {
+    FilledTonalIconButton(
+        onClick = onClick,
+        modifier = Modifier.size(56.dp) then modifier,
+    ) {
+        Icon(imageVector = imageVector, contentDescription = contentDescription)
+    }
+}
 
 @Composable
 @Preview(showSystemUi = true)
 internal fun CrashScreen(
     padding: PaddingValues = PaddingValues(0.dp),
-    tr: Throwable = IllegalStateException("test"),
-    screenshotPath: String? = null
+    title: String = "[Bug] App Crash: java.lang.IllegalStateException: test",
+    details: String = "Thread: main, Time: 2026-10-22 15:04:05,\n" +
+        "java.lang.IllegalStateException: test\n" +
+        "\tat com.dede.android_eggs.crash.CrashScreen(CrashScreen.kt:1)",
 ) {
     var expanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
-    val titleSpan = remember(tr) {
+    val titleSpan = remember(title) {
         buildAnnotatedString {
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                append(tr.getCrashTitle())
+                append(title)
             }
         }
     }
-    val bodySpan = remember(tr) {
+    val bodySpan = remember(details) {
         buildAnnotatedString {
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
                 append(context.getDeviceInfo())
@@ -93,11 +94,9 @@ internal fun CrashScreen(
 
             append("\n")
 
-            append(tr.getStackTraceString())
+            append(details)
         }
     }
-
-    var showScreenshot by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.padding(padding)) {
         Column(
@@ -136,9 +135,7 @@ internal fun CrashScreen(
                         modifier = Modifier
                             .weight(1f)
                             .padding(16.dp),
-                        maxLines = if (expanded) Int.MAX_VALUE else 1,
                         style = typography.bodySmall,
-                        overflow = TextOverflow.Ellipsis,
                     )
                     if (!expanded) {
                         Icon(
@@ -168,11 +165,10 @@ internal fun CrashScreen(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 36.dp)
-                .navigationBarsPadding()
                 .fillMaxWidth(fraction = 0.8f),
             horizontalArrangement = Arrangement.SpaceAround
         ) {
-            FloatingActionButton(
+            IconActionButton(
                 onClick = {
                     val intent = Utils.getLaunchIntent(context)
                     if (intent != null) {
@@ -180,72 +176,24 @@ internal fun CrashScreen(
                         context.startActivity(intent)
                     }
                 },
-                shape = FloatingActionButtonDefaults.largeShape
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.RestartAlt,
-                    contentDescription = null
-                )
-            }
-            if (screenshotPath != null) {
-                FloatingActionButton(
-                    onClick = {
-                        showScreenshot = true
-                    },
-                    shape = FloatingActionButtonDefaults.largeShape
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Screenshot,
-                        contentDescription = null
-                    )
-                }
-            }
-            FloatingActionButton(
+                imageVector = Icons.Rounded.RestartAlt,
+            )
+            IconActionButton(
                 onClick = {
-                    Utilities.copyThrowablePlantText(context, tr)
+                    Utilities.copyCrashReport(context, title, details)
                 },
-                shape = FloatingActionButtonDefaults.largeShape
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.ContentCopy,
-                    contentDescription = null
-                )
-            }
-            FloatingActionButton(
+                imageVector = Icons.Rounded.ContentCopy,
+            )
+            IconActionButton(
                 onClick = {
-                    val intent = Utilities.createNewIssueIntent(context, tr)
+                    val intent = Utilities.createNewIssueIntent(context, title, details)
                     try {
                         context.startActivity(intent)
                     } catch (_: ActivityNotFoundException) {
                     }
-                    Utilities.copyThrowablePlantText(context, tr)
+                    Utilities.copyCrashReport(context, title, details)
                 },
-                shape = FloatingActionButtonDefaults.largeShape
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.BugReport,
-                    contentDescription = null
-                )
-            }
-        }
-
-        AnimatedVisibility(
-            visible = showScreenshot && screenshotPath != null,
-            modifier = Modifier.align(Alignment.Center),
-            enter = fadeIn() + slideInVertically { it / 2 },
-            exit = fadeOut() + slideOutVertically { it / 2 },
-        ) {
-            val imageBitmap = remember(screenshotPath) {
-                BitmapFactory.decodeFile(screenshotPath).asImageBitmap()
-            }
-            Image(
-                bitmap = imageBitmap,
-                contentDescription = null,
-                modifier = Modifier
-                    .border(2.dp, Color.Red)
-                    .clickable {
-                        showScreenshot = false
-                    },
+                imageVector = Icons.Rounded.BugReport,
             )
         }
     }

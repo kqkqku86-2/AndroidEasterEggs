@@ -1,18 +1,114 @@
 # Changelog
 
-### v4.4.5
+### v5.8.0 (2026-12-08)
 
+- Add Android 18 (Daifuku) timeline
+- Add custom egg maker with icons, effects, and backgrounds [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
+- Add Cat gallery search for Neko and favorites [#1057](https://github.com/hushenghao/AndroidEasterEggs/issues/1057)
+- Add Material You colors to Jelly Bean egg
+- Support hex input in color picker [#1053](https://github.com/hushenghao/AndroidEasterEggs/issues/1053)
+- Fix egg colors following app color source
+- Fix missing preview and Beta egg release dates
+- Fix snapshot distortion and overlap at small sizes
+- Rework theme color picker to hue-only
+- Improve privacy consent and permission handling [#1058](https://github.com/hushenghao/AndroidEasterEggs/issues/1058)
+
+### v5.7.0 (2026-11-24)
+
+- Add Android App Functions support (Android 16+)
+- Add GitHub Pages
+- Add local egg play statistics
+- Add a slider for highlighted egg count
+- Add a subtle logo backdrop to the home egg cards
+- Improve app startup time with Baseline Profiles
+- Fix QPR API level range display (e.g. 36–36.1) and add Android 17.2
+- Migrate clock and date handling to java.time (core library desugaring)
+- Complete translations across all modules
+- Upgrade project dependencies
+
+### v5.6.0 (2026-10-20)
+
+- Add restore defaults to data backup
+- Adapt home settings drawer for large screens
+- Blur the screen behind the snapshot preview
+- Add voice search to the home search bar
+- Search eggs with keywords in any order
+- Improve Play review prompt timing
+- Add a GitHub star prompt to F-Droid
+- Fix preview easter egg API level display
+- Upgrade min supported version to Android 7.0
+- Rework the color picker with a square palette and preset swatches
+- Upgrade project dependencies
+
+### v5.5.0 (2026-09-08)
+
+- Get wallpaper colors for dynamic color on unsupported devices
+- Adapt the home settings drawer for large screens
+- Add print support to the Cat Editor
+- Fix the Cat Editor's favorite records crash issue [#688](https://github.com/hushenghao/AndroidEasterEggs/issues/688)
+- Sync Android 17 Landroid word pool with upstream AOSP
+- Use a static splash icon below Android 12 to avoid animation jank
+- Sync the in-app night mode to the system, so the splash screen follows the theme setting on Android 12+
+- Code cleanup and refactoring
+
+### v5.4.0 (2026-08-04)
+
+- Add shadow/glow effect to cat editor drawing
+- Base eggs support add shortcut
+- Neko controls widget use system color
+- Change icon shape sort
+- Merge alpha track into beta, remove experimental version UI
+- Remove zoom animation from version check update button
+- Code cleanup and refactoring
+
+### v5.3.0 (2026-07-15)
+
+- Add custom seed color theme generation
+- Add more SplashScreen icon
+- Add data backup and restore feature
+- Fix landroid camera zoom not resetting after exiting autopilot [#913](https://github.com/hushenghao/AndroidEasterEggs/issues/913)
+
+### v5.2.0 (2026-07-01)
+
+- Add Android base version egg [#879](https://github.com/hushenghao/AndroidEasterEggs/issues/879)
+- Fix MIUI dark theme [#898](https://github.com/hushenghao/AndroidEasterEggs/issues/898) [#899](https://github.com/hushenghao/AndroidEasterEggs/issues/899)
+- Known issue fixes
+
+### v5.1.0 (2026-06-26)
+
+- Fix Android 17 "In Space" notification not dismissed after exiting game [#883](https://github.com/hushenghao/AndroidEasterEggs/issues/883)
+- Known issue fixes
+
+### v5.0.0 (2026-06-17)
+
+- Sync Android 17 Egg [#791](https://github.com/hushenghao/AndroidEasterEggs/issues/791)
+- Known issue fixes
+
+### v4.5.1 (2026-05-07)
+
+- Add option to change app icon [#828](https://github.com/hushenghao/AndroidEasterEggs/issues/828)
+- Add analog clock widget dial styles
+- Neko controls widget add day theme
+- Update App icon [#826](https://github.com/hushenghao/AndroidEasterEggs/issues/826)
+- Update splash screen icon
+- Android 16 Landroid add progress notifications as live updates [#829](https://github.com/hushenghao/AndroidEasterEggs/issues/829)
+- Known issue fixes
+
+### v4.5.0 (2026-04-20)
+
+- Add Android 17 Platlogo (Decompiled version) 🎉🎉🎉[#822](https://github.com/hushenghao/AndroidEasterEggs/issues/822)
 - Add Neko Controls Widget [#804](https://github.com/hushenghao/AndroidEasterEggs/issues/804)
-- Update Android 17 platlogo [#800](https://github.com/hushenghao/AndroidEasterEggs/issues/800)
+- Add Android T beta Egg [#805](https://github.com/hushenghao/AndroidEasterEggs/issues/805)
 - Add Android M preview Egg [#790](https://github.com/hushenghao/AndroidEasterEggs/issues/790)
+- Add Android N preview Egg [#809](https://github.com/hushenghao/AndroidEasterEggs/issues/809)
 - Add Android K preview Egg [#801](https://github.com/hushenghao/AndroidEasterEggs/issues/801)
+- Add Bulgarian translations [#814](https://github.com/hushenghao/AndroidEasterEggs/issues/814)
+- Make Analog clock widget configurable
 - Easter Egg item add swipe guide
 - Cat Editor add zoom haptic feedback
 - Fix search bar software keyboard not show automatically
 - Fix check update network error crash [#797](https://github.com/hushenghao/AndroidEasterEggs/issues/797)
 - Known issue fixes
-- Upgrade project dependencies
-- Update translations
 
 ### v4.4.4 (2026-03-24)
 

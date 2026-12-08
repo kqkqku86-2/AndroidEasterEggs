@@ -14,6 +14,8 @@ files:
         zh-CN: "zh"
         es-ES: "es"
         pt-PT: "pt"
+        sq: "sq"
+        fa: "fa"
 
   - source: "/core/resources/src/main/res/values/languages.xml"
     translation: "/core/resources/src/main/res/values-%android_code%/%original_file_name%"
@@ -24,6 +26,8 @@ files:
         zh-CN: "zh"
         es-ES: "es"
         pt-PT: "pt"
+        sq: "sq"
+        fa: "fa"
 
   # AndroidNext
   - source: "/eggs/AndroidNext/src/main/res/values/strings.xml"
@@ -35,6 +39,8 @@ files:
         zh-CN: "zh"
         es-ES: "es"
         pt-PT: "pt"
+        sq: "sq"
+        fa: "fa"
 
   # RocketLauncher
   - source: "/eggs/RocketLauncher/src/main/res/values/strings.xml"
@@ -46,3 +52,18 @@ files:
         zh-CN: "zh"
         es-ES: "es"
         pt-PT: "pt"
+        sq: "sq"
+        fa: "fa"
+
+  # AnalogClockWidget
+  - source: "/feature/analog-clock-widget/src/main/res/values/strings.xml"
+    translation: "/feature/analog-clock-widget/src/main/res/values-%android_code%/%original_file_name%"
+    update_option: update_as_unapproved
+    skip_untranslated_files: true
+    languages_mapping:
+      android_code:
+        zh-CN: "zh"
+        es-ES: "es"
+        pt-PT: "pt"
+        sq: "sq"
+        fa: "fa"

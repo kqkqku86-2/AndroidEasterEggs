@@ -10,8 +10,10 @@ dependencies {
     implementation(project(":core:composable"))
     implementation(project(":core:resources"))
     implementation(project(":core:shortcut"))
+    implementation(project(":core:egg-stats"))
 
     // cats
+    implementation(project(":eggs:CinnamonBun"))
     implementation(project(":eggs:Baklava"))
     implementation(project(":eggs:Tiramisu"))
     implementation(project(":eggs:S"))
@@ -25,6 +27,7 @@ dependencies {
     implementation(project(":eggs:IceCreamSandwich"))
 
     implementation(libs.androidx.startup)
+    implementation(libs.androidx.activity)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)

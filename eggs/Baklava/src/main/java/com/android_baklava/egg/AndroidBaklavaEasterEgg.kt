@@ -1,8 +1,9 @@
 package com.android_baklava.egg
 
+import com.dede.basic.provider.AndroidVersion
+
 import android.content.ComponentName
 import android.content.Context
-import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -12,18 +13,17 @@ import com.android_baklava.egg.landroid.DreamUniverse
 import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.ComponentProvider
 import com.dede.basic.provider.EasterEgg
-import com.dede.basic.provider.EasterEgg.VERSION_CODES_FULL.toFullApiLevel
 import com.dede.basic.provider.EasterEggProvider
+import com.dede.basic.provider.EggPrivacySpec
 import com.dede.basic.provider.SnapshotProvider
 import com.dede.basic.provider.TimelineEvent
-import com.dede.basic.provider.toRange
 import com.dede.basic.requireDrawable
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import java.util.Random
 import javax.inject.Singleton
 
@@ -39,12 +39,20 @@ object AndroidBaklavaEasterEgg : EasterEggProvider, ComponentProvider {
             iconRes = R.drawable.baklava_android16_patch_adaptive,
             nameRes = R.string.baklava_egg_name,
             nicknameRes = R.string.baklava_android_nickname,
-            apiLevelRange = Build.VERSION_CODES.BAKLAVA.toRange(),
+            version = AndroidVersion.BAKLAVA, additionalVersions = listOf(AndroidVersion.BAKLAVA_1),
             actionClass = PlatLogoActivity::class.java,
-            fullApiLevelRange = Build.VERSION_CODES.BAKLAVA.toFullApiLevel()..VERSION_CODES_FULL.BAKLAVA_1
         ) {
             override fun provideSnapshotProvider(): SnapshotProvider {
                 return SP()
+            }
+
+            override fun providePrivacySpec(): EggPrivacySpec {
+                return EggPrivacySpec(
+                    consentPolicy = EggPrivacySpec.ConsentPolicy.NONE,
+                    runtimePermissions = listOf(
+                        EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS,
+                    ),
+                )
             }
         }
     }
@@ -55,16 +63,14 @@ object AndroidBaklavaEasterEgg : EasterEggProvider, ComponentProvider {
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
             TimelineEvent(
-                2025, Calendar.MAY,
-                Build.VERSION_CODES.BAKLAVA,
+                2025, Month.MAY,
+                AndroidVersion.BAKLAVA,
                 "Baklava."
             ),
             TimelineEvent(
-                2025, Calendar.DECEMBER,
-                Build.VERSION_CODES.BAKLAVA,
+                2025, Month.DECEMBER,
+                AndroidVersion.BAKLAVA_1,
                 "Baklava.\nAndroid 16.1",
-                // Build.VERSION_CODES_FULL.BAKLAVA_1
-                EasterEgg.VERSION_CODES_FULL.BAKLAVA_1
             )
         )
     }
@@ -77,7 +83,7 @@ object AndroidBaklavaEasterEgg : EasterEggProvider, ComponentProvider {
             R.drawable.baklava_android16_patch_adaptive,
             R.string.baklava_egg_name,
             R.string.baklava_android_nickname,
-            Build.VERSION_CODES.BAKLAVA
+            AndroidVersion.BAKLAVA, listOf(AndroidVersion.BAKLAVA_1)
         ) {
             override fun isSupported(): Boolean = true
 

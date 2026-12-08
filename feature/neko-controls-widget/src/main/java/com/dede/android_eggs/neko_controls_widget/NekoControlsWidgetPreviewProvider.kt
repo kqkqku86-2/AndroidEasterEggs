@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.dede.android_eggs.views.settings.compose.widgets.AppWidgetPinUtils
-import com.dede.android_eggs.views.settings.compose.widgets.WidgetPreviewProvider
+import com.dede.android_eggs.settings_ui.widgets.AppWidgetPinUtils
+import com.dede.android_eggs.settings_ui.widgets.WidgetPreviewProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -39,7 +39,7 @@ object NekoControlsWidgetPreviewProvider : WidgetPreviewProvider {
             modifier = modifier.then(Modifier.size(width = 320.dp, height = 180.dp)),
             factory = { context ->
                 LayoutInflater.from(context).inflate(
-                    R.layout.neko_controls_widget,
+                    R.layout.neko_controls_widget_compact,
                     parent,
                     false
                 ).apply {
@@ -50,15 +50,9 @@ object NekoControlsWidgetPreviewProvider : WidgetPreviewProvider {
                         cardView = findViewById(R.id.water_card),
                         progressView = findViewById(R.id.water_progress),
                         status = context.getString(R.string.neko_widget_water_status, 124),
-                        iconRes = com.android_r.egg.R.drawable.r_ic_water_filled,
+                        iconRes = R.drawable.neko_ic_water_filled,
                         backgroundRes = R.drawable.neko_card_water_low,
                         progress = 62,
-                    )
-                    bindCompactPreview(
-                        compactIcon = findViewById(R.id.water_compact_icon),
-                        compactStatus = findViewById(R.id.water_compact_status),
-                        iconRes = com.android_r.egg.R.drawable.r_ic_water_filled,
-                        status = context.getString(R.string.neko_widget_water_status, 124),
                     )
                     bindPreviewCard(
                         statusView = findViewById(R.id.food_status),
@@ -66,15 +60,9 @@ object NekoControlsWidgetPreviewProvider : WidgetPreviewProvider {
                         cardView = findViewById(R.id.food_card),
                         progressView = null,
                         status = context.getString(R.string.neko_widget_food_full),
-                        iconRes = com.android_r.egg.R.drawable.r_ic_foodbowl_filled,
+                        iconRes = R.drawable.neko_ic_food_bowl_filled,
                         backgroundRes = R.drawable.neko_card_food_high,
                         progress = null,
-                    )
-                    bindCompactPreview(
-                        compactIcon = findViewById(R.id.food_compact_icon),
-                        compactStatus = findViewById(R.id.food_compact_status),
-                        iconRes = com.android_r.egg.R.drawable.r_ic_foodbowl_filled,
-                        status = context.getString(R.string.neko_widget_food_full),
                     )
                     bindPreviewCard(
                         statusView = findViewById(R.id.toy_status),
@@ -82,15 +70,9 @@ object NekoControlsWidgetPreviewProvider : WidgetPreviewProvider {
                         cardView = findViewById(R.id.toy_card),
                         progressView = null,
                         status = context.getString(R.string.neko_widget_toy_curious),
-                        iconRes = com.android_r.egg.R.drawable.r_ic_toy_ball,
+                        iconRes = R.drawable.neko_ic_toy_ball,
                         backgroundRes = R.drawable.neko_card_toy_mid,
                         progress = null,
-                    )
-                    bindCompactPreview(
-                        compactIcon = findViewById(R.id.toy_compact_icon),
-                        compactStatus = findViewById(R.id.toy_compact_status),
-                        iconRes = com.android_r.egg.R.drawable.r_ic_toy_ball,
-                        status = context.getString(R.string.neko_widget_toy_curious),
                     )
                     bindPreviewCard(
                         statusView = findViewById(R.id.status_value),
@@ -98,17 +80,10 @@ object NekoControlsWidgetPreviewProvider : WidgetPreviewProvider {
                         cardView = findViewById(R.id.status_card),
                         progressView = null,
                         status = context.getString(R.string.neko_widget_status_thriving),
-                        iconRes = R.drawable.neko_card_cat,
+                        iconRes = R.drawable.neko_ic_cat,
                         backgroundRes = R.drawable.neko_card_info_high,
                         progress = null,
                     )
-                    bindCompactPreview(
-                        compactIcon = findViewById(R.id.status_compact_icon),
-                        compactStatus = findViewById(R.id.status_compact_value),
-                        iconRes = R.drawable.neko_card_cat,
-                        status = context.getString(R.string.neko_widget_status_thriving),
-                    )
-                    applyCompactPreviewLayout()
                 }
             },
         )
@@ -135,30 +110,9 @@ private fun bindPreviewCard(
     }
 }
 
-private fun bindCompactPreview(
-    compactIcon: ImageView,
-    compactStatus: TextView,
-    iconRes: Int,
-    status: String,
-) {
-    compactIcon.setImageResource(iconRes)
-    compactStatus.text = status
-}
-
 private fun android.view.View.disableCardClick() {
     findViewById<android.view.View>(R.id.water_card).isClickable = false
     findViewById<android.view.View>(R.id.food_card).isClickable = false
     findViewById<android.view.View>(R.id.toy_card).isClickable = false
     findViewById<android.view.View>(R.id.status_card).isClickable = false
-}
-
-private fun android.view.View.applyCompactPreviewLayout() {
-    findViewById<android.view.View>(R.id.water_regular_content).visibility = android.view.View.GONE
-    findViewById<android.view.View>(R.id.water_compact_content).visibility = android.view.View.VISIBLE
-    findViewById<android.view.View>(R.id.food_regular_content).visibility = android.view.View.GONE
-    findViewById<android.view.View>(R.id.food_compact_content).visibility = android.view.View.VISIBLE
-    findViewById<android.view.View>(R.id.toy_regular_content).visibility = android.view.View.GONE
-    findViewById<android.view.View>(R.id.toy_compact_content).visibility = android.view.View.VISIBLE
-    findViewById<android.view.View>(R.id.status_regular_content).visibility = android.view.View.GONE
-    findViewById<android.view.View>(R.id.status_compact_content).visibility = android.view.View.VISIBLE
 }

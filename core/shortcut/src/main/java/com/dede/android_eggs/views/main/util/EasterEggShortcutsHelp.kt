@@ -29,10 +29,10 @@ import com.dede.basic.cachedExecutor
 import com.dede.basic.cancel
 import com.dede.basic.delay
 import com.dede.basic.dp
-import com.dede.basic.isAdaptiveIconDrawable
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.requireDrawable
 import com.dede.basic.toast
+import com.dede.basic.withBackground
 import kotlin.math.max
 import kotlin.math.min
 
@@ -40,11 +40,20 @@ object EasterEggShortcutsHelp {
 
     private const val EXTRA_SHORTCUT_ID = "extra_shortcut_id"
 
+    /** Stable egg id of the shortcut target, used to record the play history. */
+    const val EXTRA_EGG_ID = "extra_egg_id"
+
+    /** Legacy full api level range extras, kept to read old pinned shortcuts. */
+    const val EXTRA_EGG_API_LEVEL_FIRST = "extra_egg_api_level_first"
+    const val EXTRA_EGG_API_LEVEL_LAST = "extra_egg_api_level_last"
+
     private const val FORMAT_DYNAMIC_SHORTCUT_ID = "dynamic_shortcut_android_%d"
     private const val FORMAT_PIN_SHORTCUT_ID = "android_%d"
 
     private fun EasterEgg.shortcutIdNum(): Int {
-        return this.hashCode()
+        // Derived from the stable string id. Pinned shortcuts created before the id
+        // refactor keep their old id and may show up as duplicates; that is accepted.
+        return id.hashCode()
     }
 
     private class UpdateShortcutsRunnable(
@@ -137,7 +146,7 @@ object EasterEggShortcutsHelp {
         }
         val label = context.getString(egg.nameRes)
         val icon = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            if (context.isAdaptiveIconDrawable(egg.iconRes)) {
+            if (context.withBackground(egg.iconRes)) {
                 val size = max(48.dp, 192)
                 val circleBitmap = context.requireDrawable(egg.iconRes)
                     .toBitmap(size, size)
@@ -160,10 +169,10 @@ object EasterEggShortcutsHelp {
             .setShortLabel(label)
             .setLongLabel(label)
             .applyIf(!isPinShortcut) {
-                setRank(egg.apiLevel)
+                setRank(egg.version.fullApiLevel)
             }
             .applyNotNull(clazz) {
-                val eggIntent = createTargetIntent(context, clazz)
+                val eggIntent = createTargetIntent(context, egg, it)
                     .putExtra(EXTRA_SHORTCUT_ID, shortcutId)
 
                 val mainIntent = Utils.getLaunchIntent(context)
@@ -177,8 +186,13 @@ object EasterEggShortcutsHelp {
             .build()
     }
 
-    private fun createTargetIntent(context: Context, targetClass: Class<out Activity>): Intent {
+    private fun createTargetIntent(
+        context: Context,
+        egg: EasterEgg,
+        targetClass: Class<out Activity>,
+    ): Intent {
         return Intent(Intent.ACTION_VIEW).setClass(context, targetClass)
+            .putExtra(EXTRA_EGG_ID, egg.id)
     }
 
     fun isSupportShortcut(egg: EasterEgg): Boolean {

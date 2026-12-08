@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3Api::class)
-
 package com.dede.android_eggs.views.main
 
 import androidx.compose.animation.ContentTransform
@@ -8,34 +6,43 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
-import com.dede.android_eggs.navigation.BottomSheetSceneStrategy
-import com.dede.android_eggs.navigation.DeepLink
+import com.dede.android_eggs.composable.appbar.LocalHazeEnabled
+import com.dede.android_eggs.composable.appbar.LocalOverlayHazeState
+import com.dede.android_eggs.local_provider.rememberCustomTabsUriHandler
 import com.dede.android_eggs.navigation.EasterEggsDestination
-import com.dede.android_eggs.navigation.EasterEggsDestination.AnimatorDisabledAlertDialog
-import com.dede.android_eggs.navigation.EasterEggsDestination.DestinationProps
 import com.dede.android_eggs.navigation.EasterEggsDestination.EasterEggs
-import com.dede.android_eggs.navigation.EasterEggsDestination.WelcomeDialog
 import com.dede.android_eggs.navigation.LocalNavigator
+import com.dede.android_eggs.navigation.LocalOverlayManager
+import com.dede.android_eggs.navigation.LocalResultStore
 import com.dede.android_eggs.navigation.Navigator.Companion.rememberNavigator
-import com.dede.android_eggs.navigation.rememberEasterEggsDestinations
+import com.dede.android_eggs.navigation.OverlayContentProvider
+import com.dede.android_eggs.navigation.OverlayManager
+import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.android_eggs.navigation.rememberNavigationState
+import com.dede.android_eggs.navigation.rememberResultStore
 import com.dede.android_eggs.navigation.toEntries
+import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.views.main.compose.LocalKonfettiState
-import com.dede.android_eggs.views.main.compose.isAgreedPrivacyPolicy
-import com.dede.android_eggs.views.main.compose.rememberKonfettiState
-import com.dede.basic.Utils
-import com.dede.android_eggs.views.main.compose.AnimatorDisabledAlertDialog as AnimatorDisabledAlert
+import com.dede.android_eggs.views.main.compose.rememberKonfettiController
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.LocalHazeBlurStyle
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 private const val DURATION = 400
 private const val SCALE = 0.88f
@@ -61,68 +68,84 @@ private fun popTransition(): ContentTransform {
 
 @Composable
 fun EasterEggsNavHost(
+    destinations: Set<@JvmSuppressWildcards EasterEggsDestination>,
+    overlayContentProviders: Set<@JvmSuppressWildcards OverlayContentProvider>,
+    overlayManager: OverlayManager,
     modifier: Modifier = Modifier,
 ) {
     val navigationState = rememberNavigationState(startRoute = EasterEggs)
     val navigator = rememberNavigator(navigationState)
+    val resultStore = rememberResultStore()
+    val konfettiController = rememberKonfettiController()
+    val uriHandler = rememberCustomTabsUriHandler()
+    // Sources everything the window draws, so a full screen overlay can blur the whole screen
+    // behind it. Screens keep their own content scoped state, see HazeScaffold.
+    val overlayHazeState = rememberHazeState()
+    val hazeEnabled = rememberPrefValue(AppSettings.hazeBlur)
+    val localHazeBlurStyle = LocalHazeBlurStyle.current
+    val hazeBlurStyle = remember(localHazeBlurStyle, hazeEnabled) {
+        localHazeBlurStyle.then(HazeBlurStyle { blurEnabled(hazeEnabled) })
+    }
     CompositionLocalProvider(
+        LocalUriHandler provides uriHandler,
         LocalNavigator provides navigator,
-        LocalKonfettiState provides rememberKonfettiState(),
+        LocalResultStore provides resultStore,
+        LocalOverlayManager provides overlayManager,
+        LocalKonfettiState provides konfettiController,
+        LocalOverlayHazeState provides overlayHazeState,
+        LocalHazeBlurStyle provides hazeBlurStyle,
+        LocalHazeEnabled provides hazeEnabled,
     ) {
-        val onBack = { navigator.goBack() }
-        val entryProvider = entryProvider {
-            val navDestinations = rememberEasterEggsDestinations()
-            navDestinations.forEach { dest ->
-                when (dest.type) {
-                    EasterEggsDestination.Type.Composable -> {
-                        entry(dest.route) {
-                            val properties = DestinationProps(it)
-                            dest.Content(properties)
-                        }
-                    }
-                    EasterEggsDestination.Type.Dialog -> {
-                        entry(key = dest.route, metadata = DialogSceneStrategy.dialog()) {
-                            val properties = DestinationProps(it, onBack = onBack)
-                            dest.Content(properties)
-                        }
-                    }
-                    EasterEggsDestination.Type.BottomSheet -> {
-                        entry(
-                            key = dest.route,
-                            metadata = BottomSheetSceneStrategy.bottomSheet(customBottomSheet = true)
-                        ) {
-                            val properties = DestinationProps(it, onBack = onBack)
-                            dest.Content(properties)
-                        }
-                    }
-                }
+        // Entries are resolved by route class, mirroring the official "direct entry provider
+        // function" pattern from the Navigation3 docs (developer.android.com/guide/navigation/
+        // navigation-3/basics): parameterized routes like CatEditor(seed) navigate with
+        // instances that differ from dest.route, so the nav3 DSL's instance-keyed entry()
+        // cannot match them and NavEntry(key) is built manually per resolved destination.
+        val entryProvider = remember(destinations) {
+            val destinationsByClass = destinations.associateBy { it.route::class }
+            val fallback: (NavKey) -> Nothing = { throw IllegalStateException("Unknown screen $it") }
+            val lookup: (NavKey) -> NavEntry<NavKey> = { key ->
+                val destination = destinationsByClass[key::class] ?: fallback(key)
+                NavEntry(key) { destination.Content(key) }
             }
+            lookup
         }
-        NavDisplay(
-            modifier = modifier,
-            entries = navigationState.toEntries(entryProvider),
-            onBack = onBack,
-            sceneStrategy = remember {
-                DialogSceneStrategy<NavKey>() then BottomSheetSceneStrategy()
-            },
-            transitionSpec = { navTransition() },
-            popTransitionSpec = { popTransition() },
-            predictivePopTransitionSpec = { popTransition() },
-        )
+        // Overlays which are not windows of their own draw in this Box, above the navigation
+        // content, and being the topmost hit target they also keep it from being touched.
+        Box(modifier = modifier.fillMaxSize()) {
+            val overlayRoute by overlayManager.currentRoute.collectAsStateWithLifecycle()
+            NavDisplay(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .then(
+                        if (hazeEnabled) {
+                            Modifier.hazeSource(overlayHazeState)
+                        } else {
+                            Modifier
+                        }
+                    )
+                    .then(
+                        // A window of its own already keeps the content behind it out of reach
+                        // of accessibility services, an overlay in this window does not.
+                        if (overlayRoute is OverlayRoute.InWindowOverlay) {
+                            Modifier.semantics { hideFromAccessibility() }
+                        } else {
+                            Modifier
+                        }
+                    ),
+                entries = navigationState.toEntries(entryProvider),
+                onBack = { navigator.goBack() },
+                transitionSpec = { navTransition() },
+                popTransitionSpec = { popTransition() },
+                predictivePopTransitionSpec = { popTransition() },
+            )
 
-        val context = LocalContext.current
-        LaunchedEffect(navigator) {
-            if (!isAgreedPrivacyPolicy(context)) {
-                navigator.navigate(WelcomeDialog, true)
-            } else if (
-                !AnimatorDisabledAlert.isDontShowAgain(context) &&
-                !Utils.areAnimatorEnabled(context)
-            ) {
-                navigator.navigate(AnimatorDisabledAlertDialog, true)
-            } else {
-                DeepLink.handleNavKey(navigator)
-            }
+            LaunchOverlayFlow(overlayManager = overlayManager, navigator = navigator)
+
+            OverlayHost(
+                overlayManager = overlayManager,
+                contentProviders = overlayContentProviders,
+            )
         }
-
     }
 }

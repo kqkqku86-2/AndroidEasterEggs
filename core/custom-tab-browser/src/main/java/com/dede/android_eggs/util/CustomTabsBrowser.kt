@@ -5,11 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Browser
-import androidx.annotation.StringRes
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.net.toUri
-import com.dede.android_eggs.views.settings.compose.prefs.ThemePrefUtil
+import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.system_colors.SystemColors
 import com.dede.basic.bundleBuilder
 import com.dede.basic.createChooser
 import com.dede.basic.getConfigurationLocales
@@ -23,25 +23,21 @@ import com.dede.basic.getConfigurationLocales
 object CustomTabsBrowser {
 
     @JvmStatic
-    fun launchUrl(context: Context, @StringRes urlId: Int) {
-        launchUrl(context, context.getString(urlId).toUri())
-    }
-
-    @JvmStatic
     fun launchUrl(context: Context, url: String) {
         launchUrl(context, url.toUri())
     }
 
     @JvmStatic
     fun launchUrl(context: Context, uri: Uri) {
-        val colorScheme = when (ThemePrefUtil.getThemeModeValue(context)) {
-            ThemePrefUtil.DARK, ThemePrefUtil.AMOLED -> CustomTabsIntent.COLOR_SCHEME_DARK
-            ThemePrefUtil.LIGHT -> CustomTabsIntent.COLOR_SCHEME_LIGHT
+        val colorScheme = when (AppSettings.nightMode.get(context)) {
+            AppSettings.NIGHT_MODE_DARK,
+            AppSettings.NIGHT_MODE_AMOLED -> CustomTabsIntent.COLOR_SCHEME_DARK
+            AppSettings.NIGHT_MODE_LIGHT -> CustomTabsIntent.COLOR_SCHEME_LIGHT
             else -> CustomTabsIntent.COLOR_SCHEME_SYSTEM
         }
 
         val params = CustomTabColorSchemeParams.Builder()
-            .setToolbarColor(ThemeUtils.getThemedSurfaceColor())
+            .setToolbarColor(SystemColors.getSurfaceContainerColor(context))
             .build()
 
         val builder = CustomTabsIntent.Builder()

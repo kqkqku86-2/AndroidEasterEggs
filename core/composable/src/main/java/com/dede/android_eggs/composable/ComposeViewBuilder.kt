@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
@@ -20,7 +21,8 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.dede.android_eggs.views.settings.compose.prefs.ThemePrefUtil
+import com.dede.android_eggs.views.theme.settings.ColorSourcePrefUtil
+import com.dede.android_eggs.views.theme.settings.ThemePrefUtil
 import com.dede.android_eggs.views.theme.EasterEggsTheme
 import com.dede.basic.lifecycleOwnerCompat
 import com.dede.basic.savedStateOwnerCompat
@@ -54,7 +56,7 @@ fun ComposeViewBuilder(
         lifecycleOwner = lifecycleOwner,
         viewModelStoreOwner = viewModelStoreOwner,
         savedStateRegistryOwner = savedStateRegistryOwner,
-        builder = builder
+        builder = builder,
     )
 }
 
@@ -79,9 +81,16 @@ fun ComposeViewThemeBuilder(
 
 fun buildDarkThemeLoadingIndicator(activity: Activity): View {
     return ComposeViewBuilder(activity) {
-        EasterEggsTheme(themeMode = ThemePrefUtil.DARK) {
+        val colorSource by ColorSourcePrefUtil.rememberColorSourceState()
+        val seedColor by ColorSourcePrefUtil.rememberSeedColorState()
+        EasterEggsTheme(
+            themeMode = ThemePrefUtil.DARK,
+            colorSource = colorSource,
+            seedColor = seedColor,
+            syncSystemColors = false,
+        ) {
             LoadingIndicator(
-                modifier = Modifier.size(92.dp)
+                modifier = Modifier.size(92.dp),
             )
         }
     }
