@@ -312,38 +312,38 @@ public void onRequestPermissionsResult(int requestCode, String[] permissions, in
             super(context);
         }
 
-//        @Override
-//        protected Instant now() {
-//            final Instant realNow = super.now();
-//            final ZoneId tz = Clock.systemDefaultZone().getZone();
-//            final ZonedDateTime zdTime = realNow.atZone(tz);
-//            if (mOverride) {
-//                if (mOverrideHour < 0) {
-//                    mOverrideHour = zdTime.getHour();
-//                }
-//                return Clock.fixed(zdTime
-//                        .withHour(mOverrideHour)
-//                        .withMinute(mOverrideMinute)
-//                        .withSecond(0)
-//                        .toInstant(), tz).instant();
-//            } else {
-//                return realNow;
-//            }
-//        }
-
         @Override
-        public Calendar now() {
-            Calendar realNow = super.now();
+        protected Instant now() {
+            final Instant realNow = super.now();
+            final ZoneId tz = Clock.systemDefaultZone().getZone();
+            final ZonedDateTime zdTime = realNow.atZone(tz);
             if (mOverride) {
                 if (mOverrideHour < 0) {
-                    mOverrideHour = realNow.get(Calendar.HOUR_OF_DAY);
+                    mOverrideHour = zdTime.getHour();
                 }
-                realNow.set(Calendar.HOUR_OF_DAY, mOverrideHour);
-                realNow.set(Calendar.MINUTE, mOverrideMinute);
-                realNow.set(Calendar.SECOND, 0);
+                return Clock.fixed(zdTime
+                         .withHour(mOverrideHour)
+                         .withMinute(mOverrideMinute)
+                         .withSecond(0)
+                         .toInstant(), tz).instant();
+            } else {
+                return realNow;
             }
-            return realNow;
         }
+        
+//      @Override
+//        public Calendar now() {
+//            Calendar realNow = super.now();
+//            if (mOverride) {
+//                if (mOverrideHour < 0) {
+//                  mOverrideHour = realNow.get(Calendar.HOUR_OF_DAY);
+//                }
+//                realNow.set(Calendar.HOUR_OF_DAY, mOverrideHour);
+//                realNow.set(Calendar.MINUTE, mOverrideMinute);
+//                realNow.set(Calendar.SECOND, 0);
+//            }
+//            return realNow;
+//        }
 
         double toPositiveDegrees(double rad) {
             return (Math.toDegrees(rad) + 360 - 90) % 360;
