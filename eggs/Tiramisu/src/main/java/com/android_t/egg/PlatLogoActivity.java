@@ -18,19 +18,29 @@ package com.android_t.egg;
 
 import static android.graphics.PixelFormat.TRANSLUCENT;
 
+import android.Manifest;
 import android.animation.ObjectAnimator;
+import android.app.WallpaperManager;
 import android.app.ActionBar;
+import android.app.AlertDialog;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
+import android.text.format.Time;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
@@ -42,18 +52,18 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
+import android.net.Uri;
+import android.provider.Settings;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 import androidx.annotation.Nullable;
 
-import com.dede.android_eggs.analog_clock.AnalogClock;
-import com.dede.android_eggs.system_colors.SystemColor;
-import com.dede.android_eggs.system_colors.SystemColors;
+import com.dede.basic.views.AnalogClock;
+import com.dede.basic.DrawableKt;
 import com.dede.basic.SpUtils;
 
 import java.io.File;
-import java.time.Clock;
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.util.Calendar;
 
 /**
  * @hide
@@ -62,6 +72,7 @@ public class PlatLogoActivity extends Activity {
     private static final String TAG = "PlatLogoActivity";
 
     private static final String S_EGG_UNLOCK_SETTING = "t_egg_mode";
+    private static final int REQ_STORAGE = 100;
 
     private SettableAnalogClock mClock;
     private ImageView mLogo;
@@ -73,48 +84,104 @@ public class PlatLogoActivity extends Activity {
 //    }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
 
-        getWindow().setNavigationBarColor(0);
-        getWindow().setStatusBarColor(0);
+    getWindow().setNavigationBarColor(0);
+    getWindow().setStatusBarColor(0);
+    getWindow().getDecorView().setSystemUiVisibility(
+        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+        | View.SYSTEM_UI_FLAG_FULLSCREEN
+        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
 
-        final ActionBar ab = getActionBar();
-        if (ab != null) ab.hide();
+    final ActionBar ab = getActionBar();
+    if (ab != null) ab.hide();
 
-        final FrameLayout layout = new FrameLayout(this);
-
-        mClock = new SettableAnalogClock(this);
-
-        final DisplayMetrics dm = getResources().getDisplayMetrics();
-        final float dp = dm.density;
-        final int minSide = Math.min(dm.widthPixels, dm.heightPixels);
-        final int widgetSize = (int) (minSide * 0.75);
-        final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(widgetSize, widgetSize);
-        lp.gravity = Gravity.CENTER;
-        layout.addView(mClock, lp);
-
-        mLogo = new ImageView(this);
-        mLogo.setVisibility(View.GONE);
-//        mLogo.setImageResource(R.drawable.t_platlogo);
-        mLogo.setImageDrawable(createDrawable());
-        layout.addView(mLogo, lp);
-
-        mBg = new BubblesDrawable();
-        mBg.setLevel(0);
-        mBg.avoid = widgetSize / 2;
-        mBg.padding = 0.5f * dp;
-        mBg.minR = 1 * dp;
-        layout.setBackground(mBg);
-        layout.setOnLongClickListener(mBg);
-
-        setContentView(layout);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    if (checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES)
+            != PackageManager.PERMISSION_GRANTED) {
+        requestPermissions(
+                new String[]{Manifest.permission.READ_MEDIA_IMAGES},
+                REQ_STORAGE
+        );
+        return;
     }
+} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+    if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+            != PackageManager.PERMISSION_GRANTED) {
 
-    private Drawable createDrawable() {
-        return SystemColors.createDrawable(this, SystemColor.ACCENT1_400,
-                R.drawable.t_platlogo_bg, R.drawable.t_platlogo_nobg, R.drawable.t_platlogo);
+        requestPermissions(
+                new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
+                REQ_STORAGE
+        );
+        return;
     }
+}
+
+    final FrameLayout layout = new FrameLayout(this);
+
+    mClock = new SettableAnalogClock(this);
+
+    final DisplayMetrics dm = getResources().getDisplayMetrics();
+    final float dp = dm.density;
+    final int minSide = Math.min(dm.widthPixels, dm.heightPixels);
+    final int widgetSize = (int) (minSide * 0.75);
+    final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(widgetSize, widgetSize);
+    lp.gravity = Gravity.CENTER;
+    layout.addView(mClock, lp);
+
+    mLogo = new ImageView(this);
+    mLogo.setVisibility(View.GONE);
+    mLogo.setImageResource(R.drawable.t_platlogo);
+    layout.addView(mLogo, lp);
+
+    WallpaperManager wm = WallpaperManager.getInstance(this);
+Drawable wallpaper = wm.getDrawable();
+
+mBg = new BubblesDrawable();
+mBg.setLevel(0);
+mBg.avoid = widgetSize / 2;
+mBg.padding = 0.5f * dp;
+mBg.minR = 1 * dp;
+
+Drawable[] layers = new Drawable[]{
+        wallpaper,
+        mBg
+};
+
+LayerDrawable layerDrawable = new LayerDrawable(layers);
+layout.setBackground(layerDrawable);
+layout.setOnLongClickListener(mBg);
+
+    setContentView(layout);
+}
+
+@Override
+public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+    if (requestCode == REQ_STORAGE) {
+        if (grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            recreate();
+        } else {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Easter Egg Permission")
+                    .setMessage("To access the Easter Egg, you need to allow the Photos & Media permission. Don't worry, we don't take your data.")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", (dialog, which) -> {
+                        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                        intent.setData(Uri.fromParts("package", getPackageName(), null));
+                        startActivity(intent);
+                    })
+                    .setNegativeButton("Back", (dialog, which) -> finish())
+                    .show();
+        }
+    }
+}
 
     private boolean shouldWriteSettings() {
 //        return getPackageName().equals("android");
@@ -245,23 +312,37 @@ public class PlatLogoActivity extends Activity {
             super(context);
         }
 
+//        @Override
+//        protected Instant now() {
+//            final Instant realNow = super.now();
+//            final ZoneId tz = Clock.systemDefaultZone().getZone();
+//            final ZonedDateTime zdTime = realNow.atZone(tz);
+//            if (mOverride) {
+//                if (mOverrideHour < 0) {
+//                    mOverrideHour = zdTime.getHour();
+//                }
+//                return Clock.fixed(zdTime
+//                        .withHour(mOverrideHour)
+//                        .withMinute(mOverrideMinute)
+//                        .withSecond(0)
+//                        .toInstant(), tz).instant();
+//            } else {
+//                return realNow;
+//            }
+//        }
+
         @Override
-        protected Instant now() {
-            final Instant realNow = super.now();
-            final ZoneId tz = Clock.systemDefaultZone().getZone();
-            final ZonedDateTime zdTime = realNow.atZone(tz);
+        public Calendar now() {
+            Calendar realNow = super.now();
             if (mOverride) {
                 if (mOverrideHour < 0) {
-                    mOverrideHour = zdTime.getHour();
+                    mOverrideHour = realNow.get(Calendar.HOUR_OF_DAY);
                 }
-                return Clock.fixed(zdTime
-                        .withHour(mOverrideHour)
-                        .withMinute(mOverrideMinute)
-                        .withSecond(0)
-                        .toInstant(), tz).instant();
-            } else {
-                return realNow;
+                realNow.set(Calendar.HOUR_OF_DAY, mOverrideHour);
+                realNow.set(Calendar.MINUTE, mOverrideMinute);
+                realNow.set(Calendar.SECOND, 0);
             }
+            return realNow;
         }
 
         double toPositiveDegrees(double rad) {
@@ -346,99 +427,121 @@ public class PlatLogoActivity extends Activity {
     };
 
     public static class Bubble {
-        public float x, y, r;
-        public int color;
-        public String text = null;
-        public Drawable drawable = null;
+    public float x, y, r;
+    public int color;
+    public String text = null;
+    public Drawable drawable = null;
     }
 
     class BubblesDrawable extends Drawable implements View.OnLongClickListener {
 
-        @Nullable
-        private final static File COLRfile = COLREmojiCompat.findCOLRFontFile();
+    @Nullable
+    private final static File COLRfile = COLREmojiCompat.findCOLRFontFile();
 
-        private final boolean isSupportedCOLR = COLRfile != null;
+    private final boolean isSupportedCOLR = COLRfile != null;
 
-//        private static final int MAX_BUBBS = 2000;
+    private final int MAX_BUBBS = isSupportedCOLR ? 2000 : 1000;
 
-        private final int MAX_BUBBS = isSupportedCOLR ? 2000 : 1000;// Optimize memory usage
+    private final String[] mColorIds = {
+            "system_accent1_400",
+            "system_accent1_500",
+            "system_accent1_600",
 
-//        private final int[] mColorIds = {
-//                android.R.color.system_accent1_400,
-//                android.R.color.system_accent1_500,
-//                android.R.color.system_accent1_600,
-//
-//                android.R.color.system_accent2_400,
-//                android.R.color.system_accent2_500,
-//                android.R.color.system_accent2_600,
-//        };
-        private final SystemColor[] mColorIds = {
-                SystemColor.ACCENT1_400,
-                SystemColor.ACCENT1_500,
-                SystemColor.ACCENT1_600,
+            "system_accent2_400",
+            "system_accent2_500",
+            "system_accent2_600"
+    };
 
-                SystemColor.ACCENT2_400,
-                SystemColor.ACCENT2_500,
-                SystemColor.ACCENT2_600
-        };
+    // 🔥 sekarang pakai dynamic multi warna
+    private int[] mColors = new int[6];
 
-        //        private int[] mColors = new int[mColorIds.length];
-        private int[] mColors = {0xff598df7, 0xff3771df, 0xff2559bc, 0xff8a91a3, 0xff707687, 0xff585e6f};
+    private int mEmojiSet = -1;
 
-        private int mEmojiSet = -1;
+    private final Bubble[] mBubbs = new Bubble[MAX_BUBBS];
+    private int mNumBubbs;
 
-        private final Bubble[] mBubbs = new Bubble[MAX_BUBBS];
-        private int mNumBubbs;
+    private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-        private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    public float avoid = 0f;
+    public float padding = 0f;
+    public float minR = 0f;
 
-        public float avoid = 0f;
-        public float padding = 0f;
-        public float minR = 0f;
+    BubblesDrawable() {
 
-        BubblesDrawable() {
+        // 🔥 ambil warna wallpaper + variasi
+        mColors = getWallpaperColors(PlatLogoActivity.this);
+
+        if (COLRfile != null) {
             try {
-                for (int i = 0; i < mColorIds.length; i++) {
-                    mColors[i] = SystemColors.getColor(PlatLogoActivity.this, mColorIds[i]);
-                }
-            } catch (Exception ignore) {
-            }
-            if (COLRfile != null) {
-                try {
-                    mPaint.setTypeface(Typeface.createFromFile(COLRfile));
-                } catch (Throwable ignore) {
-                }
-            }
-
-            for (int j = 0; j < mBubbs.length; j++) {
-                mBubbs[j] = new Bubble();
+                mPaint.setTypeface(Typeface.createFromFile(COLRfile));
+            } catch (Throwable ignore) {
             }
         }
 
-        @Override
-        public void draw(Canvas canvas) {
-            if (getLevel() == 0) return;
-            final float f = getLevel() / 10000f;
-            mPaint.setStyle(Paint.Style.FILL);
-            mPaint.setTextAlign(Paint.Align.CENTER);
-            int drawn = 0;
-            for (int j = 0; j < mNumBubbs; j++) {
-                if (mBubbs[j].color == 0 || mBubbs[j].r == 0) continue;
-                if (mBubbs[j].text != null && isSupportedCOLR) {
-                    mPaint.setTextSize(mBubbs[j].r * 1.75f);
-                    canvas.drawText(mBubbs[j].text, mBubbs[j].x,
-                            mBubbs[j].y + mBubbs[j].r * f * 0.6f, mPaint);
-                } else if (mBubbs[j].drawable != null) {
-                    COLREmojiCompat.drawCOLREmoji(canvas, mBubbs[j], f);
-                } else {
-                    mPaint.setColor(mBubbs[j].color);
-                    canvas.drawCircle(mBubbs[j].x, mBubbs[j].y, mBubbs[j].r * f, mPaint);
-                }
-                drawn++;
-            }
+        for (int j = 0; j < mBubbs.length; j++) {
+            mBubbs[j] = new Bubble();
         }
+    }
 
-        public void chooseEmojiSet() {
+    // 🔥 ambil warna wallpaper + bikin variasi
+    private int[] getWallpaperColors(Context context) {
+    WallpaperManager wm = WallpaperManager.getInstance(context);
+    Bitmap bmp = ((BitmapDrawable) wm.getDrawable()).getBitmap();
+
+    int width = bmp.getWidth();
+    int height = bmp.getHeight();
+
+    int[] pixels = new int[width * height];
+    bmp.getPixels(pixels, 0, width, 0, 0, width, height);
+
+    long sumR = 0;
+    long sumG = 0;
+    long sumB = 0;
+
+    for (int pixel : pixels) {
+        sumR += Color.red(pixel);
+        sumG += Color.green(pixel);
+        sumB += Color.blue(pixel);
+    }
+
+    int count = pixels.length;
+    int r = (int) (sumR / count);
+    int g = (int) (sumG / count);
+    int b = (int) (sumB / count);
+
+    int gray = (r + g + b) / 3;
+
+    return new int[]{
+            Color.rgb(r, g, b),
+            Color.rgb((r * 3) / 4, (g * 3) / 4, (b * 3) / 4),
+            Color.rgb(gray, gray, gray),
+            Color.rgb(100, 100, 100),
+    };
+}
+    @Override
+    public void draw(Canvas canvas) {
+        if (getLevel() == 0) return;
+        final float f = getLevel() / 10000f;
+        mPaint.setStyle(Paint.Style.FILL);
+        mPaint.setTextAlign(Paint.Align.CENTER);
+        int drawn = 0;
+        for (int j = 0; j < mNumBubbs; j++) {
+            if (mBubbs[j].color == 0 || mBubbs[j].r == 0) continue;
+            if (mBubbs[j].text != null && isSupportedCOLR) {
+                mPaint.setTextSize(mBubbs[j].r * 1.75f);
+                canvas.drawText(mBubbs[j].text, mBubbs[j].x,
+                        mBubbs[j].y + mBubbs[j].r * f * 0.6f, mPaint);
+            } else if (mBubbs[j].drawable != null) {
+                COLREmojiCompat.drawCOLREmoji(canvas, mBubbs[j], f);
+            } else {
+                mPaint.setColor(mBubbs[j].color);
+                canvas.drawCircle(mBubbs[j].x, mBubbs[j].y, mBubbs[j].r * f, mPaint);
+            }
+            drawn++;
+        }
+    }
+
+    public void chooseEmojiSet() {
             mEmojiSet = (int) (Math.random() * EMOJI_SETS.length);
             final String[] emojiSet = EMOJI_SETS[mEmojiSet];
             Log.i(TAG, "chooseEmojiSet: " + mEmojiSet);
