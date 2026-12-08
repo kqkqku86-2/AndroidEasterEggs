@@ -1,6 +1,10 @@
 # Android Easter Eggs
 
 ![featureGraphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+<div align="center">
+A continuation of:
+[Abandoned project](https://github.com/kqkqku86-a11y/AndroidEasterEggs)
+</div>
 
 <div align="center">
 
