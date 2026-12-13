@@ -39,6 +39,7 @@ import com.dede.android_eggs.views.theme.isDarkThemeMode
 import com.dede.android_eggs.views.theme.rememberEasterEggColorScheme
 import com.dede.android_eggs.views.theme.settings.ColorSourcePrefUtil
 import com.dede.android_eggs.views.theme.settings.ThemePrefUtil
+import com.dede.android_eggs.views.theme.toTranslucentGlassScheme
 import com.materialkolor.hct.Hct
 import com.dede.android_eggs.resources.R as StringsR
 
@@ -159,7 +160,7 @@ private fun ThemeSettingsPreview(
     showEggCard: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    MaterialTheme(colorScheme = scheme) {
+    MaterialTheme(colorScheme = scheme.toTranslucentGlassScheme()) {
         CompositionLocalProvider(LocalContentColor provides scheme.onSurface) {
             Column(
                 modifier = modifier,
