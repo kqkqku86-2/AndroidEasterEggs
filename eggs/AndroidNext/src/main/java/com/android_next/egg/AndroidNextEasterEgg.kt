@@ -1,8 +1,6 @@
 package com.android_next.egg
 
 import android.content.Context
-import android.view.View
-import android.widget.ImageView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.dede.android_eggs.navigation.OverlayManager
@@ -11,7 +9,6 @@ import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.SnapshotProvider
 import com.dede.basic.provider.TimelineEvent
-import com.dede.basic.requireDrawable
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -26,6 +23,7 @@ object AndroidNextEasterEgg {
 
     // Beta 1 shipped on 2026-12-03, Platform Stability is targeted for 2027-02,
     // and the final release window is 2027 Q2 (June is the last month of Q2).
+    internal val VERSION = AndroidVersion.DAIFUKU
     internal const val RELEASE_YEAR = 2027
     internal val BETA_RELEASE_MONTH = Month.DECEMBER
     internal val PLATFORM_STABILITY_MONTH = Month.FEBRUARY
@@ -39,9 +37,6 @@ object AndroidNextEasterEgg {
     @DrawableRes
     private val LOGO_RES: Int = R.drawable.android_18_platlogo
 
-    @DrawableRes
-    private val PLATLOGO_RES: Int = R.drawable.img_android_18
-
     @Provides
     @IntoSet
     @Singleton
@@ -50,7 +45,7 @@ object AndroidNextEasterEgg {
             iconRes = LOGO_RES,
             nameRes = NICKNAME_RES,
             nicknameRes = NICKNAME_RES,
-            version = AndroidVersion.NEXT,
+            version = VERSION,
         ) {
             override fun onEasterEggAction(context: Context): Boolean {
                 overlayManager.show(AndroidNextTimelineRoute)
@@ -58,16 +53,7 @@ object AndroidNextEasterEgg {
             }
 
             override fun provideSnapshotProvider(): SnapshotProvider {
-                return object : SnapshotProvider() {
-                    override fun create(context: Context): View {
-                        return ImageView(context).apply {
-                            scaleType = ImageView.ScaleType.CENTER_CROP
-                            setImageDrawable(context.requireDrawable(PLATLOGO_RES))
-                        }
-                    }
-
-                    override val includeBackground: Boolean = true
-                }
+                return StarfieldSnapshotProvider(LOGO_RES)
             }
 
         }

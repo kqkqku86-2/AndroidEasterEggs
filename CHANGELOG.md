@@ -1,8 +1,14 @@
 # Changelog
 
-### v5.8.1 (2026-12-08)
+### v5.8.2 (2026-12-11)
+
+- Add speed-sensitive strokes with tapered tips to the Android 9 Paint egg
+- Fix Android 9 Paint egg strokes being too thin or too thick, and the initial brush not matching the brush button
+
+### v5.8.1 (2026-12-11)
 
 - Support lightweight Markdown rendering in the FOSS update dialog
+- Enhance the Android 18 timeline dialog with path animations, tap-to-inspect milestone descriptions, a status chip, and landscape sizing
 - Fix FOSS update dialog unable to scroll vertically on long changelogs and cap its maximum height
 - Open FOSS update download links in the system browser
 - Fix Android 18 timeline dialog logo edge clipping
