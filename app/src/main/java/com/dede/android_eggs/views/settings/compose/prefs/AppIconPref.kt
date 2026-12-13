@@ -31,7 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.hazeGlassSurface
+import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
 import com.dede.android_eggs.R
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
@@ -180,7 +180,7 @@ private fun AppIconOption(
             containerColor = if (selected) colorScheme.primaryContainer else colorScheme.surface,
             contentColor = colorScheme.onSurface,
         ),
-        modifier = modifier.hazeGlassSurface(MaterialTheme.shapes.medium),
+        modifier = modifier.liquidGlassSurface(MaterialTheme.shapes.medium),
     ) {
         Column(
             modifier = Modifier

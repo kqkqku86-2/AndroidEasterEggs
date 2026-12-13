@@ -128,6 +128,7 @@ dependencies {
     implementation(libs.blurhash)
     implementation(libs.squircle.shape)
     implementation(libs.haze.blur)
+    implementation(libs.kyant.backdrop)
     implementation(libs.material.kolor.utilities)
     debugImplementation(libs.squareup.leakcanary)
     implementation(libs.ktor.core)

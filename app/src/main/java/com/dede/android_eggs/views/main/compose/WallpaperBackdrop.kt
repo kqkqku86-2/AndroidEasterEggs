@@ -6,14 +6,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import com.dede.android_eggs.composable.appbar.LocalHazeEnabled
 import com.dede.android_eggs.composable.appbar.LocalHazeBlurRadius
-import com.dede.android_eggs.composable.appbar.LocalWallpaperHazeState
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.hazeGlassSurface
+import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
+import com.kyant.backdrop.backdrops.LayerBackdrop
+import com.kyant.backdrop.backdrops.layerBackdrop
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.hazeBlur
@@ -26,6 +26,7 @@ fun WallpaperBackdrop(
     modifier: Modifier = Modifier,
     hazeState: HazeState = rememberHazeState(),
     wallpaper: Drawable?,
+    glassBackdrop: LayerBackdrop,
 ) {
     val blurRadiusDp = LocalHazeBlurRadius.current
     Box(modifier = modifier) {
@@ -35,6 +36,7 @@ fun WallpaperBackdrop(
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
+                    .layerBackdrop(glassBackdrop)
                     .hazeSource(hazeState),
                 contentScale = ContentScale.Crop,
             )
@@ -55,13 +57,11 @@ fun WallpaperBackdrop(
 }
 
 @Composable
-fun Modifier.hazeWallpaperCard(
-    state: HazeState = LocalWallpaperHazeState.current,
+fun Modifier.liquidGlassWallpaperCard(
     shape: Shape = MaterialTheme.shapes.extraLarge,
 ): Modifier {
-    return hazeGlassSurface(
+    return liquidGlassSurface(
         shape = shape,
         color = MaterialTheme.colorScheme.surface,
-        state = state,
     )
 }
