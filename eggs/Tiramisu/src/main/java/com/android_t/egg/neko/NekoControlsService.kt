@@ -26,10 +26,9 @@ import android.os.Build
 import android.service.controls.Control
 import android.service.controls.ControlsProviderService
 import android.service.controls.DeviceTypes
+import android.service.controls.actions.CommandAction
 import android.service.controls.actions.ControlAction
-import android.service.controls.actions.FloatAction
 import android.service.controls.templates.ControlButton
-import android.service.controls.templates.RangeTemplate
 import android.service.controls.templates.StatelessTemplate
 import android.service.controls.templates.ToggleTemplate
 import android.text.SpannableStringBuilder
@@ -44,6 +43,7 @@ import java.util.concurrent.Flow
 import java.util.function.Consumer
 
 const val CONTROL_ID_WATER = "water"
+const val CONTROL_ID_WATER_MINUS = "water_minus"
 const val CONTROL_ID_FOOD = "food"
 const val CONTROL_ID_TOY = "toy"
 
@@ -104,7 +104,8 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
 
         val water = prefs.waterState
 
-        controls[CONTROL_ID_WATER] = makeWaterBowlControl(water)
+        controls[CONTROL_ID_WATER] = makeWaterBowlControl(water, true)
+        controls[CONTROL_ID_WATER_MINUS] = makeWaterBowlControl(water, false)
         controls[CONTROL_ID_FOOD] = makeFoodBowlControl(foodState != 0)
         controls[CONTROL_ID_TOY] = makeToyControl(currentToyIcon(), false)
     }
@@ -143,18 +144,20 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
                 .build()
     }
 
-    private fun makeWaterBowlControl(fillLevel: Float): Control {
-        return Control.StatefulBuilder(CONTROL_ID_WATER, getPendingIntent())
+    private fun makeWaterBowlControl(fillLevel: Float, increase: Boolean): Control {
+        val controlId = if (increase) CONTROL_ID_WATER else CONTROL_ID_WATER_MINUS
+        return Control.StatefulBuilder(controlId, getPendingIntent())
                 .setDeviceType(DeviceTypes.TYPE_KETTLE)
-                .setTitle(colorize(getString(R.string.t_control_water_title), COLOR_WATER_FG))
+                .setTitle(colorize(getString(
+                        if (increase) R.string.t_control_water_increase_title
+                        else R.string.t_control_water_decrease_title), COLOR_WATER_FG))
                 .setCustomColor(ColorStateList.valueOf(COLOR_WATER_BG))
                 .setCustomIcon(Icon.createWithResource(baseContext,
-                        if (fillLevel >= 100f) R.drawable.t_ic_water_filled else R.drawable.t_ic_water))
-                        //.setTint(COLOR_WATER_FG)) // TODO(b/159559045): uncomment when fixed
-                .setControlTemplate(RangeTemplate("waterlevel", 0f, 200f, fillLevel, 10f,
-                        "%.0f mL"))
+                        if (increase) R.drawable.t_ic_water_increase else R.drawable.t_ic_water_decrease))
+                .setStatusText("${fillLevel.toInt()} mL")
+                .setControlTemplate(StatelessTemplate(controlId))
                 .setStatus(Control.STATUS_OK)
-                .setSubtitle(if (fillLevel == 0f) getString(R.string.t_control_water_subtitle) else "")
+                .setSubtitle(getString(R.string.t_control_water_subtitle))
                 .build()
     }
 
@@ -217,12 +220,17 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
                     pushControlChanges()
                 }
             }
-            CONTROL_ID_WATER -> {
-                if (action is FloatAction) {
-                    controls[CONTROL_ID_WATER] = makeWaterBowlControl(action.newValue)
-                    Log.v(TAG, "Water level set to " + action.newValue)
-                    prefs.waterState = action.newValue
+            CONTROL_ID_WATER, CONTROL_ID_WATER_MINUS -> {
+                if (action !is CommandAction) {
+                    consumer.accept(ControlAction.RESPONSE_FAIL)
+                    return
                 }
+                val delta = if (controlId == CONTROL_ID_WATER) 10f else -10f
+                val fillLevel = (prefs.waterState + delta).coerceIn(0f, 200f)
+                controls[CONTROL_ID_WATER] = makeWaterBowlControl(fillLevel, true)
+                controls[CONTROL_ID_WATER_MINUS] = makeWaterBowlControl(fillLevel, false)
+                Log.v(TAG, "Water level set to $fillLevel")
+                prefs.waterState = fillLevel
             }
             else -> {
                 return
