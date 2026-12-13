@@ -58,12 +58,15 @@ open class EasterEggsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            EasterEggsTheme {
-                EasterEggsNavHost(
-                    destinations = destinations,
-                    overlayContentProviders = overlayContentProviders,
-                    overlayManager = overlayManager,
-                )
+            WallpaperPermissionGate { wallpaper, glassEffectsAvailable ->
+                EasterEggsTheme(glassEffectsAvailable = glassEffectsAvailable) {
+                    EasterEggsNavHost(
+                        destinations = destinations,
+                        overlayContentProviders = overlayContentProviders,
+                        overlayManager = overlayManager,
+                        wallpaper = wallpaper,
+                    )
+                }
             }
         }
 
