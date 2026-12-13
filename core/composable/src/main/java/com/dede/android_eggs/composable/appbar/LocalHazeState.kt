@@ -2,12 +2,17 @@ package com.dede.android_eggs.composable.appbar
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 
 /**
  * Whether real-time Haze glassmorphic blur is enabled across scaffolds and overlays.
  */
 val LocalHazeEnabled = compositionLocalOf { false }
+
+val LocalHazeBlurRadius = compositionLocalOf { 24.dp }
+
+val LocalWallpaperHazeState = staticCompositionLocalOf { HazeState() }
 
 /**
  * The [HazeState] of the nearest [HazeScaffold], provided to its content scope.

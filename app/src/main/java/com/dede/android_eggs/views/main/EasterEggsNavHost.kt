@@ -1,5 +1,6 @@
 package com.dede.android_eggs.views.main
 
+import android.graphics.drawable.Drawable
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -13,6 +14,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
@@ -21,6 +23,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import com.dede.android_eggs.composable.appbar.LocalHazeEnabled
+import com.dede.android_eggs.composable.appbar.LocalHazeBlurRadius
 import com.dede.android_eggs.composable.appbar.LocalOverlayHazeState
 import com.dede.android_eggs.local_provider.rememberCustomTabsUriHandler
 import com.dede.android_eggs.navigation.EasterEggsDestination
@@ -36,9 +39,10 @@ import com.dede.android_eggs.navigation.rememberNavigationState
 import com.dede.android_eggs.navigation.rememberResultStore
 import com.dede.android_eggs.navigation.toEntries
 import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.views.theme.LocalGlassEffectsAvailable
 import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.views.main.compose.LocalKonfettiState
-import com.dede.android_eggs.views.main.compose.LocalWallpaperHazeState
+import com.dede.android_eggs.composable.appbar.LocalWallpaperHazeState
 import com.dede.android_eggs.views.main.compose.WallpaperBackdrop
 import com.dede.android_eggs.views.main.compose.rememberKonfettiController
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -73,6 +77,7 @@ fun EasterEggsNavHost(
     destinations: Set<@JvmSuppressWildcards EasterEggsDestination>,
     overlayContentProviders: Set<@JvmSuppressWildcards OverlayContentProvider>,
     overlayManager: OverlayManager,
+    wallpaper: Drawable?,
     modifier: Modifier = Modifier,
 ) {
     val navigationState = rememberNavigationState(startRoute = EasterEggs)
@@ -84,7 +89,9 @@ fun EasterEggsNavHost(
     // behind it. Screens keep their own content scoped state, see HazeScaffold.
     val overlayHazeState = rememberHazeState()
     val wallpaperHazeState = rememberHazeState()
-    val hazeEnabled = rememberPrefValue(AppSettings.hazeBlur)
+    val hazeEnabled = LocalGlassEffectsAvailable.current &&
+        rememberPrefValue(AppSettings.hazeBlur)
+    val blurRadius = rememberPrefValue(AppSettings.glassBlurRadius).coerceIn(0, 48)
     val localHazeBlurStyle = LocalHazeBlurStyle.current
     val hazeBlurStyle = remember(localHazeBlurStyle, hazeEnabled) {
         localHazeBlurStyle.then(HazeBlurStyle { blurEnabled(hazeEnabled) })
@@ -99,6 +106,7 @@ fun EasterEggsNavHost(
         LocalWallpaperHazeState provides wallpaperHazeState,
         LocalHazeBlurStyle provides hazeBlurStyle,
         LocalHazeEnabled provides hazeEnabled,
+        LocalHazeBlurRadius provides blurRadius.dp,
     ) {
         // Entries are resolved by route class, mirroring the official "direct entry provider
         // function" pattern from the Navigation3 docs (developer.android.com/guide/navigation/
@@ -120,6 +128,7 @@ fun EasterEggsNavHost(
             WallpaperBackdrop(
                 modifier = Modifier.fillMaxSize(),
                 hazeState = wallpaperHazeState,
+                wallpaper = wallpaper,
             )
             val overlayRoute by overlayManager.currentRoute.collectAsStateWithLifecycle()
             NavDisplay(
