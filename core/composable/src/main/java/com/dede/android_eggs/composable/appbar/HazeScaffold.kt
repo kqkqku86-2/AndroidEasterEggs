@@ -21,10 +21,15 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.composable.appbar.HazeAppBarDefaults.HazeAppBarBackButton
 import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.hazeAppBar
+import com.kyant.backdrop.backdrops.LayerBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
@@ -132,20 +137,24 @@ fun HazeScaffold(
 object HazeScaffoldDefaults {
 
     @Composable
-    fun Modifier.hazeGlassSurface(
+    fun Modifier.liquidGlassSurface(
         shape: Shape,
         color: Color = MaterialTheme.colorScheme.surface,
-        state: HazeState = LocalWallpaperHazeState.current,
+        backdrop: LayerBackdrop? = LocalLiquidGlassBackdrop.current,
     ): Modifier {
-        if (!LocalHazeEnabled.current) {
+        if (!LocalHazeEnabled.current || backdrop == null) {
             return this
         }
         val blurRadiusDp = LocalHazeBlurRadius.current
-        return clip(shape).hazeBlur(
-            input = HazeInput.Sources(state),
-            style = HazeMaterials.thin(color.copy(alpha = 0.08f)).then {
-                blurRadius(blurRadiusDp)
+        return drawBackdrop(
+            backdrop = backdrop,
+            shape = { shape },
+            effects = {
+                vibrancy()
+                blur(blurRadiusDp.toPx())
+                lens(12.dp.toPx(), 24.dp.toPx())
             },
+            onDrawSurface = { drawRect(color.copy(alpha = 0.08f)) },
         )
     }
 

@@ -24,6 +24,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import com.dede.android_eggs.composable.appbar.LocalHazeEnabled
 import com.dede.android_eggs.composable.appbar.LocalHazeBlurRadius
+import com.dede.android_eggs.composable.appbar.LocalLiquidGlassBackdrop
 import com.dede.android_eggs.composable.appbar.LocalOverlayHazeState
 import com.dede.android_eggs.local_provider.rememberCustomTabsUriHandler
 import com.dede.android_eggs.navigation.EasterEggsDestination
@@ -39,12 +40,12 @@ import com.dede.android_eggs.navigation.rememberNavigationState
 import com.dede.android_eggs.navigation.rememberResultStore
 import com.dede.android_eggs.navigation.toEntries
 import com.dede.android_eggs.preferences.AppSettings
-import com.dede.android_eggs.views.theme.LocalGlassEffectsAvailable
 import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.views.main.compose.LocalKonfettiState
-import com.dede.android_eggs.composable.appbar.LocalWallpaperHazeState
 import com.dede.android_eggs.views.main.compose.WallpaperBackdrop
 import com.dede.android_eggs.views.main.compose.rememberKonfettiController
+import com.dede.android_eggs.views.theme.LocalGlassEffectsAvailable
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.LocalHazeBlurStyle
 import dev.chrisbanes.haze.hazeSource
@@ -89,6 +90,7 @@ fun EasterEggsNavHost(
     // behind it. Screens keep their own content scoped state, see HazeScaffold.
     val overlayHazeState = rememberHazeState()
     val wallpaperHazeState = rememberHazeState()
+    val liquidGlassBackdrop = rememberLayerBackdrop()
     val hazeEnabled = LocalGlassEffectsAvailable.current &&
         rememberPrefValue(AppSettings.hazeBlur)
     val blurRadius = rememberPrefValue(AppSettings.glassBlurRadius).coerceIn(0, 48)
@@ -103,7 +105,7 @@ fun EasterEggsNavHost(
         LocalOverlayManager provides overlayManager,
         LocalKonfettiState provides konfettiController,
         LocalOverlayHazeState provides overlayHazeState,
-        LocalWallpaperHazeState provides wallpaperHazeState,
+        LocalLiquidGlassBackdrop provides liquidGlassBackdrop,
         LocalHazeBlurStyle provides hazeBlurStyle,
         LocalHazeEnabled provides hazeEnabled,
         LocalHazeBlurRadius provides blurRadius.dp,
@@ -129,6 +131,7 @@ fun EasterEggsNavHost(
                 modifier = Modifier.fillMaxSize(),
                 hazeState = wallpaperHazeState,
                 wallpaper = wallpaper,
+                glassBackdrop = liquidGlassBackdrop,
             )
             val overlayRoute by overlayManager.currentRoute.collectAsStateWithLifecycle()
             NavDisplay(
