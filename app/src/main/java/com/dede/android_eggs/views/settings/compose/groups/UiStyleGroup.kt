@@ -52,7 +52,7 @@ fun UiStyleGroup() {
         )
         SettingPref(
             shape = OptionShapes.defaultShape,
-            leadingIcon = Icons.Rounded.Gradient,
+            leadingIcon = imageVectorIconBlock(imageVector = Icons.Rounded.Gradient),
             title = stringResource(
                 StringsR.string.pref_title_glass_transparency,
                 glassTransparency.intValue.coerceIn(0, 90),
@@ -70,7 +70,7 @@ fun UiStyleGroup() {
         }
         SettingPref(
             shape = OptionShapes.defaultShape,
-            leadingIcon = Icons.Rounded.BlurOn,
+            leadingIcon = imageVectorIconBlock(imageVector = Icons.Rounded.BlurOn),
             title = stringResource(
                 StringsR.string.pref_title_glass_blur_radius,
                 glassBlurRadius.intValue.coerceIn(0, 48),
