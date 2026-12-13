@@ -38,6 +38,8 @@ import com.dede.android_eggs.navigation.toEntries
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.views.main.compose.LocalKonfettiState
+import com.dede.android_eggs.views.main.compose.LocalWallpaperHazeState
+import com.dede.android_eggs.views.main.compose.WallpaperBackdrop
 import com.dede.android_eggs.views.main.compose.rememberKonfettiController
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.LocalHazeBlurStyle
@@ -81,6 +83,7 @@ fun EasterEggsNavHost(
     // Sources everything the window draws, so a full screen overlay can blur the whole screen
     // behind it. Screens keep their own content scoped state, see HazeScaffold.
     val overlayHazeState = rememberHazeState()
+    val wallpaperHazeState = rememberHazeState()
     val hazeEnabled = rememberPrefValue(AppSettings.hazeBlur)
     val localHazeBlurStyle = LocalHazeBlurStyle.current
     val hazeBlurStyle = remember(localHazeBlurStyle, hazeEnabled) {
@@ -93,6 +96,7 @@ fun EasterEggsNavHost(
         LocalOverlayManager provides overlayManager,
         LocalKonfettiState provides konfettiController,
         LocalOverlayHazeState provides overlayHazeState,
+        LocalWallpaperHazeState provides wallpaperHazeState,
         LocalHazeBlurStyle provides hazeBlurStyle,
         LocalHazeEnabled provides hazeEnabled,
     ) {
@@ -113,6 +117,10 @@ fun EasterEggsNavHost(
         // Overlays which are not windows of their own draw in this Box, above the navigation
         // content, and being the topmost hit target they also keep it from being touched.
         Box(modifier = modifier.fillMaxSize()) {
+            WallpaperBackdrop(
+                modifier = Modifier.fillMaxSize(),
+                hazeState = wallpaperHazeState,
+            )
             val overlayRoute by overlayManager.currentRoute.collectAsStateWithLifecycle()
             NavDisplay(
                 modifier = Modifier

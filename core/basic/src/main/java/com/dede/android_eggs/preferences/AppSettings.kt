@@ -61,7 +61,7 @@ object AppSettings {
     /**
      * Real-time glassmorphic Haze blur on app bars, bottom bars, and full-screen overlays.
      */
-    val hazeBlur = PrefKey.boolean("pref_key_haze_blur", false)
+    val hazeBlur = PrefKey.boolean("pref_key_haze_blur", true)
 
     // Easter eggs ------------------------------------------------------------
 
@@ -81,7 +81,7 @@ object AppSettings {
     /**
      * Blurred decorative logo backdrop on the trailing edge of home screen Easter egg cards.
      */
-    val eggItemBackdropBlur = PrefKey.boolean("pref_key_egg_item_backdrop_blur", false)
+    val eggItemBackdropBlur = PrefKey.boolean("pref_key_egg_item_backdrop_blur", true)
 
     /**
      * Global "Material You" coloring for the AOSP-derived legacy eggs: they draw

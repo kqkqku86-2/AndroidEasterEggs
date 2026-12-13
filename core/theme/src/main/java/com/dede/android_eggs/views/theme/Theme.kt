@@ -183,8 +183,40 @@ fun EasterEggsTheme(
 
     ProvideAppSettingsState {
         MaterialTheme(
-            colorScheme = colors,
+            colorScheme = colors.toTranslucentGlassScheme(),
             content = content,
         )
     }
 }
+
+fun ColorScheme.toTranslucentGlassScheme(): ColorScheme = copy(
+    primary = primary.copy(alpha = 0.88f),
+    primaryContainer = primaryContainer.copy(alpha = 0.72f),
+    inversePrimary = inversePrimary.copy(alpha = 0.88f),
+    secondary = secondary.copy(alpha = 0.88f),
+    secondaryContainer = secondaryContainer.copy(alpha = 0.72f),
+    tertiary = tertiary.copy(alpha = 0.88f),
+    tertiaryContainer = tertiaryContainer.copy(alpha = 0.78f),
+    error = error.copy(alpha = 0.9f),
+    errorContainer = errorContainer.copy(alpha = 0.76f),
+    outline = outline.copy(alpha = 0.8f),
+    outlineVariant = outlineVariant.copy(alpha = 0.72f),
+    background = background.copy(alpha = 0.58f),
+    surface = surface.copy(alpha = 0.62f),
+    surfaceTint = surfaceTint.copy(alpha = 0.8f),
+    surfaceVariant = surfaceVariant.copy(alpha = 0.6f),
+    inverseSurface = inverseSurface.copy(alpha = 0.66f),
+    surfaceDim = surfaceDim.copy(alpha = 0.58f),
+    surfaceBright = surfaceBright.copy(alpha = 0.62f),
+    surfaceContainerLowest = surfaceContainerLowest.copy(alpha = 0.52f),
+    surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.56f),
+    surfaceContainer = surfaceContainer.copy(alpha = 0.6f),
+    surfaceContainerHigh = surfaceContainerHigh.copy(alpha = 0.64f),
+    surfaceContainerHighest = surfaceContainerHighest.copy(alpha = 0.68f),
+    primaryFixed = primaryFixed.copy(alpha = 0.78f),
+    primaryFixedDim = primaryFixedDim.copy(alpha = 0.78f),
+    secondaryFixed = secondaryFixed.copy(alpha = 0.78f),
+    secondaryFixedDim = secondaryFixedDim.copy(alpha = 0.78f),
+    tertiaryFixed = tertiaryFixed.copy(alpha = 0.78f),
+    tertiaryFixedDim = tertiaryFixedDim.copy(alpha = 0.78f),
+)
