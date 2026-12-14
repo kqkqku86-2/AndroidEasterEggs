@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Natrag</string>
     <string name="label_github">Izvorni kod</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Prijevod</string>
     <string name="label_beta">Preuzmi betu</string>
     <string name="label_timeline">Vremenska crta</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistika je očišćena</string>
     <string name="message_trypophobia_warning">Neke slike mogu izazvati nelagodu u osobama koje pate od &lt;b&gt;tripofobije&lt;/b&gt;. Želite li nastaviti?</string>
     <string name="label_settings">Postavke</string>
+    <string name="label_main_tab">Glavno</string>
+    <string name="label_ui_effects">UI efekti</string>
     <string name="label_project_desc">Ovaj projekt sadrži kompletni programski kod uskršnjih jaja (engl. easter eggs) u operacijskom sustavu Android. Cilj projekta je organizirati uskršnja jaja i omogućiti njihovo vjerno pokretanje na većini uređaja bez obzira na verziju Androida i uz minimalne izmjene u originalnom kodu. Na nekim verzijama Androida možda neće raditi neke funkcije pojedinih uskršnjih jaja.</string>
     <string name="pref_title_icon_shape_override">Oblik ikone</string>
     <string name="pref_title_language">Jezik</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Vrati</string>
     <string name="toast_restore_defaults_success">Postavke vraćene na zadane vrijednosti. Aplikacija će se ponovno pokrenuti.</string>
     <string name="pref_title_ui_style">Stil sučelja</string>
-    <string name="pref_title_haze_blur">Prozirno zamućenje</string>
-    <string name="pref_summary_haze_blur">Zamuti sadržaj iza traka aplikacije i prekrivanja preko cijelog zaslona. Može utjecati na performanse na nekim uređajima.</string>
+    <string name="pref_title_liquid_glass">Prozirno zamućenje</string>
+    <string name="pref_summary_liquid_glass">Zamuti sadržaj iza traka aplikacije i prekrivanja preko cijelog zaslona. Može utjecati na performanse na nekim uređajima.</string>
     <string name="pref_title_card_backdrop_blur">Zamućena pozadina kartice</string>
     <string name="pref_summary_card_backdrop_blur">Prikaži zamućenu pozadinu ikone uskrsnog jajeta na karticama početnog zaslona.</string>
     <string name="my_eggs_title">My eggs</string>

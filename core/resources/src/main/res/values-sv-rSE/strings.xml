@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Tillbaka</string>
     <string name="label_github">Källkod</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Översättning</string>
     <string name="label_beta">Skaffa Beta</string>
     <string name="label_timeline">Tidslinje</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistiken rensad</string>
     <string name="message_trypophobia_warning">Detta är en varning till dem med &lt;b&gt;Trypophobia&lt;/b&gt; att vissa bilder kan orsaka obehag. Vill du fortsätta?</string>
     <string name="label_settings">Inställningar</string>
+    <string name="label_main_tab">Huvud</string>
+    <string name="label_ui_effects">UI-effekter</string>
     <string name="label_project_desc">Detta projekt innehåller den fullständiga koden för systemets påskägg, som syftar till att organisera och vara kompatibel med systemets påskägg, för att säkerställa att de flesta enheter kan uppleva olika versioner av påskägg utan att göra för många modifieringar av påskäggets kod. Nyare versioner använder nya funktioner i nämnda system, men lägre versioner kan bara använda vissa funktioner.</string>
     <string name="pref_title_icon_shape_override">Ikon Form</string>
     <string name="pref_title_language">Språk</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Återställ</string>
     <string name="toast_restore_defaults_success">Inställningarna har återställts till standardvärdena. Appen startas om.</string>
     <string name="pref_title_ui_style">Gränssnittsstil</string>
-    <string name="pref_title_haze_blur">Genomskinlig oskärpa</string>
-    <string name="pref_summary_haze_blur">Gör innehåll bakom appfält och helskärmsöverlägg suddigt. Kan påverka prestandan på vissa enheter.</string>
+    <string name="pref_title_liquid_glass">Genomskinlig oskärpa</string>
+    <string name="pref_summary_liquid_glass">Gör innehåll bakom appfält och helskärmsöverlägg suddigt. Kan påverka prestandan på vissa enheter.</string>
     <string name="pref_title_card_backdrop_blur">Suddig kortbakgrund</string>
     <string name="pref_summary_card_backdrop_blur">Visa en suddig bakgrund med påskäggsikonen på startskärmens kort.</string>
     <string name="my_eggs_title">My eggs</string>

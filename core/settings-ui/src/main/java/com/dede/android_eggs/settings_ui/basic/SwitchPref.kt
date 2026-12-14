@@ -1,15 +1,12 @@
 package com.dede.android_eggs.settings_ui.basic
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
+import com.dede.android_eggs.composable.liquid.LiquidToggle
 
 @Composable
 fun SwitchPref(
@@ -25,9 +22,8 @@ fun SwitchPref(
         title = title,
         desc = desc,
         trailingContent = {
-            Switch(
+            LiquidToggle(
                 checked = boolState,
-                modifier = Modifier.padding(end = 12.dp),
                 onCheckedChange = {
                     boolState = it
                     onCheckedChange(it)
@@ -54,9 +50,8 @@ fun SwitchIntPref(
         title = title,
         desc = desc,
         trailingContent = {
-            Switch(
+            LiquidToggle(
                 checked = intState == SettingPrefUtil.ON,
-                modifier = Modifier.padding(end = 12.dp),
                 onCheckedChange = {
                     intState = if (it) SettingPrefUtil.ON else SettingPrefUtil.OFF
                     onCheckedChange(intState)

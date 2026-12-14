@@ -82,7 +82,7 @@ import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.cat_editor.R
 import com.dede.android_eggs.cat_editor.editor.rememberCatPainter
 import com.dede.android_eggs.cat_editor.editor.renderToBitmap
-import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.appbar.LiquidScaffold
 import com.dede.android_eggs.composable.rememberPermissionRequester
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
@@ -267,7 +267,7 @@ internal fun CatGalleryScreen(
         viewModel.updateSelectedSource(selectedSource)
     }
 
-    HazeScaffold(
+    LiquidScaffold(
         title = stringResource(StringR.string.cat_gallery),
         onBackClick = navigator::goBack,
     ) { contentPadding ->

@@ -6,6 +6,7 @@
     <string name="char_en_dash">~</string>
     <string name="label_back">戻る</string>
     <string name="label_github">GitHub</string>
+    <string name="label_fork">フォーク</string>
     <string name="label_translation">翻訳</string>
     <string name="label_beta">ベータ版を入手</string>
     <string name="label_timeline">OSの歴史</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">統計を消去しました</string>
     <string name="message_trypophobia_warning">一部のシーンで &lt;b&gt;集合体恐怖症&lt;/b&gt; をお持ちの方に不快感を与える可能性があります。続行してもよろしいですか？</string>
     <string name="label_settings">設定</string>
+    <string name="label_main_tab">メイン</string>
+    <string name="label_ui_effects">UIエフェクト</string>
     <string name="label_project_desc">このプロジェクトでは、Androidの完全なイースターエッグのソースコードが含まれています。
 全てのイースターエッグに互換性を持たせ、整理するために一部のコードが改変されています。
 一部のバージョンでは、システムの新機能を使用していることがあるため、以前のバージョンでは非対応の機能は使用することができない場合があります。</string>
@@ -133,8 +136,8 @@
     <string name="action_confirm_restore_defaults">リセット</string>
     <string name="toast_restore_defaults_success">設定をデフォルトに戻しました。アプリを再起動します。</string>
     <string name="pref_title_ui_style">UI スタイル</string>
-    <string name="pref_title_haze_blur">すりガラスぼかし効果</string>
-    <string name="pref_summary_haze_blur">アプリバーや全画面オーバーレイの背後をぼかします。一部の端末ではパフォーマンスに影響する場合があります。</string>
+    <string name="pref_title_liquid_glass">すりガラスぼかし効果</string>
+    <string name="pref_summary_liquid_glass">アプリバーや全画面オーバーレイの背後をぼかします。一部の端末ではパフォーマンスに影響する場合があります。</string>
     <string name="pref_title_card_backdrop_blur">カードのぼかし背景</string>
     <string name="pref_summary_card_backdrop_blur">ホーム画面のカードにイースターエッグアイコンのぼかし背景を表示します。</string>
     <string name="my_eggs_title">マイイースターエッグ</string>

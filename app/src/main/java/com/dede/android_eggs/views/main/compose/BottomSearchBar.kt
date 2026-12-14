@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -32,7 +33,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -62,7 +62,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.composable.appbar.HazeFloatingSurface
+import com.dede.android_eggs.composable.appbar.LiquidFloatingSurface
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.ui.composes.predictiveBackProgressState
 import com.dede.basic.bundleBuilder
 import com.dede.android_eggs.resources.R as StringsR
@@ -219,7 +220,7 @@ private fun BottomSearchBarView(
             keyboardController?.hide()
         }
     }
-    HazeFloatingSurface(
+    LiquidFloatingSurface(
         modifier = modifier,
         shape = CircleShape,
     ) {
@@ -249,7 +250,9 @@ private fun BottomSearchBarView(
                 disabledContainerColor = Color.Transparent,
             ),
             leadingIcon = {
-                IconButton(
+                LiquidButton(
+                    modifier = Modifier.size(48.dp),
+                    contentPadding = 0.dp,
                     onClick = {
                         state.close()
                         keyboardController?.hide()
@@ -265,14 +268,20 @@ private fun BottomSearchBarView(
             trailingIcon = {
                 Crossfade(targetState = hasText, label = "TrailingIcon") { hasContent ->
                     if (hasContent) {
-                        IconButton(onClick = { state.text = "" }) {
+                        LiquidButton(
+                            modifier = Modifier.size(48.dp),
+                            contentPadding = 0.dp,
+                            onClick = { state.text = "" },
+                        ) {
                             Icon(
                                 imageVector = Icons.Rounded.Clear,
                                 contentDescription = null,
                             )
                         }
                     } else if (voiceSearchAvailable) {
-                        IconButton(
+                        LiquidButton(
+                            modifier = Modifier.size(48.dp),
+                            contentPadding = 0.dp,
                             onClick = {
                                 val intent =
                                     Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {

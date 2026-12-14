@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.VerticalSlider
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +22,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.dede.android_eggs.composable.liquid.LiquidSlider
+import com.dede.android_eggs.composable.liquid.LiquidVerticalSlider
 
 @Composable
 fun LinearGradientSlider(
@@ -59,7 +59,7 @@ fun LinearGradientSlider(
         }
     }
 
-    Slider(
+    LiquidSlider(
         state = state,
         colors = sliderColors,
         modifier = Modifier.then(modifier),
@@ -136,7 +136,7 @@ fun VerticalGradientSlider(
     // vertical track is painted top to bottom, so the list order is reversed.
     val vertical = Brush.verticalGradient(colors.asReversed())
 
-    VerticalSlider(
+    LiquidVerticalSlider(
         state = state,
         onValueChange = {
             state.value = it

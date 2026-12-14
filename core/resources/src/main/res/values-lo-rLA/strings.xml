@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">ກັບຄືນ</string>
     <string name="label_github">ລະຫັດຕົ້ນສະບັບ</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">ການແປ</string>
     <string name="label_beta">ຮັບເບຕ້າ</string>
     <string name="label_timeline">ທາມລາຍ</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">ລຶບສະຖິຕິແລ້ວ</string>
     <string name="message_trypophobia_warning">ນີ້ແມ່ນການເຕືອນໄພໃຫ້ກັບຜູ້ທີ່ມີ &lt;b&gt;Trypophobia&lt;/b&gt; ວ່າບາງຮູບພາບອາດຈະເຮັດໃຫ້ເກີດຄວາມບໍ່ສະບາຍ. ທ່ານຕ້ອງການສືບຕໍ່ບໍ?</string>
     <string name="label_settings">ການຕັ້ງຄ່າ</string>
+    <string name="label_main_tab">ຫຼັກ</string>
+    <string name="label_ui_effects">ເອັບເຟັກ UI</string>
     <string name="label_project_desc">ໂຄງ​ການ​ນີ້​ປະ​ກອບ​ດ້ວຍ​ລະ​ຫັດ​ທີ່​ສົມ​ບູນ​ຂອງ​ໄຂ່ Easter ຂອງ​ລະ​ບົບ​, ທີ່​ມີ​ຈຸດ​ປະ​ສົງ​ເພື່ອ​ຈັດ​ຕັ້ງ​ແລະ​ເຂົ້າ​ກັນ​ໄດ້​ກັບ​ການ​ໄຂ່ Easter ຂອງ​ລະ​ບົບ​, ເພື່ອ​ໃຫ້​ແນ່​ໃຈວ່​າ​ອຸ​ປະ​ກອນ​ສ່ວນ​ໃຫຍ່​ສາ​ມາດ​ໄດ້​ຮັບ​ປະ​ສົບ​ການ​ສະ​ບັບ​ທີ່​ແຕກ​ຕ່າງ​ກັນ​ຂອງ​ໄຂ່ Easter ໂດຍ​ບໍ່​ມີ​ການ​ປັບ​ປຸງ​ຈໍາ​ນວນ​ຫຼາຍ​ເກີນ​ໄປ​ກັບ​ລະ​ຫັດ easter egg ຂອງ​. ຮຸ່ນໃຫມ່ໃຊ້ຄຸນສົມບັດໃຫມ່ຂອງລະບົບດັ່ງກ່າວ, ແຕ່ຮຸ່ນຕ່ໍາກວ່າສາມາດນໍາໃຊ້ບາງຫນ້າທີ່ເທົ່ານັ້ນ.</string>
     <string name="pref_title_icon_shape_override">ຮູບສັນຍາລັກ</string>
     <string name="pref_title_language">ພາສາ</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">ຣີເຊັດ</string>
     <string name="toast_restore_defaults_success">ກູ້ຄືນການຕັ້ງຄ່າໄປຫາເລີ່ມຕົ້ນແລ້ວ. ແອັບຈະເລີ່ມຄືນໃໝ່.</string>
     <string name="pref_title_ui_style">ຮູບແບບ UI</string>
-    <string name="pref_title_haze_blur">ເບີໂປ່ງໃສ</string>
-    <string name="pref_summary_haze_blur">ເບີເນື້ອຫາທາງຫຼັງແຖບແອັບ ແລະ ໜ້າຈໍຊ້ອນທັບເຕັມຈໍ. ອາດສົ່ງຜົນກະທົບຕໍ່ປະສິດທິພາບໃນບາງອຸປະກອນ.</string>
+    <string name="pref_title_liquid_glass">ເບີໂປ່ງໃສ</string>
+    <string name="pref_summary_liquid_glass">ເບີເນື້ອຫາທາງຫຼັງແຖບແອັບ ແລະ ໜ້າຈໍຊ້ອນທັບເຕັມຈໍ. ອາດສົ່ງຜົນກະທົບຕໍ່ປະສິດທິພາບໃນບາງອຸປະກອນ.</string>
     <string name="pref_title_card_backdrop_blur">ພື້ນຫຼັງບັດແບບເບີ</string>
     <string name="pref_summary_card_backdrop_blur">ສະແດງພື້ນຫຼັງໄອຄອນ Easter egg ແບບເບີຢູ່ໃນບັດໜ້າຈໍຫຼັກ.</string>
     <string name="my_eggs_title">My eggs</string>

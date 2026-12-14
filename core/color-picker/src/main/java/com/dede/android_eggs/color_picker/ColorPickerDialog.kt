@@ -25,11 +25,9 @@ import androidx.compose.material.icons.rounded.Colorize
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,7 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.color_picker.ColorPickerUtilities.getHsv
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
-import com.dede.android_eggs.icon_shape.IconShapePrefUtil
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
@@ -211,8 +209,9 @@ fun ColorPickerDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (isColorStrawEnabled) {
-                    FilledTonalIconButton(
-                        shape = IconShapePrefUtil.getIconShape(),
+                    LiquidButton(
+                        modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                        contentPadding = 0.dp,
                         onClick = {
                             scope.launch {
                                 sheetState.hide()
@@ -232,7 +231,7 @@ fun ColorPickerDialog(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                TextButton(
+                LiquidButton(
                     onClick = {
                         scope.launch {
                             sheetState.hide()
@@ -245,7 +244,7 @@ fun ColorPickerDialog(
 
                 Spacer(modifier = Modifier.width(14.dp))
 
-                TextButton(
+                LiquidButton(
                     onClick = {
                         scope.launch {
                             sheetState.hide()

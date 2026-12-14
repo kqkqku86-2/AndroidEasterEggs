@@ -6,6 +6,7 @@
     <string name="char_en_dash">- -</string>
     <string name="label_back">ย้อนกลับ</string>
     <string name="label_github">ซอร์สโค้ด</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">การแปล</string>
     <string name="label_beta">รับเบต้า</string>
     <string name="label_timeline">เส้นเวลา</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">ล้างสถิติแล้ว</string>
     <string name="message_trypophobia_warning">นี่เป็นคำเตือนสำหรับผู้ที่มี &lt;b&gt;Trypophobia&lt;/b&gt; ว่าภาพบางภาพอาจทำให้รู้สึกไม่สบาย คุณต้องการดำเนินการต่อหรือไม่?</string>
     <string name="label_settings">การตั้งค่า</string>
+    <string name="label_main_tab">หลัก</string>
+    <string name="label_ui_effects">เอฟเฟกต์ UI</string>
     <string name="label_project_desc">โปรเจ็กต์ประกอบด้วยโค้ดที่สมบูรณ์ของระบบ Easter Eggs ซึ่งมีจุดมุ่งหมายเพื่อจัดระเบียบและเข้ากันได้กับ Egg ของระบบ เพื่อให้แน่ใจว่าอุปกรณ์ส่วนใหญ่สามารถสัมผัสประสบการณ์ Easter Eggs เวอร์ชันต่างๆ ได้ และจะไม่ทำการปรับเปลี่ยนโค้ด Egg ของระบบมากเกินไป บางเวอร์ชันใช้คุณสมบัติใหม่ของระบบ และเวอร์ชันต่ำกว่าสามารถใช้ได้เพียงบางฟังก์ชันเท่านั้น</string>
     <string name="pref_title_icon_shape_override">รูปร่างไอคอน</string>
     <string name="pref_title_language">ภาษา</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">รีเซ็ต</string>
     <string name="toast_restore_defaults_success">คืนค่าการตั้งค่าเป็นค่าเริ่มต้นแล้ว แอปจะรีสตาร์ท</string>
     <string name="pref_title_ui_style">สไตล์ UI</string>
-    <string name="pref_title_haze_blur">เบลอแบบโปร่งแสง</string>
-    <string name="pref_summary_haze_blur">เบลอเนื้อหาด้านหลังแถบแอปและโอเวอร์เลย์เต็มหน้าจอ อาจส่งผลต่อประสิทธิภาพในบางอุปกรณ์</string>
+    <string name="pref_title_liquid_glass">เบลอแบบโปร่งแสง</string>
+    <string name="pref_summary_liquid_glass">เบลอเนื้อหาด้านหลังแถบแอปและโอเวอร์เลย์เต็มหน้าจอ อาจส่งผลต่อประสิทธิภาพในบางอุปกรณ์</string>
     <string name="pref_title_card_backdrop_blur">พื้นหลังการ์ดแบบเบลอ</string>
     <string name="pref_summary_card_backdrop_blur">แสดงพื้นหลังไอคอนไข่อีสเตอร์แบบเบลอบนการ์ดหน้าจอหลัก</string>
     <string name="my_eggs_title">My eggs</string>

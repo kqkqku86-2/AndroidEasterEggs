@@ -31,8 +31,6 @@ import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -52,6 +50,11 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import com.dede.android_eggs.composable.appbar.LocalLiquidGlassEnabled
+import com.dede.android_eggs.composable.appbar.LiquidScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.liquid.LiquidRadioButton
+import com.dede.android_eggs.composable.liquid.LiquidToggle
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -238,7 +241,7 @@ fun imageVectorIconBlock(
 @Composable
 fun radioButtonBlock(selected: Boolean): @Composable () -> Unit {
     return {
-        RadioButton(selected = selected, onClick = null)
+        LiquidRadioButton(selected = selected, onClick = null)
     }
 }
 
@@ -302,7 +305,7 @@ fun SwitchOption(
         title = title,
         desc = desc,
         trailingContent = {
-            Switch(
+            LiquidToggle(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
             )
@@ -326,11 +329,18 @@ fun Option(
     colors: CardColors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     onClick: () -> Unit = {},
 ) {
+    val glassEnabled = LocalLiquidGlassEnabled.current
     Card(
         onClick = onClick,
         shape = shape,
-        colors = colors,
+        colors = if (glassEnabled) {
+            CardDefaults.cardColors(containerColor = Color.Transparent)
+        } else {
+            colors
+        },
         modifier = modifier
+            .liquidGlassSurface(shape)
+            .clip(shape)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

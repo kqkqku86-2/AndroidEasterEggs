@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Tilbake</string>
     <string name="label_github">Kildekode</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Oversettelse</string>
     <string name="label_beta">Få Beta</string>
     <string name="label_timeline">Tidslinje</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistikken er slettet</string>
     <string name="message_trypophobia_warning">Dette er en advarsel til de med &lt;b&gt;Trypofobi&lt;/b&gt; om at noen bilder kan forårsake ubehag. Vil du fortsette?</string>
     <string name="label_settings">Innstillinger</string>
+    <string name="label_main_tab">Hoved</string>
+    <string name="label_ui_effects">UI-effekter</string>
     <string name="label_project_desc">Prosjektet inneholder den komplette koden til systemet påskeegg, som tar sikte på å organisere og kompatible med systemeggene, for å sikre at de fleste enheter kan oppleve forskjellige versjoner av påskeegg og ikke vil gjøre for mange endringer i systemets eggkode. Noen versjoner bruker nye funksjoner i systemet, og lavere versjoner kan bare bruke enkelte funksjoner.</string>
     <string name="pref_title_icon_shape_override">Ikonets form</string>
     <string name="pref_title_language">Språk</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Tilbakestill</string>
     <string name="toast_restore_defaults_success">Innstillingene er gjenopprettet til standardverdiene. Appen starter på nytt.</string>
     <string name="pref_title_ui_style">Grensesnittstil</string>
-    <string name="pref_title_haze_blur">Gjennomskinnelig uskarphet</string>
-    <string name="pref_summary_haze_blur">Gjør innhold bak applinjer og fullskjermsoverlegg uskarpt. Kan påvirke ytelsen på enkelte enheter.</string>
+    <string name="pref_title_liquid_glass">Gjennomskinnelig uskarphet</string>
+    <string name="pref_summary_liquid_glass">Gjør innhold bak applinjer og fullskjermsoverlegg uskarpt. Kan påvirke ytelsen på enkelte enheter.</string>
     <string name="pref_title_card_backdrop_blur">Uskarp kortbakgrunn</string>
     <string name="pref_summary_card_backdrop_blur">Vis en uskarp bakgrunn av påskeegg-ikonet på kortene på startskjermen.</string>
     <string name="my_eggs_title">My eggs</string>

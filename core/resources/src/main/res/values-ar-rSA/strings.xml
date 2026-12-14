@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">رجوع</string>
     <string name="label_github">كود المصدر</string>
+    <string name="label_fork">تفرّع</string>
     <string name="label_translation">الترجمات</string>
     <string name="label_beta">تنزيل النسخة التجريبية</string>
     <string name="label_timeline">الترخيص</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">تم مسح الإحصائيات</string>
     <string name="message_trypophobia_warning">وهذا تحذير لأولئك الذين يعانون من &lt;b&gt;رهاب النخاريب&lt;/b&gt; من أن بعض الصور قد تسبب عدم الراحة. هل تريد الاستمرار؟</string>
     <string name="label_settings">إعدادات</string>
+    <string name="label_main_tab">الرئيسية</string>
+    <string name="label_ui_effects">تأثيرات الواجهة</string>
     <string name="label_project_desc">يحتوي المشروع على الكود الكامل لنظام بيض عيد الفصح، والذي يهدف إلى تنظيم بيض النظام والتوافق معه، وذلك للتأكد من أن معظم الأجهزة يمكنها تجربة إصدارات مختلفة من بيض عيد الفصح ولن تقوم بإجراء الكثير من التعديلات على كود بيض النظام. تستخدم بعض الإصدارات ميزات جديدة للنظام، ويمكن للإصدارات الأقل استخدام بعض الوظائف فقط.</string>
     <string name="pref_title_icon_shape_override">شكل الأيقونة</string>
     <string name="pref_title_language">اللغة</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">إعادة تعيين</string>
     <string name="toast_restore_defaults_success">تمت استعادة الإعدادات إلى الافتراضي. سيُعاد تشغيل التطبيق.</string>
     <string name="pref_title_ui_style">نمط الواجهة</string>
-    <string name="pref_title_haze_blur">تمويه شفاف</string>
-    <string name="pref_summary_haze_blur">تمويه المحتوى خلف الأشرطة والطبقات بملء الشاشة. قد يؤثر على الأداء في بعض الأجهزة.</string>
+    <string name="pref_title_liquid_glass">تمويه شفاف</string>
+    <string name="pref_summary_liquid_glass">تمويه المحتوى خلف الأشرطة والطبقات بملء الشاشة. قد يؤثر على الأداء في بعض الأجهزة.</string>
     <string name="pref_title_card_backdrop_blur">خلفية مموهة للبطاقة</string>
     <string name="pref_summary_card_backdrop_blur">عرض خلفية مموهة لأيقونة بيضة الفصح على بطاقات الشاشة الرئيسية.</string>
     <string name="my_eggs_title">My eggs</string>

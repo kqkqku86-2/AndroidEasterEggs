@@ -5,7 +5,6 @@ import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material.icons.rounded.RemoveModerator
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.dede.android_eggs.R
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.settings_ui.basic.Option
@@ -64,12 +64,12 @@ fun PrivacyPolicyOption() {
                 Text(text = stringResource(StringsR.string.summary_revoke_privacy_policy))
             },
             dismissButton = {
-                TextButton(onClick = { showRevokeDialog = false }) {
+                LiquidButton(onClick = { showRevokeDialog = false }) {
                     Text(text = stringResource(android.R.string.cancel))
                 }
             },
             confirmButton = {
-                TextButton(
+                LiquidButton(
                     onClick = {
                         AppSettings.edit(context) {
                             set(AppSettings.privacyPolicyAgreed, false)

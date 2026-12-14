@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Terug</string>
     <string name="label_github">Broncode</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Vertaling</string>
     <string name="label_beta">Ontvang bèta</string>
     <string name="label_timeline">Tijdlijn</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistieken gewist</string>
     <string name="message_trypophobia_warning">Dit is een waarschuwing voor mensen met &lt;b&gt;Trypofobie&lt;/b&gt; dat sommige beelden ongemak kunnen veroorzaken. Wil je doorgaan?</string>
     <string name="label_settings">Instellingen</string>
+    <string name="label_main_tab">Hoofd</string>
+    <string name="label_ui_effects">UI-effecten</string>
     <string name="label_project_desc">Het project bevat de volledige code van het systeem Easter Eggs, met als doel de systeemeieren te organiseren en compatibel te maken, om ervoor te zorgen dat de meeste apparaten verschillende versies van Easter Eggs kunnen ervaren en niet te veel wijzigingen in de systeemeiercode zullen aanbrengen. Sommige versies gebruiken nieuwe functies van het systeem, en lagere versies kunnen slechts enkele functies gebruiken.</string>
     <string name="pref_title_icon_shape_override">Icoon Vorm</string>
     <string name="pref_title_language">Taal</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Resetten</string>
     <string name="toast_restore_defaults_success">Instellingen hersteld naar standaardwaarden. De app wordt opnieuw opgestart.</string>
     <string name="pref_title_ui_style">UI-stijl</string>
-    <string name="pref_title_haze_blur">Doorschijnende vervaging</string>
-    <string name="pref_summary_haze_blur">Vervaagt inhoud achter app-balken en overlays op volledig scherm. Kan op sommige apparaten de prestaties beïnvloeden.</string>
+    <string name="pref_title_liquid_glass">Doorschijnende vervaging</string>
+    <string name="pref_summary_liquid_glass">Vervaagt inhoud achter app-balken en overlays op volledig scherm. Kan op sommige apparaten de prestaties beïnvloeden.</string>
     <string name="pref_title_card_backdrop_blur">Vervaagde kaartachtergrond</string>
     <string name="pref_summary_card_backdrop_blur">Toont een vervaagde achtergrond van het Easter egg-pictogram op kaarten op het startscherm.</string>
     <string name="my_eggs_title">My eggs</string>

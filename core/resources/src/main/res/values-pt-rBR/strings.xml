@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Voltar</string>
     <string name="label_github">Código-fonte</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Traduções</string>
     <string name="label_beta">Baixar versão beta</string>
     <string name="label_timeline">Linha do tempo</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Estatísticas limpas</string>
     <string name="message_trypophobia_warning">Este é um alerta para quem tem &lt;/b&gt;Tripofobia&lt;b&gt; de que algumas imagens podem causar desconforto. Você quer continuar?</string>
     <string name="label_settings">Configurações</string>
+    <string name="label_main_tab">Principal</string>
+    <string name="label_ui_effects">Efeitos da interface</string>
     <string name="label_project_desc">Este projeto contém o código completo do sistema Easter Eggs, que visa organizar e ser compatível com o sistema Easter Eggs, de forma a garantir que a maioria dos dispositivos possa experimentar diferentes versões de Easter Eggs sem fazer muitas modificações no código do Easter Egg. As versões mais recentes usam novos recursos do referido sistema, mas as versões inferiores só podem usar algumas funções.</string>
     <string name="pref_title_icon_shape_override">Formato do ícone</string>
     <string name="pref_title_language">Idioma</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Redefinir</string>
     <string name="toast_restore_defaults_success">Configurações restauradas para os padrões. O app será reiniciado.</string>
     <string name="pref_title_ui_style">Estilo da interface</string>
-    <string name="pref_title_haze_blur">Desfoque translúcido</string>
-    <string name="pref_summary_haze_blur">Desfoca o conteúdo atrás das barras do app e sobreposições em tela cheia. Pode afetar o desempenho em alguns dispositivos.</string>
+    <string name="pref_title_liquid_glass">Desfoque translúcido</string>
+    <string name="pref_summary_liquid_glass">Desfoca o conteúdo atrás das barras do app e sobreposições em tela cheia. Pode afetar o desempenho em alguns dispositivos.</string>
     <string name="pref_title_card_backdrop_blur">Fundo desfocado do cartão</string>
     <string name="pref_summary_card_backdrop_blur">Mostra um fundo desfocado do ícone do Easter egg nos cartões da tela inicial.</string>
     <string name="my_eggs_title">My eggs</string>

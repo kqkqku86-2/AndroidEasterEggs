@@ -6,11 +6,14 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalPolice
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
+import androidx.compose.foundation.layout.fillMaxWidth
 import com.dede.android_eggs.BuildConfig
 import com.dede.android_eggs.R
 import com.dede.android_eggs.navigation.EasterEggsDestination
@@ -21,6 +24,7 @@ import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
 import com.dede.android_eggs.settings_ui.basic.Option
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.views.settings.compose.options.GithubOption
 import com.dede.android_eggs.views.settings.compose.options.PrivacyPolicyOption
 import com.dede.android_eggs.views.settings.compose.options.TestCrashOption
@@ -55,6 +59,14 @@ fun AboutGroup() {
         )
 
         GithubOption()
+        LiquidButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                uriHandler.openUri("https://github.com/kqkqku86-2/AndroidEasterEggs")
+            },
+        ) {
+            Text(stringResource(StringsR.string.label_fork))
+        }
         PrivacyPolicyOption()
 
         Option(

@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Înapoi</string>
     <string name="label_github">Cod sursă</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Traduceri</string>
     <string name="label_beta">Descarcă versiunea beta</string>
     <string name="label_timeline">Cronologie</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statisticile au fost șterse</string>
     <string name="message_trypophobia_warning">Acesta este un avertisment pentru cei cu &lt;b&gt;Tripofobie&lt;/b&gt;. Unele imagini pot provoca disconfort. Dorești să continui?</string>
     <string name="label_settings">Setări</string>
+    <string name="label_main_tab">Principal</string>
+    <string name="label_ui_effects">Efecte UI</string>
     <string name="label_project_desc">Acest proiect conține codul complet al tuturor easter egg-urilor ale sistemului, care își propune să organizeze și să fie compatibil cu easter egg-urile de sistem, astfel încât să se asigure că majoritatea dispozitivelor pot experimenta diferite versiuni ale easter egg-urilor fără a face prea multe modificări codului acestora. Versiunile mai noi folosesc caracteristici noi ale sistemului respectiv, dar versiunile inferioare pot folosi doar unele funcții.</string>
     <string name="pref_title_icon_shape_override">Forma pictogramei</string>
     <string name="pref_title_language">Limba</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Resetează</string>
     <string name="toast_restore_defaults_success">Setările au fost restaurate la cele implicite. Aplicația va reporni.</string>
     <string name="pref_title_ui_style">Stil interfață</string>
-    <string name="pref_title_haze_blur">Estompare translucidă</string>
-    <string name="pref_summary_haze_blur">Estompează conținutul din spatele barelor aplicației și al suprapunerilor pe tot ecranul. Poate afecta performanța pe unele dispozitive.</string>
+    <string name="pref_title_liquid_glass">Estompare translucidă</string>
+    <string name="pref_summary_liquid_glass">Estompează conținutul din spatele barelor aplicației și al suprapunerilor pe tot ecranul. Poate afecta performanța pe unele dispozitive.</string>
     <string name="pref_title_card_backdrop_blur">Fundal estompat al cardului</string>
     <string name="pref_summary_card_backdrop_blur">Afișează un fundal estompat al pictogramei Easter egg pe cardurile din ecranul principal.</string>
     <string name="my_eggs_title">My eggs</string>

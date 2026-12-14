@@ -3,7 +3,7 @@ package com.dede.android_eggs.libraries_info
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
-import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.appbar.LiquidScaffold
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
 import dagger.Module
@@ -32,7 +32,7 @@ object LibrariesInfoScreen : EasterEggsDestination, EasterEggsDestination.Provid
 @Composable
 fun LibrariesInfoScreen() {
     val navigator = LocalNavigator.current
-    HazeScaffold(
+    LiquidScaffold(
         title = stringResource(StringsR.string.label_open_source_license),
         onBackClick = navigator::goBack,
     ) {
