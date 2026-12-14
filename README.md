@@ -1,3 +1,103 @@
-# Android Easter Eggs 
+# Android Easter Eggs
 
-## WARNING! DEVELOPMENT ONLY
+
+![featureGraphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
+
+<div align="center">
+
+
+A continuation of:
+<a href="https://github.com/kqkqku86-a11y/AndroidEasterEggs">Abandoned project</a>
+
+
+
+
+**[English](./README.md) • [Indonesia](./README_id.md)**
+
+
+
+
+[![Hits](https://hits.sh/github.com/kqkqku86-2/AndroidEasterEggs.svg?style=for-the-badge&label=Page%20Views)](https://hits.sh/github.com/kqkqku86-2/AndroidEasterEggs/)
+![Downloads](https://img.shields.io/github/downloads/kqkqku86-2/AndroidEasterEggs/v4.4.5-alpha-fork/total.svg?style=for-the-badge&label=downloads)
+![GitHub Repo Stars](https://img.shields.io/github/stars/kqkqku86-2/AndroidEasterEggs?style=for-the-badge)
+</br>
+[![Crowdin](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fbadges.crowdin.net%2Feaster-eggs%2Flocalized.svg&query=%2F*%5Blocal-name()%3D'svg'%5D%2F*%5Blocal-name()%3D'g'%5D%2F*%5Blocal-name()%3D'text'%5D%5Blast()%5D&style=for-the-badge&logo=crowdin&label=Localized&labelColor=%23555&color=%234c1)](https://crowdin.com/project/easter-eggs)
+
+
+</div>
+
+
+This project contains the complete code for all Android Easter eggs, aiming to organize and ensure compatibility with all Android Easter eggs. The goal is to enable most devices to experience different versions of the Easter eggs with minimal modifications to the Easter egg\'s code.
+
+
+## Download
+
+
+<div align="center">
+
+
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/kqkqku86-2/AndroidEasterEggs?logo=github&label=release-fork&style=for-the-badge)](https://github.com/kqkqku86-2/AndroidEasterEggs/releases/latest)
+[![GitHub release (includes prereleases)](https://img.shields.io/github/v/release/kqkqku86-2/AndroidEasterEggs?logo=github&label=Beta-fork&include_prereleases&style=for-the-badge)](https://github.com/kqkqku86-2/AndroidEasterEggs/releases)
+
+
+[Or debug version here](https://nightly.link/kqkqku86-2/AndroidEasterEggs/workflows/artifact/main/build-outputs?preview)
+</div>
+
+
+* **Play Store** uses [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756). This will cause app updates from other sources to fail. You will need to uninstall the Play Store version and install the other source's version to update from another source and vice versa.
+* **Debug version**. Debug versions contain unfinished features that are not final and may be removed, reworked or replaced without notice. They may contain bugs.
+
+
+## Contributing
+
+
+See our [contribution guide](.github/CONTRIBUTING.md) for information on how to report
+issues, [translate](https://crowdin.com/project/easter-eggs) the app into your language or help with
+development here.
+
+
+<details>
+<summary>View translation status for all languages.</summary>
+
+
+[![Crowdin](script/crowdin/crowdin_project_progress.svg)](https://crowdin.com/project/easter-eggs)
+
+
+</details>
+
+
+## Thanks to
+
+
+* [All translation contributors](https://crowdin.com/project/easter-eggs/members)
+* [AOSP](https://cs.android.com/android/platform/superproject/main)
+* [Hotpot, Google Play Feature Graphics](https://hotpot.ai/templates/google-play-feature-graphic)
+
+
+## License
+
+
+```text
+Copyright 2026 Hu Shenghao
+
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+
+```text
+HEHEHEHA
+```
