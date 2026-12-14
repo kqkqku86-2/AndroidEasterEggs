@@ -42,7 +42,7 @@
     <string name="message_trypophobia_warning">Ceci est un avertissement pour les personnes avec  &lt;b&gt;Trypophobie&lt;/b&gt; que certaines images peuvent causer un malaise. Voulez-vous continuer ?</string>
     <string name="label_settings">Paramètres</string>
     <string name="label_main_tab">Principal</string>
-    <string name="label_ui_effects">Effets d'interface</string>
+    <string name="label_ui_effects">Effets d\'interface</string>
     <string name="label_project_desc">Le projet contient le code complet du système Easter Eggs, qui vise à organiser et à être compatible avec les œufs du système, afin de garantir que la plupart des appareils peuvent expérimenter différentes versions des œufs de Pâques et n\'apporteront pas trop de modifications au code des œufs du système. Certaines versions utilisent de nouvelles fonctionnalités du système et les versions inférieures ne peuvent utiliser que certaines fonctions.</string>
     <string name="pref_title_icon_shape_override">Forme d\'icône</string>
     <string name="pref_title_language">Langue</string>
