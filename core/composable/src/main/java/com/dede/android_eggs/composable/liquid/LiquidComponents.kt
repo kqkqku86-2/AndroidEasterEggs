@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.toggleable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.dede.android_eggs.composable.appbar.LocalLiquidGlassBackdrop
@@ -42,14 +42,13 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
-import com.kyant.shapes.Capsule
 
 @Composable
 fun LiquidButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = Capsule(),
+    shape: Shape = CircleShape,
     surfaceColor: Color? = null,
     contentPadding: Dp = 16.dp,
     content: @Composable RowScope.() -> Unit,
@@ -79,7 +78,7 @@ fun LiquidToggle(
     Box(
         modifier
             .size(width = 64.dp, height = 32.dp)
-            .clip(Capsule())
+            .clip(CircleShape)
             .background(
                 if (checked) MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
                 else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)
@@ -91,8 +90,8 @@ fun LiquidToggle(
             Modifier
                 .offset(x = thumbOffset.value)
                 .size(width = 28.dp, height = 28.dp)
-                .liquidSurface(backdrop, Capsule())
-                .clip(Capsule())
+                .liquidSurface(backdrop, CircleShape)
+                .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.82f)),
         )
     }
@@ -230,7 +229,7 @@ fun LiquidVerticalSlider(
     val effectiveInteractionSource = interactionSource ?: remember { MutableInteractionSource() }
     Box(
         modifier
-            .liquidSurface(backdrop, Capsule())
+            .liquidSurface(backdrop, CircleShape)
             .padding(vertical = 8.dp),
     ) {
         androidx.compose.material3.VerticalSlider(
@@ -270,8 +269,8 @@ fun LiquidBottomTabs(
     Box(
         modifier
             .fillMaxWidth()
-            .liquidSurface(backdrop, Capsule())
-            .clip(Capsule())
+            .liquidSurface(backdrop, CircleShape)
+            .clip(CircleShape)
             .padding(4.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -281,11 +280,11 @@ fun LiquidBottomTabs(
                     modifier = Modifier
                         .weight(1f)
                         .height(56.dp)
-                        .clip(Capsule())
+                        .clip(CircleShape)
                         .then(
                             if (selected) {
                                 Modifier
-                                    .liquidSurface(backdrop, Capsule())
+                                    .liquidSurface(backdrop, CircleShape)
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                             } else {
                                 Modifier
