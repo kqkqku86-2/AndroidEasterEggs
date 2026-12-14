@@ -20,9 +20,7 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
@@ -42,7 +40,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.appbar.LiquidScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
@@ -189,14 +188,14 @@ private fun ColorSourceCard(
             }
 
             if (option.value == ColorSourcePrefUtil.SOURCE_CUSTOM && selected) {
-                FilledTonalIconButton(
+                LiquidButton(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(2.dp)
                         .size(30.dp),
                     onClick = onEditClick,
-                    colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = colorScheme.surfaceContainer),
                     shape = IconShapePrefUtil.getIconShape(),
+                    contentPadding = 0.dp,
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Edit,

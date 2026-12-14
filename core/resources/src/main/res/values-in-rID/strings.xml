@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Kembali</string>
     <string name="label_github">Kode sumber</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Terjemahan</string>
     <string name="label_beta">Unduh beta</string>
     <string name="label_timeline">Linimasa</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistik dihapus</string>
     <string name="message_trypophobia_warning">Ini adalah peringatan bagi pengidap &lt;b&gt;Trypophobia&lt;/b&gt; bahwa beberapa gambar mungkin menyebabkan ketidaknyamanan. Apakah Anda ingin melanjutkan?</string>
     <string name="label_settings">Setelan</string>
+    <string name="label_main_tab">Utama</string>
+    <string name="label_ui_effects">Efek UI</string>
     <string name="label_project_desc">Proyek ini berisi kode lengkap Easter Egg sistem, yang bertujuan untuk mengatur dan kompatibel dengan Easter Egg sistem, untuk memastikan bahwa sebagian besar perangkat dapat mengalami versi Easter Egg yang berbeda dan tidak akan membuat terlalu banyak modifikasi pada kode Easter Egg sistem. Beberapa versi menggunakan fitur sistem baru, dan versi yang lebih rendah hanya dapat menggunakan beberapa fungsi.</string>
     <string name="pref_title_icon_shape_override">Bentuk Ikon</string>
     <string name="pref_title_language">Bahasa</string>
@@ -132,8 +135,8 @@
     <string name="toast_restore_defaults_success">Pengaturan dikembalikan ke pengaturan default. Aplikasi akan
 memulai ulang.</string>
     <string name="pref_title_ui_style">Gaya UI</string>
-    <string name="pref_title_haze_blur">Blur transparan</string>
-    <string name="pref_summary_haze_blur">Buramkan konten di balik bilah aplikasi dan hamparan layar penuh. Dapat memengaruhi performa pada beberapa perangkat.</string>
+    <string name="pref_title_liquid_glass">Blur transparan</string>
+    <string name="pref_summary_liquid_glass">Buramkan konten di balik bilah aplikasi dan hamparan layar penuh. Dapat memengaruhi performa pada beberapa perangkat.</string>
     <string name="pref_title_card_backdrop_blur">Latar belakang kartu buram</string>
     <string name="pref_summary_card_backdrop_blur">Tampilkan latar belakang ikon Easter egg yang buram pada kartu layar beranda.</string>
     <string name="my_eggs_title">My eggs</string>

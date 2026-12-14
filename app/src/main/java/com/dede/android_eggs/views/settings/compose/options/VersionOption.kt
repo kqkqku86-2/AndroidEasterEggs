@@ -16,10 +16,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.rounded.Upgrade
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,10 +35,10 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.R
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.composable.markdown.MarkdownText
 import com.dede.android_eggs.flavor.FlavorFeatures
 import com.dede.android_eggs.flavor.LatestVersion
-import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.Option
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
@@ -67,7 +65,7 @@ fun VersionOption(shape: Shape = OptionShapes.defaultShape) {
         title = stringResource(R.string.label_version, versionName, versionCode),
         desc = AGPUtils.getVcsRevision(7),
         trailingContent = {
-            UpgradeIconButton(
+            UpgradeLiquidButton(
                 onNewVersion = { newVersion = it },
             )
         },
@@ -87,7 +85,7 @@ fun VersionOption(shape: Shape = OptionShapes.defaultShape) {
 }
 
 @Composable
-private fun UpgradeIconButton(onNewVersion: (LatestVersion) -> Unit) {
+private fun UpgradeLiquidButton(onNewVersion: (LatestVersion) -> Unit) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val privacyGuard = rememberPrivacyPolicyGuard()
@@ -95,10 +93,9 @@ private fun UpgradeIconButton(onNewVersion: (LatestVersion) -> Unit) {
     var enabled by remember { mutableStateOf(true) }
     val coroutineScope = rememberCoroutineScope()
 
-    FilledTonalIconButton(
+    LiquidButton(
         modifier = Modifier
             .offset(x = 4.dp),// fix padding end of Option
-        shape = IconShapePrefUtil.getIconShape(),
         enabled = enabled,
         onClick = onClick@{
             if (activity == null) {
@@ -175,7 +172,7 @@ private fun UpgradeDialog(version: LatestVersion, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(
+            LiquidButton(
                 onClick = {
                     CustomTabsBrowser.launchUrlByBrowser(context, version.downloadUrl)
                 }
@@ -184,7 +181,7 @@ private fun UpgradeDialog(version: LatestVersion, onDismiss: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            LiquidButton(onClick = onDismiss) {
                 Text(text = stringResource(android.R.string.cancel))
             }
         },

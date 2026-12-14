@@ -11,7 +11,6 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
@@ -30,20 +29,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.resources.R
 
 @Composable
-fun HazeAppBar(
+fun LiquidAppBar(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
-    colors: TopAppBarColors = HazeAppBarDefaults.colors(),
+    colors: TopAppBarColors = LiquidAppBarDefaults.colors(),
     scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
-    HazeAppBar(
+    LiquidAppBar(
         title = {
             Text(
                 text = title,
@@ -75,14 +75,14 @@ fun HazeAppBar(
 }
 
 @Composable
-fun HazeAppBar(
+fun LiquidAppBar(
     title: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: (@Composable () -> Unit)? = null,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
-    colors: TopAppBarColors = HazeAppBarDefaults.colors(),
+    colors: TopAppBarColors = LiquidAppBarDefaults.colors(),
     scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
     CenterAlignedTopAppBar(
@@ -103,10 +103,10 @@ fun HazeAppBar(
     )
 }
 
-object HazeAppBarDefaults {
+object LiquidAppBarDefaults {
 
     @Composable
-    fun HazeAppBarBackButton(
+    fun LiquidAppBarBackButton(
         onClick: () -> Unit,
         modifier: Modifier = Modifier,
     ) {
@@ -118,7 +118,7 @@ object HazeAppBarDefaults {
             state = rememberTooltipState(),
             modifier = modifier,
         ) {
-            IconButton(onClick = onClick) {
+            LiquidButton(onClick = onClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = null,
@@ -129,7 +129,7 @@ object HazeAppBarDefaults {
 
     @Composable
     fun colors(): TopAppBarColors {
-        return if (LocalHazeEnabled.current) {
+        return if (LocalLiquidGlassEnabled.current) {
             TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent,
                 scrolledContainerColor = Color.Transparent,

@@ -30,7 +30,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -52,6 +51,7 @@ import androidx.core.net.toUri
 import androidx.core.os.LocaleListCompat
 import com.dede.android_eggs.BuildConfig
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
+import com.dede.android_eggs.composable.liquid.LiquidRadioButton
 import com.dede.android_eggs.settings_ui.basic.SettingPref
 import com.dede.basic.createLocalesContext
 import kotlinx.coroutines.launch
@@ -402,7 +402,7 @@ private fun LanguageItem(
             },
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RadioButton(
+        LiquidRadioButton(
             modifier = Modifier.padding(horizontal = 12.dp),
             selected = selected,
             onClick = onClick,

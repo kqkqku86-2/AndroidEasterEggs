@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Bumalik</string>
     <string name="label_github">Source code</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Pagsasalin</string>
     <string name="label_beta">Kumuha ng Beta</string>
     <string name="label_timeline">Timeline</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Na-clear ang estadistika</string>
     <string name="message_trypophobia_warning">Ito ay isang babala sa mga may &lt;b&gt;Trypophobia&lt;/b&gt; na maaaring magdulot ng kakulangan sa ginhawa ang ilang larawan. Gusto mo bang magpatuloy?</string>
     <string name="label_settings">Mga setting</string>
+    <string name="label_main_tab">Pangunahin</string>
+    <string name="label_ui_effects">Mga epekto ng UI</string>
     <string name="label_project_desc">Ang proyektong ito ay naglalaman ng kumpletong code ng system Easter egg, na naglalayong ayusin at maging tugma sa system easter egg, upang matiyak na karamihan sa mga device ay makakaranas ng iba\'t ibang bersyon ng Easter egg nang hindi gumagawa ng masyadong maraming pagbabago sa code ng easter egg. Gumagamit ang mga mas bagong bersyon ng mga bagong feature ng nasabing system, ngunit ang mga mas mababang bersyon ay maaari lamang gumamit ng ilang function.</string>
     <string name="pref_title_icon_shape_override">Hugis ng Icon</string>
     <string name="pref_title_language">Wika</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">I-reset</string>
     <string name="toast_restore_defaults_success">Na-restore ang mga setting sa default. Magre-restart ang app.</string>
     <string name="pref_title_ui_style">Istilo ng UI</string>
-    <string name="pref_title_haze_blur">Translucent na blur</string>
-    <string name="pref_summary_haze_blur">I-blur ang content sa likod ng mga app bar at full-screen overlay. Maaaring makaapekto sa performance sa ilang device.</string>
+    <string name="pref_title_liquid_glass">Translucent na blur</string>
+    <string name="pref_summary_liquid_glass">I-blur ang content sa likod ng mga app bar at full-screen overlay. Maaaring makaapekto sa performance sa ilang device.</string>
     <string name="pref_title_card_backdrop_blur">Naka-blur na backdrop ng card</string>
     <string name="pref_summary_card_backdrop_blur">Magpakita ng naka-blur na backdrop ng icon ng Easter egg sa mga card sa home screen.</string>
     <string name="my_eggs_title">My eggs</string>

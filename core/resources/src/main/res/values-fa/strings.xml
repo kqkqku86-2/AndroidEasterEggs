@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">بازگشت</string>
     <string name="label_github">کد منبع</string>
+    <string name="label_fork">فورک</string>
     <string name="label_translation">ترجمه‌ها</string>
     <string name="label_beta">دانلود نسخه بتا</string>
     <string name="label_timeline">خط زمانی</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">آمار پاک شد</string>
     <string name="message_trypophobia_warning">این یک هشدار برای افرادی است که به <b>تریپوفوبیا</b> مبتلا هستند. برخی تصاویر ممکن است باعث ناراحتی شوند. آیا می‌خواهید ادامه دهید؟</string>
     <string name="label_settings">تنظیمات</string>
+    <string name="label_main_tab">اصلی</string>
+    <string name="label_ui_effects">جلوه‌های رابط کاربری</string>
     <string name="label_project_desc">این پروژه شامل کد کامل همه تخم‌مرغ‌های عید پاک اندروید است و هدف آن ساماندهی و اطمینان از سازگاری با همه تخم‌مرغ‌های عید پاک اندروید است. هدف این است که اکثر دستگاه‌ها بتوانند نسخه‌های مختلف تخم‌مرغ‌های عید پاک را با کمترین تغییر در کد تجربه کنند.</string>
     <string name="pref_title_icon_shape_override">شکل آیکون</string>
     <string name="pref_title_language">زبان</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">بازنشانی</string>
     <string name="toast_restore_defaults_success">تنظیمات به مقادیر پیش‌فرض بازیابی شد. برنامه دوباره راه‌اندازی می‌شود.</string>
     <string name="pref_title_ui_style">سبک رابط کاربری</string>
-    <string name="pref_title_haze_blur">تاری نیمه‌شفاف</string>
-    <string name="pref_summary_haze_blur">تار کردن محتوای پشت نوارهای برنامه و لایه‌های تمام‌صفحه. ممکن است در برخی دستگاه‌ها بر عملکرد تأثیر بگذارد.</string>
+    <string name="pref_title_liquid_glass">تاری نیمه‌شفاف</string>
+    <string name="pref_summary_liquid_glass">تار کردن محتوای پشت نوارهای برنامه و لایه‌های تمام‌صفحه. ممکن است در برخی دستگاه‌ها بر عملکرد تأثیر بگذارد.</string>
     <string name="pref_title_card_backdrop_blur">پس‌زمینه تار کارت</string>
     <string name="pref_summary_card_backdrop_blur">نمایش پس‌زمینه تار نماد تخم‌مرغ عید پاک روی کارت‌های صفحه اصلی.</string>
     <string name="my_eggs_title">My eggs</string>

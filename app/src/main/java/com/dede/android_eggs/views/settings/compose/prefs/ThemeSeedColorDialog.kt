@@ -13,9 +13,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -30,6 +28,8 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.color_picker.LinearGradientSlider
+import com.dede.android_eggs.composable.liquid.LiquidButton
+import com.dede.android_eggs.composable.liquid.LiquidToggle
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.SettingPref
 import com.dede.android_eggs.views.main.compose.EasterEggSimpleItem
@@ -134,12 +134,12 @@ fun ThemeSeedColorDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            LiquidButton(onClick = onDismiss) {
                 Text(text = stringResource(android.R.string.cancel))
             }
         },
         confirmButton = {
-            TextButton(
+            LiquidButton(
                 onClick = {
                     onDismiss()
                     onColorSelected(seedColor)
@@ -202,9 +202,9 @@ private fun ThemeSettingsPreview(
                     desc = stringResource(StringsR.string.summary_color_source_custom),
                     interactive = false,
                     trailingContent = {
-                        Switch(
+                        LiquidToggle(
                             checked = true,
-                            onCheckedChange = null,
+                            onCheckedChange = {},
                             modifier = Modifier.padding(end = 12.dp),
                         )
                     },

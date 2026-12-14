@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Takaisin</string>
     <string name="label_github">Lähde-koodi</string>
+    <string name="label_fork">Haarauta</string>
     <string name="label_translation">Käännös</string>
     <string name="label_beta">Hanki Beta</string>
     <string name="label_timeline">Aikajana</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Tilastot tyhjennetty</string>
     <string name="message_trypophobia_warning">Tämä on varoitus niille, joilla on &lt;b&gt;trypofobia&lt;/b&gt;, että jotkut kuvat voivat aiheuttaa epämukavuutta. Haluatko jatkaa?</string>
     <string name="label_settings">Asetukset</string>
+    <string name="label_main_tab">Pää</string>
+    <string name="label_ui_effects">Käyttöliittymätehosteet</string>
     <string name="label_project_desc">Projekti sisältää pääsiäismunien järjestelmän täydellisen koodin, jonka tavoitteena on organisoida ja yhteensopiva järjestelmämunien kanssa niin, että useimmat laitteet voivat kokea pääsiäismunien eri versioita, eivätkä tee liikaa muutoksia järjestelmän munakoodiin. Jotkut versiot käyttävät järjestelmän uusia ominaisuuksia ja alemmissa versioissa vain joitain toimintoja.</string>
     <string name="pref_title_icon_shape_override">Kuvakkeen Muoto</string>
     <string name="pref_title_language">Kieli</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Nollaa</string>
     <string name="toast_restore_defaults_success">Asetukset palautettu oletuksiin. Sovellus käynnistyy uudelleen.</string>
     <string name="pref_title_ui_style">Käyttöliittymän tyyli</string>
-    <string name="pref_title_haze_blur">Läpikuultava sumennus</string>
-    <string name="pref_summary_haze_blur">Sumentaa sisällön palkkien ja koko näytön peittokuvien takana. Saattaa vaikuttaa suorituskykyyn joillakin laitteilla.</string>
+    <string name="pref_title_liquid_glass">Läpikuultava sumennus</string>
+    <string name="pref_summary_liquid_glass">Sumentaa sisällön palkkien ja koko näytön peittokuvien takana. Saattaa vaikuttaa suorituskykyyn joillakin laitteilla.</string>
     <string name="pref_title_card_backdrop_blur">Kortin sumennettu tausta</string>
     <string name="pref_summary_card_backdrop_blur">Näyttää sumennetun pääsiäismunakuvakkeen taustan aloitusnäytön korteissa.</string>
     <string name="my_eggs_title">My eggs</string>

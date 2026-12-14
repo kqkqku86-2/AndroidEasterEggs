@@ -4,7 +4,6 @@ package com.dede.android_eggs.views.settings.compose.prefs
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -26,7 +25,6 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -60,7 +58,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.navigationevent.NavigationEvent
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.hazeOverlayBackdrop
+import com.dede.android_eggs.composable.appbar.LiquidScaffoldDefaults.liquidGlassOverlayBackdrop
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.data.EasterEggRepository
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.navigation.LocalOverlayManager
@@ -75,8 +74,6 @@ import com.dede.android_eggs.views.main.util.EasterEggHelp.ApiLevelFormatter
 import com.dede.android_eggs.views.main.util.EasterEggHelp.VersionFormatter
 import com.dede.basic.provider.EasterEgg
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.chrisbanes.haze.HazeProgressive
-import dev.chrisbanes.haze.blur.materials.HazeMaterials
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -105,8 +102,8 @@ private const val SNAPSHOT_OVERLAY_EXIT_DURATION = 180
 /**
  * Full screen snapshot preview over a blurred copy of the screen.
  *
- * An overlay of the app window itself, not a dialog window: the blur samples the window wide Haze
- * source in the same draw pass it is recorded in, so the backdrop is complete from its first
+ * An overlay of the app window itself, not a dialog window: the Liquid Glass backdrop samples the
+ * app content source in the same draw pass it is recorded in, so the backdrop is complete from its first
  * frame, and the fade in and out are ours to animate.
  */
 @Composable
@@ -126,11 +123,6 @@ fun SnapshotOverlay(onDismiss: () -> Unit) {
     )
     val backProgress = backEvent.progress.coerceIn(0f, 1f)
     val opacity = 1f - backProgress
-    val (startIntensity, endIntensity) = when (backEvent.swipeEdge) {
-        NavigationEvent.EDGE_LEFT -> opacity to 1f
-        NavigationEvent.EDGE_RIGHT -> 1f to opacity
-        else -> opacity to opacity
-    }
     val shrinkOrigin = when (backEvent.swipeEdge) {
         // LayoutDirection.Ltr
         NavigationEvent.EDGE_LEFT -> Alignment.CenterEnd
@@ -159,16 +151,7 @@ fun SnapshotOverlay(onDismiss: () -> Unit) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .hazeOverlayBackdrop(
-                        style = HazeMaterials.thin().then {
-                            progressive(
-                                HazeProgressive.horizontalGradient(
-                                    easing = LinearEasing,
-                                    startIntensity = startIntensity,
-                                    endIntensity = endIntensity,
-                                )
-                            )
-                        },
+                    .liquidGlassOverlayBackdrop(
                         fallbackColor = scrimColor.copy(alpha = scrimColor.alpha * opacity),
                     )
                     .pointerInput(Unit) {
@@ -302,9 +285,10 @@ fun SnapshotCarouselContent(
                                 }
                             },
                         ) {
-                            FilledTonalIconButton(
+                            LiquidButton(
                                 modifier = Modifier.size(36.dp),
                                 shape = IconShapePrefUtil.getIconShape(),
+                                contentPadding = 0.dp,
                                 onClick = {
                                     scope.launch {
                                         tooltipState.show()

@@ -15,7 +15,6 @@ sqlite = "2.7.1"
 about-libraries = "15.3.0"
 ktor = "3.6.2"
 nav3 = "1.2.2"
-haze-blur = "2.2.0"
 material-kolor = "6.1.0"
 appfunctions = "1.0.0"
 desugar-jdk-libs = "2.1.5"
@@ -101,7 +100,6 @@ dionsegijn-konfetti = "nl.dionsegijn:konfetti-compose:2.2.0"
 blurhash = "com.vanniktech:blurhash:0.3.0"
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
 squircle-shape = "com.stoyanvuchev:squircle-shape:5.5.0"
-haze-blur = { module = "dev.chrisbanes.haze:haze-blur-materials", version.ref = "haze-blur" }
 kyant-backdrop = "io.github.kyant0:backdrop:2.0.2"
 squareup-okio = { module = "com.squareup.okio:okio", version = "3.18.2" }
 squareup-leakcanary = "com.squareup.leakcanary:leakcanary-android-startup:2.14"

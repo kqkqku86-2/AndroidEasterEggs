@@ -23,7 +23,6 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -56,6 +55,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.color_picker.ColorPickerUtilities.toColorOrNull
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.basic.copy
 
@@ -124,8 +124,9 @@ fun ColorPickerHeader(
                     onColorChanged = onColorChanged,
                 )
 
-                FilledTonalIconButton(
-                    shape = IconShapePrefUtil.getIconShape(),
+                LiquidButton(
+                    modifier = Modifier.size(48.dp),
+                    contentPadding = 0.dp,
                     onClick = {
                         // Leave the editing state so the shuffled color replaces the typed text.
                         focusManager.clearFocus()
@@ -138,8 +139,9 @@ fun ColorPickerHeader(
                     )
                 }
 
-                FilledTonalIconButton(
-                    shape = IconShapePrefUtil.getIconShape(),
+                LiquidButton(
+                    modifier = Modifier.size(48.dp),
+                    contentPadding = 0.dp,
                     onClick = {
                         context.copy(ColorPickerUtilities.getHexColor(color, withAlphaPalette))
                     },

@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Назад</string>
     <string name="label_github">Вихідний код</string>
+    <string name="label_fork">Форк</string>
     <string name="label_translation">Переклади</string>
     <string name="label_beta">Отримати бета-версію</string>
     <string name="label_timeline">Хронологія</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Статистику очищено</string>
     <string name="message_trypophobia_warning">Це попередження для тих, хто має &lt;b&gt;тріпофобія&lt;/b&gt; - деякі зображення можуть викликати дискомфорт. Ви хочете продовжити?</string>
     <string name="label_settings">Налаштування</string>
+    <string name="label_main_tab">Головна</string>
+    <string name="label_ui_effects">Ефекти інтерфейсу</string>
     <string name="label_project_desc">Проєкт містить повний код системних Великодних Яєць, який спрямований на організацію та сумісність з різними версіями системи, щоб гарантувати, що більшість пристроїв зможуть працювати з різними версіями Великодних Яєць і не вноситимуть надто багато модифікацій у системний код. Деякі версії використовують нові функції системи, а попередні версії можуть використовувати лише деякі функції.</string>
     <string name="pref_title_icon_shape_override">Форма значків</string>
     <string name="pref_title_language">Мова</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Скинути</string>
     <string name="toast_restore_defaults_success">Налаштування відновлено до значень за замовчуванням. Програма перезапуститься.</string>
     <string name="pref_title_ui_style">Стиль інтерфейсу</string>
-    <string name="pref_title_haze_blur">Напівпрозоре розмиття</string>
-    <string name="pref_summary_haze_blur">Розмиває вміст за панелями застосунку та повноекранними накладаннями. Може впливати на продуктивність на деяких пристроях.</string>
+    <string name="pref_title_liquid_glass">Напівпрозоре розмиття</string>
+    <string name="pref_summary_liquid_glass">Розмиває вміст за панелями застосунку та повноекранними накладаннями. Може впливати на продуктивність на деяких пристроях.</string>
     <string name="pref_title_card_backdrop_blur">Розмитий фон картки</string>
     <string name="pref_summary_card_backdrop_blur">Показувати розмитий фон значка великоднього яйця на картках головного екрана.</string>
     <string name="my_eggs_title">My eggs</string>

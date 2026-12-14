@@ -22,10 +22,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
-import com.dede.android_eggs.composable.appbar.LocalHazeEnabled
-import com.dede.android_eggs.composable.appbar.LocalHazeBlurRadius
+import com.dede.android_eggs.composable.appbar.LocalLiquidGlassEnabled
+import com.dede.android_eggs.composable.appbar.LocalLiquidGlassBlurRadius
 import com.dede.android_eggs.composable.appbar.LocalLiquidGlassBackdrop
-import com.dede.android_eggs.composable.appbar.LocalOverlayHazeState
+import com.dede.android_eggs.composable.appbar.LocalLiquidGlassOverlayBackdrop
 import com.dede.android_eggs.local_provider.rememberCustomTabsUriHandler
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.EasterEggsDestination.EasterEggs
@@ -45,11 +45,8 @@ import com.dede.android_eggs.views.main.compose.LocalKonfettiState
 import com.dede.android_eggs.views.main.compose.WallpaperBackdrop
 import com.dede.android_eggs.views.main.compose.rememberKonfettiController
 import com.dede.android_eggs.views.theme.LocalGlassEffectsAvailable
+import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
-import dev.chrisbanes.haze.blur.HazeBlurStyle
-import dev.chrisbanes.haze.blur.LocalHazeBlurStyle
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 
 private const val DURATION = 400
 private const val SCALE = 0.88f
@@ -86,29 +83,21 @@ fun EasterEggsNavHost(
     val resultStore = rememberResultStore()
     val konfettiController = rememberKonfettiController()
     val uriHandler = rememberCustomTabsUriHandler()
-    // Sources everything the window draws, so a full screen overlay can blur the whole screen
-    // behind it. Screens keep their own content scoped state, see HazeScaffold.
-    val overlayHazeState = rememberHazeState()
-    val wallpaperHazeState = rememberHazeState()
     val liquidGlassBackdrop = rememberLayerBackdrop()
-    val hazeEnabled = LocalGlassEffectsAvailable.current &&
-        rememberPrefValue(AppSettings.hazeBlur)
+    val overlayBackdrop = rememberLayerBackdrop()
+    val liquidGlassEnabled = LocalGlassEffectsAvailable.current &&
+        rememberPrefValue(AppSettings.liquidGlassEnabled)
     val blurRadius = rememberPrefValue(AppSettings.glassBlurRadius).coerceIn(0, 48)
-    val localHazeBlurStyle = LocalHazeBlurStyle.current
-    val hazeBlurStyle = remember(localHazeBlurStyle, hazeEnabled) {
-        localHazeBlurStyle.then(HazeBlurStyle { blurEnabled(hazeEnabled) })
-    }
     CompositionLocalProvider(
         LocalUriHandler provides uriHandler,
         LocalNavigator provides navigator,
         LocalResultStore provides resultStore,
         LocalOverlayManager provides overlayManager,
         LocalKonfettiState provides konfettiController,
-        LocalOverlayHazeState provides overlayHazeState,
         LocalLiquidGlassBackdrop provides liquidGlassBackdrop,
-        LocalHazeBlurStyle provides hazeBlurStyle,
-        LocalHazeEnabled provides hazeEnabled,
-        LocalHazeBlurRadius provides blurRadius.dp,
+        LocalLiquidGlassOverlayBackdrop provides overlayBackdrop,
+        LocalLiquidGlassEnabled provides liquidGlassEnabled,
+        LocalLiquidGlassBlurRadius provides blurRadius.dp,
     ) {
         // Entries are resolved by route class, mirroring the official "direct entry provider
         // function" pattern from the Navigation3 docs (developer.android.com/guide/navigation/
@@ -129,7 +118,6 @@ fun EasterEggsNavHost(
         Box(modifier = modifier.fillMaxSize()) {
             WallpaperBackdrop(
                 modifier = Modifier.fillMaxSize(),
-                hazeState = wallpaperHazeState,
                 wallpaper = wallpaper,
                 glassBackdrop = liquidGlassBackdrop,
             )
@@ -137,13 +125,7 @@ fun EasterEggsNavHost(
             NavDisplay(
                 modifier = Modifier
                     .fillMaxSize()
-                    .then(
-                        if (hazeEnabled) {
-                            Modifier.hazeSource(overlayHazeState)
-                        } else {
-                            Modifier
-                        }
-                    )
+                    .layerBackdrop(overlayBackdrop)
                     .then(
                         // A window of its own already keeps the content behind it out of reach
                         // of accessibility services, an overlay in this window does not.

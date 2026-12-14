@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Wstecz</string>
     <string name="label_github">Kod źródłowy</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Tłumaczenia</string>
     <string name="label_beta">Pobierz wersję beta</string>
     <string name="label_timeline">Oś czasu</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statystyki wyczyszczone</string>
     <string name="message_trypophobia_warning">To jest ostrzeżenie dla osób z &lt;b&gt;Trypofobią&lt;/b&gt;. Niektóre obrazy mogą powodować dyskomfort. Czy chcesz kontynuować?</string>
     <string name="label_settings">Ustawienia</string>
+    <string name="label_main_tab">Główne</string>
+    <string name="label_ui_effects">Efekty interfejsu</string>
     <string name="label_project_desc">Ten projekt zawiera pełny kod wszystkich systemowych Easter Eggów, który ma na celu zapewnić uporządkowanie i kompatybilność z systemowymi Easter Eggami tak, aby większość urządzeń mogła doświadczyć różnych wersji Easter eggów i nie wprowadzała zbyt wielu modyfikacji w kodzie easter egga. Nowsze wersje korzystają z nowych funkcji systemu, a wersje niższe mogą korzystać tylko z niektórych funkcji.</string>
     <string name="pref_title_icon_shape_override">Kształt ikony</string>
     <string name="pref_title_language">Język</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Resetuj</string>
     <string name="toast_restore_defaults_success">Ustawienia przywrócono do wartości domyślnych. Aplikacja uruchomi się ponownie.</string>
     <string name="pref_title_ui_style">Styl interfejsu</string>
-    <string name="pref_title_haze_blur">Półprzezroczyste rozmycie</string>
-    <string name="pref_summary_haze_blur">Rozmywa zawartość za paskami aplikacji i nakładkami pełnoekranowymi. Może wpływać na wydajność na niektórych urządzeniach.</string>
+    <string name="pref_title_liquid_glass">Półprzezroczyste rozmycie</string>
+    <string name="pref_summary_liquid_glass">Rozmywa zawartość za paskami aplikacji i nakładkami pełnoekranowymi. Może wpływać na wydajność na niektórych urządzeniach.</string>
     <string name="pref_title_card_backdrop_blur">Rozmyte tło karty</string>
     <string name="pref_summary_card_backdrop_blur">Wyświetla rozmyte tło ikony pisanki na kartach ekranu głównego.</string>
     <string name="my_eggs_title">My eggs</string>

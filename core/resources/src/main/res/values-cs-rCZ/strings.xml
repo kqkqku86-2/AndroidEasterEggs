@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Zpět</string>
     <string name="label_github">Zdrojový kód</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Přeložit</string>
     <string name="label_beta">Stáhnout beta verzi</string>
     <string name="label_timeline">Časová osa</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistiky vymazány</string>
     <string name="message_trypophobia_warning">Toto je varování pro osoby s &lt;b&gt;trypofobií&lt;/b&gt;. Některé obrázky mohou vyvolat nepohodlí. Chcete pokračovat?</string>
     <string name="label_settings">Nastavení</string>
+    <string name="label_main_tab">Hlavní</string>
+    <string name="label_ui_effects">Efekty UI</string>
     <string name="label_project_desc">Tento projekt obsahuje kompletní kód všech Easter eggů systému Android. Naší snahou je je seskupit a zajistit kompatibilní se všemi Easter eggy. Cílem je, aby co nejvíce zařízení mohlo vyzkoušet různé verze Easter eggů s minimálními zásahy do jejich kódu.</string>
     <string name="pref_title_icon_shape_override">Tvar ikony</string>
     <string name="pref_title_language">Jazyk</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Obnovit</string>
     <string name="toast_restore_defaults_success">Nastavení obnoveny na výchozí. Aplikace se restartuje.</string>
     <string name="pref_title_ui_style">Styl rozhraní</string>
-    <string name="pref_title_haze_blur">Průsvitné rozostření</string>
-    <string name="pref_summary_haze_blur">Rozostří obsah za panely a překryvy na celou obrazovku. Na některých zařízeních může ovlivnit výkon.</string>
+    <string name="pref_title_liquid_glass">Průsvitné rozostření</string>
+    <string name="pref_summary_liquid_glass">Rozostří obsah za panely a překryvy na celou obrazovku. Na některých zařízeních může ovlivnit výkon.</string>
     <string name="pref_title_card_backdrop_blur">Rozostřené pozadí karty</string>
     <string name="pref_summary_card_backdrop_blur">Zobrazí rozostřené pozadí ikony velikonočního vajíčka na kartách úvodní obrazovky.</string>
     <string name="my_eggs_title">My eggs</string>

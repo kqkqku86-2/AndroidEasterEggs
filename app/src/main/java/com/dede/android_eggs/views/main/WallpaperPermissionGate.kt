@@ -8,6 +8,7 @@ import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.provider.Settings
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,7 +16,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.resources.R as StringsR
@@ -50,22 +51,29 @@ fun WallpaperPermissionGate(
     var showPermissionDialog by remember { mutableStateOf(false) }
 
     fun refreshWallpaperAccess(): Boolean {
-        val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+        val isMediaPermissionGranted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
             ContextCompat.checkSelfPermission(context, permission) ==
             android.content.pm.PackageManager.PERMISSION_GRANTED
+        val hasAllFilesAccess = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            Environment.isExternalStorageManager()
+        val hasPermission = hasWallpaperPermission(
+            apiLevel = Build.VERSION.SDK_INT,
+            mediaPermissionGranted = isMediaPermissionGranted,
+            allFilesAccessGranted = hasAllFilesAccess,
+        )
         val currentWallpaper = if (hasPermission) loadWallpaper(context) else null
         wallpaper = currentWallpaper
         glassEffectsAvailable = currentWallpaper != null
-        if (glassEffectsAvailable) {
+        if (hasPermission) {
             showPermissionDialog = false
         }
-        return glassEffectsAvailable
+        return hasPermission
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        if (!granted || !refreshWallpaperAccess()) {
+    ) { _ ->
+        if (!refreshWallpaperAccess()) {
             showPermissionDialog = true
         }
     }
@@ -94,7 +102,7 @@ fun WallpaperPermissionGate(
             text = {
                 Column {
                     Text(stringResource(StringsR.string.dialog_wallpaper_permission_message))
-                    TextButton(
+                    LiquidButton(
                         onClick = {
                             showPermissionDialog = false
                             permissionLauncher.launch(permission)
@@ -105,12 +113,12 @@ fun WallpaperPermissionGate(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showPermissionDialog = false }) {
+                LiquidButton(onClick = { showPermissionDialog = false }) {
                     Text(stringResource(StringsR.string.action_continue_without_effects))
                 }
             },
             confirmButton = {
-                TextButton(
+                LiquidButton(
                     onClick = {
                         openAppSettings(context)
                     }
@@ -120,6 +128,16 @@ fun WallpaperPermissionGate(
             },
         )
     }
+}
+
+internal fun hasWallpaperPermission(
+    apiLevel: Int,
+    mediaPermissionGranted: Boolean,
+    allFilesAccessGranted: Boolean,
+): Boolean {
+    return apiLevel < Build.VERSION_CODES.M ||
+        mediaPermissionGranted ||
+        (apiLevel >= Build.VERSION_CODES.R && allFilesAccessGranted)
 }
 
 private fun loadWallpaper(context: Context): Drawable? {

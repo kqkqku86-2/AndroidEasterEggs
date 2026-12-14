@@ -31,7 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.appbar.LiquidScaffoldDefaults.liquidGlassSurface
 import com.dede.android_eggs.R
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil

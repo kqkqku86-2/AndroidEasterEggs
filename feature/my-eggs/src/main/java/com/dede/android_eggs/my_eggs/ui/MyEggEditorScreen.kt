@@ -83,7 +83,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dede.android_eggs.color_picker.Checkerboard
 import com.dede.android_eggs.color_picker.ColorPickerDialog
 import com.dede.android_eggs.color_picker.ColorPickerUtilities
-import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.appbar.LiquidScaffold
 import com.dede.android_eggs.composable.egg_stage.EggBackgroundMode
 import com.dede.android_eggs.composable.egg_stage.EggImageCropMode
 import com.dede.android_eggs.composable.egg_stage.EggLogoStage
@@ -245,7 +245,7 @@ internal fun MyEggEditorScreen(
         }
     }
 
-    HazeScaffold(
+    LiquidScaffold(
         title = stringResource(titleRes),
         onBackClick = navigator::goBack,
         actions = {
@@ -293,7 +293,7 @@ internal fun MyEggEditorScreen(
             ) {
                 CircularProgressIndicator()
             }
-            return@HazeScaffold
+            return@LiquidScaffold
         }
 
         val layoutDirection = LocalLayoutDirection.current

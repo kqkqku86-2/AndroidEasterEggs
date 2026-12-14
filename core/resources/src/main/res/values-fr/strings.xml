@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Retour</string>
     <string name="label_github">Code source</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Traductions</string>
     <string name="label_beta">Télécharger la bêta</string>
     <string name="label_timeline">Chronologie de l\'OS</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistiques effacées</string>
     <string name="message_trypophobia_warning">Ceci est un avertissement pour les personnes avec  &lt;b&gt;Trypophobie&lt;/b&gt; que certaines images peuvent causer un malaise. Voulez-vous continuer ?</string>
     <string name="label_settings">Paramètres</string>
+    <string name="label_main_tab">Principal</string>
+    <string name="label_ui_effects">Effets d'interface</string>
     <string name="label_project_desc">Le projet contient le code complet du système Easter Eggs, qui vise à organiser et à être compatible avec les œufs du système, afin de garantir que la plupart des appareils peuvent expérimenter différentes versions des œufs de Pâques et n\'apporteront pas trop de modifications au code des œufs du système. Certaines versions utilisent de nouvelles fonctionnalités du système et les versions inférieures ne peuvent utiliser que certaines fonctions.</string>
     <string name="pref_title_icon_shape_override">Forme d\'icône</string>
     <string name="pref_title_language">Langue</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Réinitialiser</string>
     <string name="toast_restore_defaults_success">Paramètres restaurés aux valeurs par défaut. L\'application va redémarrer.</string>
     <string name="pref_title_ui_style">Style d\'interface</string>
-    <string name="pref_title_haze_blur">Flou translucide</string>
-    <string name="pref_summary_haze_blur">Floute le contenu derrière les barres et les superpositions plein écran. Peut affecter les performances sur certains appareils.</string>
+    <string name="pref_title_liquid_glass">Flou translucide</string>
+    <string name="pref_summary_liquid_glass">Floute le contenu derrière les barres et les superpositions plein écran. Peut affecter les performances sur certains appareils.</string>
     <string name="pref_title_card_backdrop_blur">Arrière-plan flouté de carte</string>
     <string name="pref_summary_card_backdrop_blur">Affiche un arrière-plan flouté de l\'icône d\'Easter egg sur les cartes de l\'écran d\'accueil.</string>
     <string name="my_eggs_title">My eggs</string>

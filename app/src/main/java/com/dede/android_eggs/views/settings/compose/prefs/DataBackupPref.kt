@@ -9,7 +9,6 @@ import androidx.compose.material.icons.rounded.SaveAs
 import androidx.compose.material.icons.rounded.SettingsBackupRestore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +20,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.dede.android_eggs.views.settings.backup.DataBackupManager
 import com.dede.android_eggs.views.settings.backup.DefaultSettings
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
 import com.dede.android_eggs.settings_ui.basic.Option
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
@@ -92,12 +92,12 @@ fun DataBackupPref() {
                 Text(text = stringResource(StringsR.string.dialog_import_backup_message))
             },
             dismissButton = {
-                TextButton(onClick = { showImportConfirmDialog = false }) {
+                LiquidButton(onClick = { showImportConfirmDialog = false }) {
                     Text(text = stringResource(android.R.string.cancel))
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                LiquidButton(onClick = {
                     showImportConfirmDialog = false
                     importLauncher.launch(arrayOf("application/zip", "application/octet-stream"))
                 }) {
@@ -117,12 +117,12 @@ fun DataBackupPref() {
                 Text(text = stringResource(StringsR.string.dialog_restore_defaults_message))
             },
             dismissButton = {
-                TextButton(onClick = { showRestoreDefaultsConfirmDialog = false }) {
+                LiquidButton(onClick = { showRestoreDefaultsConfirmDialog = false }) {
                     Text(text = stringResource(android.R.string.cancel))
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                LiquidButton(onClick = {
                     showRestoreDefaultsConfirmDialog = false
                     scope.launch {
                         withContext(Dispatchers.IO) {

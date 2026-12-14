@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Prapa</string>
     <string name="label_github">Kodi burimor</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Përkthimet</string>
     <string name="label_beta">Shkarko beta</string>
     <string name="label_timeline">Afati kohor</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistikat u pastruan</string>
     <string name="message_trypophobia_warning">Ky është një paralajmërim për ata me <b>trypofobi</b>. Disa imazhe mund të shkaktojnë shqetësim. Dëshironi të vazhdoni?</string>
     <string name="label_settings">Cilësimet</string>
+    <string name="label_main_tab">Kryesore</string>
+    <string name="label_ui_effects">Efektet e UI-së</string>
     <string name="label_project_desc">Ky projekt përmban kodin e plotë të të gjitha vezëve të Pashkëve të Android-it, me qëllim organizimin dhe sigurimin e përputhshmërisë me të gjitha vezët e Pashkëve të Android-it. Qëllimi është që shumica e pajisjeve të përjetojnë versione të ndryshme të vezëve të Pashkëve me ndryshime minimale të kodit.</string>
     <string name="pref_title_icon_shape_override">Forma e ikonës</string>
     <string name="pref_title_language">Gjuha</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Rivendos</string>
     <string name="toast_restore_defaults_success">Cilësimet u rikthyen në vlerat parazgjedhore. Aplikacioni do të riniset.</string>
     <string name="pref_title_ui_style">Stili i ndërfaqes</string>
-    <string name="pref_title_haze_blur">Turbullim gjysmëtransparent</string>
-    <string name="pref_summary_haze_blur">Turbullon përmbajtjen pas shiritave të aplikacionit dhe mbivendosjeve në ekran të plotë. Mund të ndikojë në performancë në disa pajisje.</string>
+    <string name="pref_title_liquid_glass">Turbullim gjysmëtransparent</string>
+    <string name="pref_summary_liquid_glass">Turbullon përmbajtjen pas shiritave të aplikacionit dhe mbivendosjeve në ekran të plotë. Mund të ndikojë në performancë në disa pajisje.</string>
     <string name="pref_title_card_backdrop_blur">Sfondi i turbulluar i kartës</string>
     <string name="pref_summary_card_backdrop_blur">Shfaq një sfond të turbulluar të ikonës së vezës së Pashkëve në kartat e ekranit kryesor.</string>
     <string name="my_eggs_title">My eggs</string>

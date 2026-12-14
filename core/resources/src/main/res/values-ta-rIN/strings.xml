@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">பின்செல்</string>
     <string name="label_github">மூல குறியீடு</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">மொழிபெயர்ப்பு</string>
     <string name="label_beta">பீட்டா பதிப்பு பெறுங்கள்</string>
     <string name="label_timeline">ஓஎஸ் காலவரிசை</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">புள்ளிவிவரங்கள் அழிக்கப்பட்டன</string>
     <string name="message_trypophobia_warning">&lt;b&gt;டிரைபோபோபியா&lt;/b&gt; உள்ளவர்களுக்கு இது ஒரு எச்சரிக்கையாகும், சில படங்கள் மனநலிவு ஏற்படுத்தலாம். தொடர வேண்டுமா?</string>
     <string name="label_settings">அமைப்புகள்</string>
+    <string name="label_main_tab">முதன்மை</string>
+    <string name="label_ui_effects">UI விளைவுகள்</string>
     <string name="label_project_desc">இந்தத் திட்டமானது ஈஸ்டர் முட்டைகள் செயலியின் முழுமையான குறியீட்டைக் கொண்டுள்ளது, இது அமைப்பு ஈஸ்டர் முட்டைகளை ஒழுங்கமைத்து இணக்கமாக இருப்பதை நோக்கமாகக் கொண்டுள்ளது, இதனால் ஈஸ்டர் முட்டைகளின் குறியீட்டில் பல மாற்றங்களைச் செய்யாமல் பெரும்பாலான கருவிகள் ஈஸ்டர் முட்டைகளின் வெவ்வேறு பதிப்புகளை அனுபவிக்க முடியும் என்பதை உறுதிப்படுத்துகிறது. புதிய பதிப்புகள் கூறப்பட்ட அமைப்பின் புதிய சிறப்புகளைப் பயன்படுத்துகின்றன, ஆனால் குறைந்த பதிப்புகள் சில செயல்பாடுகளை மட்டுமே பயன்படுத்த முடியும்.</string>
     <string name="pref_title_icon_shape_override">சின்ன வடிவம்</string>
     <string name="pref_title_language">மொழி</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">மீட்டமை</string>
     <string name="toast_restore_defaults_success">அமைப்புகள் இயல்புநிலைக்கு மீட்டமைக்கப்பட்டன. பயன்பாடு மறுதொடக்கம் செய்யும்.</string>
     <string name="pref_title_ui_style">UI பாணி</string>
-    <string name="pref_title_haze_blur">ஒளிபுகும் மங்கலாக்கல்</string>
-    <string name="pref_summary_haze_blur">பயன்பாட்டுப் பட்டைகள் மற்றும் முழுத்திரை மேலடுக்குகளுக்குப் பின்னால் உள்ள உள்ளடக்கத்தை மங்கலாக்கும். சில சாதனங்களில் செயல்திறனைப் பாதிக்கலாம்.</string>
+    <string name="pref_title_liquid_glass">ஒளிபுகும் மங்கலாக்கல்</string>
+    <string name="pref_summary_liquid_glass">பயன்பாட்டுப் பட்டைகள் மற்றும் முழுத்திரை மேலடுக்குகளுக்குப் பின்னால் உள்ள உள்ளடக்கத்தை மங்கலாக்கும். சில சாதனங்களில் செயல்திறனைப் பாதிக்கலாம்.</string>
     <string name="pref_title_card_backdrop_blur">அட்டை மங்கலான பின்னணி</string>
     <string name="pref_summary_card_backdrop_blur">முகப்புத் திரை அட்டைகளில் மங்கலாக்கப்பட்ட ஈஸ்டர் எக் ஐகான் பின்னணியைக் காட்டும்.</string>
     <string name="my_eggs_title">My eggs</string>
