@@ -28,9 +28,7 @@ import android.service.controls.ControlsProviderService
 import android.service.controls.DeviceTypes
 import android.service.controls.actions.BooleanAction
 import android.service.controls.actions.ControlAction
-import android.service.controls.actions.FloatAction
 import android.service.controls.templates.ControlButton
-import android.service.controls.templates.RangeTemplate
 import android.service.controls.templates.StatelessTemplate
 import android.service.controls.templates.ToggleRangeTemplate
 import android.service.controls.templates.ToggleTemplate
@@ -46,6 +44,7 @@ import java.util.concurrent.Flow
 import java.util.function.Consumer
 
 const val CONTROL_ID_WATER = "water"
+const val CONTROL_ID_WATER_MINUS = "water_minus"
 const val CONTROL_ID_FOOD = "food"
 const val CONTROL_ID_TOY = "toy"
 
@@ -106,7 +105,8 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
 
         val water = prefs.waterState
 
-        controls[CONTROL_ID_WATER] = makeWaterBowlControl(water)
+        controls[CONTROL_ID_WATER] = makeWaterBowlControl(water, true)
+        controls[CONTROL_ID_WATER_MINUS] = makeWaterBowlControl(water, false)
         controls[CONTROL_ID_FOOD] = makeFoodBowlControl(foodState != 0)
         controls[CONTROL_ID_TOY] = makeToyControl(currentToyIcon(), false)
     }
@@ -158,10 +158,13 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
                 .build()
     }
 
-    private fun makeWaterBowlControl(fillLevel: Float): Control {
-        return Control.StatefulBuilder(CONTROL_ID_WATER, getPendingIntent())
+    private fun makeWaterBowlControl(fillLevel: Float, increase: Boolean): Control {
+        val controlId = if (increase) CONTROL_ID_WATER else CONTROL_ID_WATER_MINUS
+        return Control.StatefulBuilder(controlId, getPendingIntent())
                 .setDeviceType(DeviceTypes.TYPE_KETTLE)
-                .setTitle(colorize(getString(R.string.s_control_water_title), COLOR_WATER_FG))
+                .setTitle(colorize(getString(
+                        if (increase) R.string.s_control_water_increase_title
+                        else R.string.s_control_water_decrease_title), COLOR_WATER_FG))
                 .setCustomColor(ColorStateList.valueOf(COLOR_WATER_BG))
                 .setCustomIcon(Icon.createWithResource(baseContext,
                         if (fillLevel >= 100f) R.drawable.s_ic_water_filled else R.drawable.s_ic_water))
@@ -249,6 +252,12 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
                     Log.v(TAG, "Water level randomized to " + randomLevel)
                     prefs.waterState = randomLevel
                 }
+                val delta = if (controlId == CONTROL_ID_WATER) 10f else -10f
+                val fillLevel = (prefs.waterState + delta).coerceIn(0f, 200f)
+                controls[CONTROL_ID_WATER] = makeWaterBowlControl(fillLevel, true)
+                controls[CONTROL_ID_WATER_MINUS] = makeWaterBowlControl(fillLevel, false)
+                Log.v(TAG, "Water level set to $fillLevel")
+                prefs.waterState = fillLevel
             }
             else -> {
                 return

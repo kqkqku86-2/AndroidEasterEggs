@@ -20,9 +20,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.composable.appbar.HazeAppBarDefaults.HazeAppBarBackButton
 import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.hazeAppBar
+import com.kyant.backdrop.backdrops.LayerBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
@@ -130,14 +137,38 @@ fun HazeScaffold(
 object HazeScaffoldDefaults {
 
     @Composable
+    fun Modifier.liquidGlassSurface(
+        shape: Shape,
+        color: Color = MaterialTheme.colorScheme.surface,
+        backdrop: LayerBackdrop? = LocalLiquidGlassBackdrop.current,
+    ): Modifier {
+        if (!LocalHazeEnabled.current || backdrop == null) {
+            return this
+        }
+        val blurRadiusDp = LocalHazeBlurRadius.current
+        return drawBackdrop(
+            backdrop = backdrop,
+            shape = { shape },
+            effects = {
+                vibrancy()
+                blur(blurRadiusDp.toPx())
+                lens(12.dp.toPx(), 24.dp.toPx())
+            },
+            onDrawSurface = { drawRect(color.copy(alpha = 0.08f)) },
+        )
+    }
+
+    @Composable
     fun Modifier.hazeAppBar(state: HazeState = LocalHazeState.current): Modifier {
         if (!LocalHazeEnabled.current) {
             return this
         }
+        val blurRadiusDp = LocalHazeBlurRadius.current
         return Modifier
             .hazeBlur(
                 input = HazeInput.Sources(state),
                 style = HazeMaterials.thick().then {
+                    blurRadius(blurRadiusDp)
                     progressive(
                         HazeProgressive.verticalGradient(
                             startIntensity = 1f,
@@ -157,9 +188,10 @@ object HazeScaffoldDefaults {
         if (!LocalHazeEnabled.current) {
             return this
         }
+        val blurRadiusDp = LocalHazeBlurRadius.current
         return this.hazeBlur(
             input = HazeInput.Sources(state),
-            style = style,
+            style = style.then { blurRadius(blurRadiusDp) },
         )
     }
 
@@ -180,10 +212,11 @@ object HazeScaffoldDefaults {
         fallbackColor: Color = BottomSheetDefaults.ScrimColor,
     ): Modifier {
         return if (LocalHazeEnabled.current) {
+            val blurRadiusDp = LocalHazeBlurRadius.current
             Modifier
                 .hazeBlur(
                     input = HazeInput.Sources(overlayState),
-                    style = style,
+                    style = style.then { blurRadius(blurRadiusDp) },
                 )
                 .then(this)
         } else {

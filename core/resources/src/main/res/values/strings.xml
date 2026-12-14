@@ -18,6 +18,11 @@
     <string name="dialog_permission_required_title">Permission required</string>
     <string name="dialog_permission_required_message">This feature requires permission to continue. Please grant it to proceed.</string>
     <string name="dialog_permission_denied_settings_message">Permission was denied. Please enable it in app settings to use this feature.</string>
+    <string name="dialog_wallpaper_permission_title">Wallpaper access for Liquid Glass</string>
+    <string name="dialog_wallpaper_permission_message">Allow wallpaper access to show your wallpaper behind the blurred, translucent interface. You can continue without these visual effects if you prefer.</string>
+    <string name="action_continue_without_effects">Continue without effects</string>
+    <string name="action_enable_permission">Enable permission</string>
+    <string name="action_try_again">Try again</string>
     <string name="label_open_source_license">Open source license</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">License</string>
@@ -149,6 +154,10 @@
     <string name="pref_summary_haze_blur">Blur content behind app bars and full-screen overlays. May impact performance on some devices.</string>
     <string name="pref_title_card_backdrop_blur">Card blurred backdrop</string>
     <string name="pref_summary_card_backdrop_blur">Show a blurred Easter egg icon backdrop on home screen cards.</string>
+    <string name="pref_title_glass_transparency">Glass transparency: %1$d%%</string>
+    <string name="pref_summary_glass_transparency">Adjust how much of your wallpaper shows through app surfaces.</string>
+    <string name="pref_title_glass_blur_radius">Blur strength: %1$d dp</string>
+    <string name="pref_summary_glass_blur_radius">Adjust the wallpaper blur behind glass surfaces.</string>
 
     <string name="my_eggs_title">My eggs</string>
     <string name="my_eggs_create">Create</string>

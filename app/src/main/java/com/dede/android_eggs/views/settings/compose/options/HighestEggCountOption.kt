@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefIntState
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
@@ -55,6 +56,7 @@ fun HighestEggCountOption(shape: Shape = OptionShapes.defaultShape) {
     Card(
         shape = shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.liquidGlassSurface(shape),
     ) {
         Column {
             Row(

@@ -8,6 +8,7 @@ android {
 
 dependencies {
     implementation(project(":core:icon-shape"))
+    implementation(project(":core:composable"))
 
     implementation(libs.androidx.core)
     implementation(platform(libs.androidx.compose.bom))

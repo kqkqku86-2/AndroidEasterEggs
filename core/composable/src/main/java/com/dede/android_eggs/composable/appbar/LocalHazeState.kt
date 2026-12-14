@@ -2,12 +2,18 @@ package com.dede.android_eggs.composable.appbar
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.dp
+import com.kyant.backdrop.backdrops.LayerBackdrop
 import dev.chrisbanes.haze.HazeState
 
 /**
- * Whether real-time Haze glassmorphic blur is enabled across scaffolds and overlays.
+ * Whether real-time blur and Liquid Glass effects are enabled across app surfaces.
  */
 val LocalHazeEnabled = compositionLocalOf { false }
+
+val LocalHazeBlurRadius = compositionLocalOf { 24.dp }
+
+val LocalLiquidGlassBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
 
 /**
  * The [HazeState] of the nearest [HazeScaffold], provided to its content scope.

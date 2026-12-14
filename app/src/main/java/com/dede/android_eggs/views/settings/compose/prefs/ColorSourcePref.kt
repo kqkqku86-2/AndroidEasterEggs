@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
@@ -162,7 +163,9 @@ private fun ColorSourceCard(
             containerColor = if (selected) colorScheme.primaryContainer else colorScheme.surface,
             contentColor = colorScheme.onSurface,
         ),
-        modifier = modifier.heightIn(min = 88.dp),
+        modifier = modifier
+            .liquidGlassSurface(MaterialTheme.shapes.medium)
+            .heightIn(min = 88.dp),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Column(

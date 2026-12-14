@@ -34,11 +34,15 @@ import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.SettingPref
 import com.dede.android_eggs.views.main.compose.EasterEggSimpleItem
 import com.dede.android_eggs.views.main.util.EasterEggPreviewFactoryRegistry
+import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.views.theme.customEasterEggColorScheme
 import com.dede.android_eggs.views.theme.isDarkThemeMode
+import com.dede.android_eggs.views.theme.LocalGlassEffectsAvailable
 import com.dede.android_eggs.views.theme.rememberEasterEggColorScheme
 import com.dede.android_eggs.views.theme.settings.ColorSourcePrefUtil
 import com.dede.android_eggs.views.theme.settings.ThemePrefUtil
+import com.dede.android_eggs.views.theme.toTranslucentGlassScheme
 import com.materialkolor.hct.Hct
 import com.dede.android_eggs.resources.R as StringsR
 
@@ -159,7 +163,13 @@ private fun ThemeSettingsPreview(
     showEggCard: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    MaterialTheme(colorScheme = scheme) {
+    val transparency = rememberPrefValue(AppSettings.glassTransparency)
+    val colors = if (LocalGlassEffectsAvailable.current) {
+        scheme.toTranslucentGlassScheme(transparency)
+    } else {
+        scheme
+    }
+    MaterialTheme(colorScheme = colors) {
         CompositionLocalProvider(LocalContentColor provides scheme.onSurface) {
             Column(
                 modifier = modifier,

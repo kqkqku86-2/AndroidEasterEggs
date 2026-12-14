@@ -79,6 +79,7 @@ fun EasterEggHighestItem(
         ),
         shape = shapes.extraLarge,
         modifier = modifier
+            .liquidGlassWallpaperCard()
             .fillMaxWidth(),
         onClick = {
             EggActionHelp.launchEgg(context, egg, launchSource, privacyGuard)
@@ -133,7 +134,7 @@ fun EasterEggSimpleItem(
         Card(
             colors = cardColors,
             shape = shapes.extraLarge,
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier.liquidGlassWallpaperCard().fillMaxWidth(),
             onClick = {
                 EggActionHelp.launchEgg(context, egg, launchSource, privacyGuard)
             },
@@ -144,7 +145,7 @@ fun EasterEggSimpleItem(
         Card(
             colors = cardColors,
             shape = shapes.extraLarge,
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier.liquidGlassWallpaperCard().fillMaxWidth(),
         ) {
             cardContent()
         }

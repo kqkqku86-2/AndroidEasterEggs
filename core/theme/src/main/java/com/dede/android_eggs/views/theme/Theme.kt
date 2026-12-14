@@ -8,6 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -16,10 +18,14 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import com.dede.android_eggs.system_colors.SystemTonalColors
 import com.dede.android_eggs.views.theme.settings.ColorSourcePrefUtil
 import com.dede.android_eggs.settings_state.ProvideAppSettingsState
+import com.dede.android_eggs.settings_state.rememberPrefValue
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.views.theme.settings.ThemePrefUtil
 import com.materialkolor.material3.dynamicColorScheme
 
 private const val TAG = "Theme"
+
+val LocalGlassEffectsAvailable = compositionLocalOf { true }
 
 @Composable
 fun isDarkThemeMode(themeMode: Int): Boolean {
@@ -145,6 +151,7 @@ fun ColorScheme.toAmoled(): ColorScheme {
 
 @Composable
 fun EasterEggsTheme(
+    glassEffectsAvailable: Boolean = true,
     content: @Composable () -> Unit
 ) {
     ProvideAppSettingsState {
@@ -155,6 +162,7 @@ fun EasterEggsTheme(
             themeMode = currentThemeMode,
             colorSource = currentSource,
             seedColor = currentSeedColor,
+            glassEffectsAvailable = glassEffectsAvailable,
             content = content,
         )
     }
@@ -166,6 +174,7 @@ fun EasterEggsTheme(
     colorSource: Int,
     seedColor: Color,
     syncSystemColors: Boolean = true,
+    glassEffectsAvailable: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val rawColors = rememberEasterEggColorScheme(themeMode, colorSource, seedColor)
@@ -182,9 +191,54 @@ fun EasterEggsTheme(
     }
 
     ProvideAppSettingsState {
-        MaterialTheme(
-            colorScheme = colors,
-            content = content,
-        )
+        val transparency = rememberPrefValue(AppSettings.glassTransparency)
+        CompositionLocalProvider(LocalGlassEffectsAvailable provides glassEffectsAvailable) {
+            MaterialTheme(
+                colorScheme = if (glassEffectsAvailable) {
+                    colors.toTranslucentGlassScheme(transparency)
+                } else {
+                    colors
+                },
+                content = content,
+            )
+        }
     }
+}
+
+fun ColorScheme.toTranslucentGlassScheme(transparency: Int = 65): ColorScheme {
+    val transparencyFraction = transparency.coerceIn(0, 90) / 100f
+    val surfaceAlpha = 1f - transparencyFraction * 0.8f
+    val backgroundAlpha = surfaceAlpha * 0.78f
+    val containerAlpha = surfaceAlpha + (1f - surfaceAlpha) * 0.2f
+    return copy(
+        primary = primary.copy(alpha = 0.88f),
+        primaryContainer = primaryContainer.copy(alpha = containerAlpha),
+        inversePrimary = inversePrimary.copy(alpha = 0.88f),
+        secondary = secondary.copy(alpha = 0.88f),
+        secondaryContainer = secondaryContainer.copy(alpha = containerAlpha),
+        tertiary = tertiary.copy(alpha = 0.88f),
+        tertiaryContainer = tertiaryContainer.copy(alpha = containerAlpha),
+        error = error.copy(alpha = 0.9f),
+        errorContainer = errorContainer.copy(alpha = containerAlpha),
+        outline = outline.copy(alpha = 0.8f),
+        outlineVariant = outlineVariant.copy(alpha = surfaceAlpha),
+        background = background.copy(alpha = backgroundAlpha),
+        surface = surface.copy(alpha = surfaceAlpha),
+        surfaceTint = surfaceTint.copy(alpha = 0.8f),
+        surfaceVariant = surfaceVariant.copy(alpha = surfaceAlpha),
+        inverseSurface = inverseSurface.copy(alpha = surfaceAlpha),
+        surfaceDim = surfaceDim.copy(alpha = backgroundAlpha),
+        surfaceBright = surfaceBright.copy(alpha = surfaceAlpha),
+        surfaceContainerLowest = surfaceContainerLowest.copy(alpha = backgroundAlpha),
+        surfaceContainerLow = surfaceContainerLow.copy(alpha = surfaceAlpha),
+        surfaceContainer = surfaceContainer.copy(alpha = surfaceAlpha),
+        surfaceContainerHigh = surfaceContainerHigh.copy(alpha = containerAlpha),
+        surfaceContainerHighest = surfaceContainerHighest.copy(alpha = containerAlpha),
+        primaryFixed = primaryFixed.copy(alpha = containerAlpha),
+        primaryFixedDim = primaryFixedDim.copy(alpha = containerAlpha),
+        secondaryFixed = secondaryFixed.copy(alpha = containerAlpha),
+        secondaryFixedDim = secondaryFixedDim.copy(alpha = containerAlpha),
+        tertiaryFixed = tertiaryFixed.copy(alpha = containerAlpha),
+        tertiaryFixedDim = tertiaryFixedDim.copy(alpha = containerAlpha),
+    )
 }
