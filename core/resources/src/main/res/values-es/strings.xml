@@ -6,6 +6,7 @@
     <string name="char_en_dash">a</string>
     <string name="label_back">Volver</string>
     <string name="label_github">Código fuente</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Traducciones</string>
     <string name="label_beta">Obtener beta</string>
     <string name="label_timeline">Cronología</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Estadísticas borradas</string>
     <string name="message_trypophobia_warning">Esta es una advertencia para personas con &lt;b&gt;Tripofobia&lt;/b&gt;. Algunas imágenes podrían causar incomodidad. ¿Quieres continuar?</string>
     <string name="label_settings">Configuración</string>
+    <string name="label_main_tab">Principal</string>
+    <string name="label_ui_effects">Efectos de UI</string>
     <string name="label_project_desc">Este proyecto contiene el código completo de todos los Easter Eggs de Android, apuntando a la organización y compatibilidad con todos ellos. La meta es que la mayor cantidad de dispositivos posibles puedan probar dichos Easter Eggs con la mínima modificación del código original de estos.</string>
     <string name="pref_title_icon_shape_override">Forma del Icono</string>
     <string name="pref_title_language">Idioma</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Reiniciar</string>
     <string name="toast_restore_defaults_success">La configuración se ha restablecido a los valores predeterminados. La aplicación se reiniciará.</string>
     <string name="pref_title_ui_style">Estilo de interfaz</string>
-    <string name="pref_title_haze_blur">Desenfoque translúcido</string>
-    <string name="pref_summary_haze_blur">Desenfoca el contenido detrás de las barras y superposiciones a pantalla completa. Puede afectar el rendimiento en algunos dispositivos.</string>
+    <string name="pref_title_liquid_glass">Desenfoque translúcido</string>
+    <string name="pref_summary_liquid_glass">Desenfoca el contenido detrás de las barras y superposiciones a pantalla completa. Puede afectar el rendimiento en algunos dispositivos.</string>
     <string name="pref_title_card_backdrop_blur">Fondo desenfocado de tarjeta</string>
     <string name="pref_summary_card_backdrop_blur">Muestra un fondo desenfocado del icono del huevo de Pascua en las tarjetas de inicio.</string>
     <string name="my_eggs_title">My eggs</string>

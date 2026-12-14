@@ -14,7 +14,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
@@ -32,7 +31,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.appbar.LiquidScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.liquid.LiquidSlider
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefIntState
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
@@ -89,30 +89,26 @@ fun HighestEggCountOption(shape: Shape = OptionShapes.defaultShape) {
                     )
                 }
             }
-            Box(
+            LiquidSlider(
+                state = sliderState,
+                onValueChange = {
+                    sliderState.value = it
+                    state.intValue = it.roundToInt()
+                },
+                colors = colors,
+                interactionSource = interactionSource,
+                thumb = { thumbState ->
+                    SliderThumbWithBubble(
+                        sliderState = thumbState,
+                        interactionSource = interactionSource,
+                        colors = colors,
+                    )
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 8.dp),
-            ) {
-                Slider(
-                    state = sliderState,
-                    onValueChange = {
-                        sliderState.value = it
-                        state.intValue = it.roundToInt()
-                    },
-                    colors = colors,
-                    interactionSource = interactionSource,
-                    thumb = { thumbState ->
-                        SliderThumbWithBubble(
-                            sliderState = thumbState,
-                            interactionSource = interactionSource,
-                            colors = colors,
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            )
         }
     }
 }

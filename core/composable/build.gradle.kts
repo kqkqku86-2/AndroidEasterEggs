@@ -23,7 +23,6 @@ dependencies {
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.compose.activity)
 
-    implementation(libs.haze.blur)
     api(libs.kyant.backdrop)
     implementation(libs.dionsegijn.konfetti)
 

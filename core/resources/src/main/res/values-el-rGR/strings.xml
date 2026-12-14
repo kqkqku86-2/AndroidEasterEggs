@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Πίσω</string>
     <string name="label_github">Πηγαίος κώδικας</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Μεταφράσεις</string>
     <string name="label_beta">Λήψη δοκιμαστικής έκδοσης</string>
     <string name="label_timeline">Χρονοδιάγραμμα Λειτουργικών Συστημάτων</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Τα στατιστικά εκκαθαρίστηκαν</string>
     <string name="message_trypophobia_warning">Αυτή είναι μια προειδοποίηση για όσους έχουν &lt;b&gt;τρυποφοβία&lt;/b&gt; διότι ορισμένες εικόνες μπορεί να προκαλέσουν δυσφορία. Θέλετε να συνεχίσετε;</string>
     <string name="label_settings">Ρυθμίσεις</string>
+    <string name="label_main_tab">Κύρια</string>
+    <string name="label_ui_effects">Εφέ UI</string>
     <string name="label_project_desc">Αυτό το έργο περιέχει τον πλήρη κώδικα όλων των πασχαλινών αυγών του συστήματος, ο οποίος στοχεύει να οργανώσει και να είναι συμβατός με όλα τα πασχαλινά αυγά του συστήματος, έτσι ώστε να διασφαλιστεί ότι οι περισσότερες συσκευές μπορούν να δοκιμάσουν διαφορετικές εκδόσεις πασχαλινών αυγών χωρίς να γίνουν πολλές τροποποιήσεις στον κώδικα του πασχαλινού αυγού. Οι νεότερες εκδόσεις χρησιμοποιούν νέες δυνατότητες του εν λόγω συστήματος, αλλά οι χαμηλότερες εκδόσεις μπορούν να χρησιμοποιούν μόνο ορισμένες λειτουργίες.</string>
     <string name="pref_title_icon_shape_override">Σχήμα Εικονιδίου</string>
     <string name="pref_title_language">Γλώσσα</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Επαναφορά</string>
     <string name="toast_restore_defaults_success">Οι ρυθμίσεις επαναφέρθηκαν στις προεπιλογές. Η εφαρμογή θα επανεκκινήσει.</string>
     <string name="pref_title_ui_style">Στυλ διεπαφής</string>
-    <string name="pref_title_haze_blur">Ημιδιαφανής θόλωση</string>
-    <string name="pref_summary_haze_blur">Θόλωση περιεχομένου πίσω από τις γραμμές εφαρμογής και τις επικαλύψεις πλήρους οθόνης. Ενδέχεται να επηρεάσει την απόδοση σε ορισμένες συσκευές.</string>
+    <string name="pref_title_liquid_glass">Ημιδιαφανής θόλωση</string>
+    <string name="pref_summary_liquid_glass">Θόλωση περιεχομένου πίσω από τις γραμμές εφαρμογής και τις επικαλύψεις πλήρους οθόνης. Ενδέχεται να επηρεάσει την απόδοση σε ορισμένες συσκευές.</string>
     <string name="pref_title_card_backdrop_blur">Θολωμένο φόντο κάρτας</string>
     <string name="pref_summary_card_backdrop_blur">Εμφάνιση θολωμένου φόντου εικονιδίου πασχαλινού αυγού στις κάρτες της αρχικής οθόνης.</string>
     <string name="my_eggs_title">My eggs</string>

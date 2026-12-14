@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Назад</string>
     <string name="label_github">Исходный код</string>
+    <string name="label_fork">Форк</string>
     <string name="label_translation">Переводы</string>
     <string name="label_beta">Скачать бета-версию</string>
     <string name="label_timeline">Хронология</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Статистика очищена</string>
     <string name="message_trypophobia_warning">Это предупреждение для тех, у кого &lt;b&gt;трипофобия&lt;/b&gt;. Некоторые изображения могут вызывать дискомфорт. Вы хотите продолжить?</string>
     <string name="label_settings">Настройки</string>
+    <string name="label_main_tab">Главное</string>
+    <string name="label_ui_effects">Эффекты интерфейса</string>
     <string name="label_project_desc">Этот проект, призванный организовать и обеспечить совместимость со всеми пасхальными яйцами (пасхалками) Android, содержит полный код всех пасхальных яиц Android. Цель состоит в том, чтобы на большинстве устройств можно было наслаждаться разными версиями пасхальных яиц с минимальными изменениями в коде пасхального яйца.</string>
     <string name="pref_title_icon_shape_override">Форма значков</string>
     <string name="pref_title_language">Язык</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Сбросить</string>
     <string name="toast_restore_defaults_success">Настройки восстановлены до значений по умолчанию. Приложение перезапустится.</string>
     <string name="pref_title_ui_style">Стиль интерфейса</string>
-    <string name="pref_title_haze_blur">Полупрозрачное размытие</string>
-    <string name="pref_summary_haze_blur">Размывает содержимое за панелями приложения и полноэкранными наложениями. Может снижать производительность на некоторых устройствах.</string>
+    <string name="pref_title_liquid_glass">Полупрозрачное размытие</string>
+    <string name="pref_summary_liquid_glass">Размывает содержимое за панелями приложения и полноэкранными наложениями. Может снижать производительность на некоторых устройствах.</string>
     <string name="pref_title_card_backdrop_blur">Размытый фон карточки</string>
     <string name="pref_summary_card_backdrop_blur">Показывать размытый фон значка пасхального яйца на карточках главного экрана.</string>
     <string name="my_eggs_title">My eggs</string>

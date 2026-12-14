@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Geri</string>
     <string name="label_github">Kaynak kodu</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Çeviriler</string>
     <string name="label_beta">Erken erişim versiyonlarını indir</string>
     <string name="label_timeline">İşletim Sistemi Zaman Çizelgesi</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">İstatistikler temizlendi</string>
     <string name="message_trypophobia_warning">Bu, &lt;b&gt;tripofobisi&lt;/b&gt; olanlar için bir uyarıdır ve Bazı görüntüler rahatsızlığa neden olabilir. Devam etmek istiyor musunuz?</string>
     <string name="label_settings">Ayarlar</string>
+    <string name="label_main_tab">Ana</string>
+    <string name="label_ui_effects">Arayüz efektleri</string>
     <string name="label_project_desc">Bu proje, tüm gizli özelliklerinin paskalya yumurtalarının eksiksiz kodunu içerir ve tüm gizli özelliklerinin uyumluluğunu düzenlemeyi ve sağlamayı amaçlar. Amaç, çoğu cihazın gizli özelliklerin kodunda minimum değişikliklerle farklı sürümlerini denemesini sağlamaktır.</string>
     <string name="pref_title_icon_shape_override">Simge Şekli</string>
     <string name="pref_title_language">Dil</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Sıfırla</string>
     <string name="toast_restore_defaults_success">Ayarlar varsayılan değerlere geri yüklendi. Uygulama yeniden başlatılacak.</string>
     <string name="pref_title_ui_style">Arayüz stili</string>
-    <string name="pref_title_haze_blur">Yarı saydam bulanıklık</string>
-    <string name="pref_summary_haze_blur">Uygulama çubuklarının ve tam ekran katmanların arkasındaki içeriği bulanıklaştırır. Bazı cihazlarda performansı etkileyebilir.</string>
+    <string name="pref_title_liquid_glass">Yarı saydam bulanıklık</string>
+    <string name="pref_summary_liquid_glass">Uygulama çubuklarının ve tam ekran katmanların arkasındaki içeriği bulanıklaştırır. Bazı cihazlarda performansı etkileyebilir.</string>
     <string name="pref_title_card_backdrop_blur">Bulanık kart arka planı</string>
     <string name="pref_summary_card_backdrop_blur">Ana ekran kartlarında bulanıklaştırılmış Paskalya yumurtası simgesi arka planı gösterir.</string>
     <string name="my_eggs_title">My eggs</string>

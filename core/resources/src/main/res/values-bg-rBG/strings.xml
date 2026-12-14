@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Назад</string>
     <string name="label_github">Отворен Код</string>
+    <string name="label_fork">Разклоняване</string>
     <string name="label_translation">Преводи</string>
     <string name="label_beta">Изтетли Бета</string>
     <string name="label_timeline">Линия На Времето</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Статистиката е изчистена</string>
     <string name="message_trypophobia_warning">Това е предупреждение за хора с &lt;b&gt;трипофобия&lt;/b&gt;. Някои изображения може да причинят дискомфорт. Искате ли да продължите?</string>
     <string name="label_settings">Настройки</string>
+    <string name="label_main_tab">Основни</string>
+    <string name="label_ui_effects">UI ефекти</string>
     <string name="label_project_desc">Този проект съдържа пълния код за всички Easter egg-ове в Android, като целта е да ги организира и да осигури съвместимост между тях. Проектът има за задача да позволи на повечето устройства да използват различни версии на Easter egg-овете с минимални промени в кода им.</string>
     <string name="pref_title_icon_shape_override">Форма на иконите</string>
     <string name="pref_title_language">Език</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Нулиране</string>
     <string name="toast_restore_defaults_success">Настройките са възстановени по подразбиране. Приложението ще се рестартира.</string>
     <string name="pref_title_ui_style">Стил на интерфейса</string>
-    <string name="pref_title_haze_blur">Полупрозрачно замъгляване</string>
-    <string name="pref_summary_haze_blur">Замъгляване на съдържанието зад лентите и наслагванията на цял екран. Може да повлияе на производителността на някои устройства.</string>
+    <string name="pref_title_liquid_glass">Полупрозрачно замъгляване</string>
+    <string name="pref_summary_liquid_glass">Замъгляване на съдържанието зад лентите и наслагванията на цял екран. Може да повлияе на производителността на някои устройства.</string>
     <string name="pref_title_card_backdrop_blur">Замъглен фон на картата</string>
     <string name="pref_summary_card_backdrop_blur">Показване на замъглен фон с икона на великденско яйце върху картите на началния екран.</string>
     <string name="my_eggs_title">My eggs</string>

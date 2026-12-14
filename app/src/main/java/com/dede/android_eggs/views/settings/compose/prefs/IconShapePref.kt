@@ -12,9 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.runtime.Composable
@@ -26,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil.shapeSpecs
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.icon_shape.ShapeSpec
 import com.dede.android_eggs.icon_shape.toShape
 import com.dede.android_eggs.preferences.AppSettings
@@ -78,14 +77,12 @@ private fun ShapeItem(
     onClick: () -> Unit = {},
 ) {
     val shape = shapeSpec.toShape()
-    FilledTonalIconButton(
+    LiquidButton(
         shape = shape,
         onClick = onClick,
         modifier = modifier,
-        colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = if (isSelected) colorScheme.primaryContainer else colorScheme.surface,
-            contentColor = colorScheme.onSurface,
-        ),
+        surfaceColor = if (isSelected) colorScheme.primaryContainer else colorScheme.surface,
+        contentPadding = 0.dp,
     ) {
         val shapeColor = colorScheme.onSurfaceVariant
         when (shapeSpec) {

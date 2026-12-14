@@ -10,7 +10,6 @@ import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.RocketLaunch
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.android.launcher2.RocketLauncher
 import com.android.launcher2.RocketLauncherPrefUtil
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
+import com.dede.android_eggs.composable.liquid.LiquidButton
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefIntState
 import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
@@ -79,7 +79,7 @@ fun RocketLauncherPref() {
                 targetValue = if (isExpanded) 180f else 0f,
                 label = "Arrow"
             )
-            FilledTonalIconButton(
+            LiquidButton(
                 onClick = { expanded = !expanded },
                 modifier = Modifier
                     .focusRequester(expandFocusRequester)

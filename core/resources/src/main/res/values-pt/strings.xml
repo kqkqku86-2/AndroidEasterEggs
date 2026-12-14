@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Voltar</string>
     <string name="label_github">Código Fonte</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Tradução</string>
     <string name="label_beta">Descarregar Beta</string>
     <string name="label_timeline">Cronologia</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Estatísticas limpas</string>
     <string name="message_trypophobia_warning">Isto é um aviso para aqueles com &lt;b&gt;Tripofobia&lt;/b&gt; de que algumas imagens podem causar desconforto. Quer continuar?</string>
     <string name="label_settings">Configurações</string>
+    <string name="label_main_tab">Principal</string>
+    <string name="label_ui_effects">Efeitos da interface</string>
     <string name="label_project_desc">Este projeto contém o código completo de todos os Easter Eggs do Android, para organizar e garantir a compatibilidade com todos eles. O objetivo é permitir que a maioria dos dispositivos experimente diferentes versões dos Easter Eggs com o mínimo de modificações no código original.</string>
     <string name="pref_title_icon_shape_override">Forma do Ícone</string>
     <string name="pref_title_language">Idioma</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Reiniciar</string>
     <string name="toast_restore_defaults_success">As definições foram restauradas para os valores predefinidos. A aplicação será reiniciada.</string>
     <string name="pref_title_ui_style">Estilo da interface</string>
-    <string name="pref_title_haze_blur">Desfoque translúcido</string>
-    <string name="pref_summary_haze_blur">Desfoca o conteúdo atrás das barras da aplicação e sobreposições em ecrã inteiro. Pode afetar o desempenho em alguns dispositivos.</string>
+    <string name="pref_title_liquid_glass">Desfoque translúcido</string>
+    <string name="pref_summary_liquid_glass">Desfoca o conteúdo atrás das barras da aplicação e sobreposições em ecrã inteiro. Pode afetar o desempenho em alguns dispositivos.</string>
     <string name="pref_title_card_backdrop_blur">Fundo desfocado do cartão</string>
     <string name="pref_summary_card_backdrop_blur">Mostra um fundo desfocado do ícone do Easter egg nos cartões do ecrã inicial.</string>
     <string name="my_eggs_title">My eggs</string>

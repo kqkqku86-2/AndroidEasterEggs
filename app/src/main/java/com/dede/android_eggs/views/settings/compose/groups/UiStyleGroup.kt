@@ -4,7 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Gradient
-import androidx.compose.material3.Slider
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.composable.liquid.LiquidSlider
 import com.dede.android_eggs.settings_state.rememberPrefBoolState
 import com.dede.android_eggs.settings_state.rememberPrefIntState
 import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
@@ -31,7 +31,7 @@ import com.dede.android_eggs.resources.R as StringsR
 @Preview
 @Composable
 fun UiStyleGroup() {
-    var hazeBlur by rememberPrefBoolState(AppSettings.hazeBlur)
+    var liquidGlassEnabled by rememberPrefBoolState(AppSettings.liquidGlassEnabled)
     var cardBackdropBlur by rememberPrefBoolState(AppSettings.eggItemBackdropBlur)
     val glassTransparency = rememberPrefIntState(AppSettings.glassTransparency)
     val glassBlurRadius = rememberPrefIntState(AppSettings.glassBlurRadius)
@@ -43,11 +43,11 @@ fun UiStyleGroup() {
         SwitchOption(
             shape = OptionShapes.firstShape(),
             leadingIcon = imageVectorIconBlock(imageVector = Icons.Rounded.BlurOn),
-            title = stringResource(StringsR.string.pref_title_haze_blur),
-            desc = stringResource(StringsR.string.pref_summary_haze_blur),
-            checked = hazeBlur,
+            title = stringResource(StringsR.string.pref_title_liquid_glass),
+            desc = stringResource(StringsR.string.pref_summary_liquid_glass),
+            checked = liquidGlassEnabled,
             onCheckedChange = {
-                hazeBlur = it
+                liquidGlassEnabled = it
             },
         )
         SettingPref(
@@ -60,7 +60,7 @@ fun UiStyleGroup() {
             desc = stringResource(StringsR.string.pref_summary_glass_transparency),
             interactive = false,
         ) {
-            Slider(
+            LiquidSlider(
                 value = glassTransparency.intValue.coerceIn(0, 90).toFloat(),
                 onValueChange = { glassTransparency.intValue = it.roundToInt() },
                 valueRange = 0f..90f,
@@ -78,7 +78,7 @@ fun UiStyleGroup() {
             desc = stringResource(StringsR.string.pref_summary_glass_blur_radius),
             interactive = false,
         ) {
-            Slider(
+            LiquidSlider(
                 value = glassBlurRadius.intValue.coerceIn(0, 48).toFloat(),
                 onValueChange = { glassBlurRadius.intValue = it.roundToInt() },
                 valueRange = 0f..48f,

@@ -24,7 +24,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.liquidGlassSurface
+import com.dede.android_eggs.composable.appbar.LiquidScaffoldDefaults.liquidGlassSurface
 
 @Composable
 fun SettingPref(

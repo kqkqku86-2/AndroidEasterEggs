@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Vissza</string>
     <string name="label_github">Forráskód</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Fordítás</string>
     <string name="label_beta">Szerezze be a Bétát</string>
     <string name="label_timeline">Idővonal</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statisztikák törölve</string>
     <string name="message_trypophobia_warning">Ez figyelmeztetés a &lt;b&gt;Trypophobiában&lt;/b&gt; szenvedők számára, hogy egyes képek kényelmetlenséget okozhatnak. Akarod folytatni?</string>
     <string name="label_settings">Beállítások</string>
+    <string name="label_main_tab">Fő</string>
+    <string name="label_ui_effects">UI-effektek</string>
     <string name="label_project_desc">A projekt tartalmazza az Easter eggs rendszer teljes kódját, melynek célja a rendszertojás rendszerezés és kompatibilitás, hogy a legtöbb eszköz megtapasztalhassa a húsvéti tojások különböző verzióit, és ne végezzen túl sok módosítást a rendszertojás kódon. Egyes verziók a rendszer új funkcióit használják, az alacsonyabb verziók pedig csak bizonyos funkciókat.</string>
     <string name="pref_title_icon_shape_override">Ikon alakja</string>
     <string name="pref_title_language">Nyelv</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Visszaállítás</string>
     <string name="toast_restore_defaults_success">A beállítások visszaállítva az alapértelmezett értékekre. Az alkalmazás újraindul.</string>
     <string name="pref_title_ui_style">Felület stílusa</string>
-    <string name="pref_title_haze_blur">Áttetsző elmosás</string>
-    <string name="pref_summary_haze_blur">Elhomályosítja az alkalmazássávok és a teljes képernyős fedvények mögötti tartalmat. Egyes eszközökön befolyásolhatja a teljesítményt.</string>
+    <string name="pref_title_liquid_glass">Áttetsző elmosás</string>
+    <string name="pref_summary_liquid_glass">Elhomályosítja az alkalmazássávok és a teljes képernyős fedvények mögötti tartalmat. Egyes eszközökön befolyásolhatja a teljesítményt.</string>
     <string name="pref_title_card_backdrop_blur">Elmosott kártyaháttér</string>
     <string name="pref_summary_card_backdrop_blur">Elmosott húsvéti tojás ikonhátteret jelenít meg a kezdőképernyő kártyáin.</string>
     <string name="my_eggs_title">My eggs</string>

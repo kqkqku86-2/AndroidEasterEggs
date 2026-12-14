@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Indietro</string>
     <string name="label_github">Codice sorgente</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Traduzione</string>
     <string name="label_beta">Ottieni versione Beta</string>
     <string name="label_timeline">Cronologia</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistiche cancellate</string>
     <string name="message_trypophobia_warning">Questo è un avvertimento per coloro che soffrono di &lt;b&gt;Tripofobia&lt;/b&gt;. Alcune immagini possono causare disagio. Vuoi continuare?</string>
     <string name="label_settings">Impostazioni</string>
+    <string name="label_main_tab">Principale</string>
+    <string name="label_ui_effects">Effetti UI</string>
     <string name="label_project_desc">Il progetto contiene l\'intero codice del sistema di Easter Eggs con lo scopo di organizzare e di essere compatibile con diverse versioni del sistema. Ciò garantisce che la maggior parte dei dispositivi possa sperimentare versioni diverse di Easter Eggs senza richiedere modifiche eccessive al codice del sistema. Alcune versioni utilizzano nuove funzionalità del sistema, mentre le versioni precedenti possono accedere solo ad alcune delle funzioni.</string>
     <string name="pref_title_icon_shape_override">Forma dell\'icona</string>
     <string name="pref_title_language">Lingua</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Reimposta</string>
     <string name="toast_restore_defaults_success">Impostazioni ripristinate ai valori predefiniti. L\'app verrà riavviata.</string>
     <string name="pref_title_ui_style">Stile interfaccia</string>
-    <string name="pref_title_haze_blur">Sfocatura traslucida</string>
-    <string name="pref_summary_haze_blur">Sfoca il contenuto dietro le barre e le sovrapposizioni a schermo intero. Può influire sulle prestazioni su alcuni dispositivi.</string>
+    <string name="pref_title_liquid_glass">Sfocatura traslucida</string>
+    <string name="pref_summary_liquid_glass">Sfoca il contenuto dietro le barre e le sovrapposizioni a schermo intero. Può influire sulle prestazioni su alcuni dispositivi.</string>
     <string name="pref_title_card_backdrop_blur">Sfondo sfocato della scheda</string>
     <string name="pref_summary_card_backdrop_blur">Mostra uno sfondo sfocato dell\'icona Easter egg sulle schede della schermata iniziale.</string>
     <string name="my_eggs_title">My eggs</string>

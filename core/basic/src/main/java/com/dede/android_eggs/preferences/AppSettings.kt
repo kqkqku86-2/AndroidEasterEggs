@@ -59,9 +59,9 @@ object AppSettings {
     val retainInRecents = PrefKey.boolean("key_retain_in_recents", false)
 
     /**
-     * Real-time glassmorphic Haze blur on app bars, bottom bars, and full-screen overlays.
+     * Real-time Liquid Glass surfaces and blur effects.
      */
-    val hazeBlur = PrefKey.boolean("pref_key_haze_blur", true)
+    val liquidGlassEnabled = PrefKey.boolean("pref_key_haze_blur", true)
     val glassTransparency = PrefKey.int("pref_key_glass_transparency", 65)
     val glassBlurRadius = PrefKey.int("pref_key_glass_blur_radius", 24)
 
@@ -147,7 +147,7 @@ object AppSettings {
         iconShape,
         iconVisualEffects,
         retainInRecents,
-        hazeBlur,
+        liquidGlassEnabled,
         glassTransparency,
         glassBlurRadius,
         highestEggCount,

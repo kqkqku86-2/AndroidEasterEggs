@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">返回</string>
     <string name="label_github">原始碼</string>
+    <string name="label_fork">分叉</string>
     <string name="label_translation">翻譯</string>
     <string name="label_beta">下載 Beta 版</string>
     <string name="label_timeline">時間線</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">統計已清除</string>
     <string name="message_trypophobia_warning">警告：部分畫面可能會讓有&lt;b&gt;密集恐懼症&lt;/b&gt;的人感到不適。要繼續嗎？</string>
     <string name="label_settings">設定</string>
+    <string name="label_main_tab">主要</string>
+    <string name="label_ui_effects">UI 效果</string>
     <string name="label_project_desc">本專案包含了系統彩蛋的完整程式碼，旨在對系統彩蛋的整理和相容，以保證大多數裝置可以體驗到不同版本的彩蛋，不會對系統彩蛋程式碼做過多修改。</string>
     <string name="pref_title_icon_shape_override">圖示形狀</string>
     <string name="pref_title_language">語言</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">重設</string>
     <string name="toast_restore_defaults_success">設定已還原為預設值。應用程式將重新啟動。</string>
     <string name="pref_title_ui_style">介面樣式</string>
-    <string name="pref_title_haze_blur">毛玻璃模糊效果</string>
-    <string name="pref_summary_haze_blur">模糊頂欄、底欄與全螢幕浮層後方的內容，在部分裝置上可能影響效能</string>
+    <string name="pref_title_liquid_glass">毛玻璃模糊效果</string>
+    <string name="pref_summary_liquid_glass">模糊頂欄、底欄與全螢幕浮層後方的內容，在部分裝置上可能影響效能</string>
     <string name="pref_title_card_backdrop_blur">卡片模糊背景</string>
     <string name="pref_summary_card_backdrop_blur">在首頁彩蛋卡片右側顯示模糊漸層的圖示背景</string>
     <string name="my_eggs_title">我的彩蛋</string>

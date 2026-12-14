@@ -47,7 +47,7 @@ import com.dede.android_eggs.cat_editor.util.rememberPrintCatAction
 import com.dede.android_eggs.cat_editor.util.rememberSaveCatAction
 import com.dede.android_eggs.color_picker.ColorPickerDialog
 import com.dede.android_eggs.color_picker.ColorPickerUtilities
-import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.appbar.LiquidScaffold
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
 import com.dede.android_eggs.navigation.ResultEffect
@@ -195,7 +195,7 @@ internal fun CatEditorScreen(
     val saveCatAction = rememberSaveCatAction(catName, captureController)
     val printCatAction = rememberPrintCatAction(catName, captureController)
 
-    HazeScaffold(
+    LiquidScaffold(
         title = stringResource(StringR.string.cat_editor),
         subtitle = stringResource(R.string.label_cat_seed, catSeed),
         onBackClick = navigator::goBack,

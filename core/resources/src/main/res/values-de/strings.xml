@@ -6,6 +6,7 @@
     <string name="char_en_dash">-</string>
     <string name="label_back">Zurück</string>
     <string name="label_github">Quellcode</string>
+    <string name="label_fork">Fork</string>
     <string name="label_translation">Übersetzen</string>
     <string name="label_beta">Laden Sie die Beta-Version herunter</string>
     <string name="label_timeline">Zeitleiste</string>
@@ -40,6 +41,8 @@
     <string name="egg_stats_cleared">Statistiken gelöscht</string>
     <string name="message_trypophobia_warning">Dies ist eine Warnung für Personen mit einer &lt;b&gt;Trypophobie&lt;/b&gt; , dass einige Bilder Unbehagen verursachen können. Möchtest du fortfahren?</string>
     <string name="label_settings">Einstellungen</string>
+    <string name="label_main_tab">Haupt</string>
+    <string name="label_ui_effects">UI-Effekte</string>
     <string name="label_project_desc">Das Projekt enthält den vollständigen Code der Android-Easter Eggs. Ziel ist eine Kompatibilität aller Easter Eggs herzustellen, um sicherzustellen, dass die meisten Geräte verschiedene Versionen von Easter Eggs ausführen können, Ziel ist es außerdem, nicht zu viele Änderungen am Easter Egg Code vornehmen. Einige Easter Eggs nutzen funktionen von neueren Android-Versionen und können daher evtl. nicht auf allen Android-Versionen korrekt ausgeführt werden.</string>
     <string name="pref_title_icon_shape_override">Symbolform</string>
     <string name="pref_title_language">Sprache</string>
@@ -131,8 +134,8 @@
     <string name="action_confirm_restore_defaults">Zurücksetzen</string>
     <string name="toast_restore_defaults_success">Einstellungen auf Standardwerte zurückgesetzt. Die App wird neu gestartet.</string>
     <string name="pref_title_ui_style">Oberflächenstil</string>
-    <string name="pref_title_haze_blur">Transluzente Unschärfe</string>
-    <string name="pref_summary_haze_blur">Inhalte hinter App-Leisten und Vollbild-Overlays weichzeichnen. Kann auf manchen Geräten die Leistung beeinträchtigen.</string>
+    <string name="pref_title_liquid_glass">Transluzente Unschärfe</string>
+    <string name="pref_summary_liquid_glass">Inhalte hinter App-Leisten und Vollbild-Overlays weichzeichnen. Kann auf manchen Geräten die Leistung beeinträchtigen.</string>
     <string name="pref_title_card_backdrop_blur">Weichgezeichneter Kartenhintergrund</string>
     <string name="pref_summary_card_backdrop_blur">Weichgezeichneten Symbol-Hintergrund des Easter Eggs auf den Startseitenkarten anzeigen.</string>
     <string name="my_eggs_title">My eggs</string>
