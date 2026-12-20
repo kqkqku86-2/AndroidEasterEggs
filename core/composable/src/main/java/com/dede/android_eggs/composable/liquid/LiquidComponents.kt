@@ -20,7 +20,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.RectangleShape
-import com.kyant.backdrop.shapes.RoundedRectangularShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -339,7 +338,7 @@ private fun Modifier.liquidSurface(
         )
     }
     val glassColor = surfaceColor ?: MaterialTheme.colorScheme.surface
-    val supportsLens = safeShape is CornerBasedShape || safeShape is RoundedRectangularShape
+    val supportsLens = safeShape is CornerBasedShape
     return drawBackdrop(
         backdrop = backdrop,
         shape = { safeShape },
