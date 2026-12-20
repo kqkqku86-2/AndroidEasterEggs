@@ -2,10 +2,12 @@
 
 package com.dede.android_eggs.composable.appbar
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
@@ -28,6 +30,7 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
+import com.kyant.backdrop.shapes.RoundedRectangularShape
 
 @Composable
 fun LiquidScaffold(
@@ -117,14 +120,18 @@ object LiquidScaffoldDefaults {
         if (!LocalLiquidGlassEnabled.current || backdrop == null) {
             return this
         }
+        val safeShape = if (shape === RectangleShape) RoundedCornerShape(0.dp) else shape
+        val supportsLens = safeShape is CornerBasedShape || safeShape is RoundedRectangularShape
         val blurRadius = LocalLiquidGlassBlurRadius.current
         return drawBackdrop(
             backdrop = backdrop,
-            shape = { shape },
+            shape = { safeShape },
             effects = {
                 vibrancy()
                 blur(blurRadius.toPx())
-                lens(12.dp.toPx(), 24.dp.toPx())
+                if (supportsLens) {
+                    lens(12.dp.toPx(), 24.dp.toPx())
+                }
             },
             onDrawSurface = { drawRect(color.copy(alpha = 0.08f)) },
         )
@@ -133,7 +140,7 @@ object LiquidScaffoldDefaults {
     @Composable
     fun Modifier.liquidGlassAppBar(): Modifier {
         return liquidGlassSurface(
-            shape = RectangleShape,
+            shape = RoundedCornerShape(0.dp),
             color = MaterialTheme.colorScheme.surface,
         )
     }
@@ -141,7 +148,7 @@ object LiquidScaffoldDefaults {
     @Composable
     fun Modifier.liquidGlassBottomBar(): Modifier {
         return liquidGlassSurface(
-            shape = RectangleShape,
+            shape = RoundedCornerShape(0.dp),
             color = MaterialTheme.colorScheme.surface,
         )
     }
@@ -158,7 +165,7 @@ object LiquidScaffoldDefaults {
         val blurRadius = LocalLiquidGlassBlurRadius.current
         return drawBackdrop(
             backdrop = backdrop,
-            shape = { RectangleShape },
+            shape = { RoundedCornerShape(0.dp) },
             effects = {
                 vibrancy()
                 blur(blurRadius.toPx())
