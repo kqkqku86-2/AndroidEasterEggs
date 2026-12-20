@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.RectangleShape
+import com.kyant.backdrop.shapes.RoundedRectangularShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -323,20 +327,28 @@ private fun Modifier.liquidSurface(
     shape: Shape,
     surfaceColor: Color? = null,
 ): Modifier {
+    val safeShape = if (shape === RectangleShape) {
+        RoundedCornerShape(0.dp)
+    } else {
+        shape
+    }
     if (backdrop == null) {
         return background(
             surfaceColor ?: MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-            shape,
+            safeShape,
         )
     }
     val glassColor = surfaceColor ?: MaterialTheme.colorScheme.surface
+    val supportsLens = safeShape is CornerBasedShape || safeShape is RoundedRectangularShape
     return drawBackdrop(
         backdrop = backdrop,
-        shape = { shape },
+        shape = { safeShape },
         effects = {
             vibrancy()
             blur(8.dp.toPx())
-            lens(12.dp.toPx(), 24.dp.toPx())
+            if (supportsLens) {
+                lens(12.dp.toPx(), 24.dp.toPx())
+            }
         },
         onDrawSurface = {
             drawRect(glassColor.copy(alpha = 0.22f))
