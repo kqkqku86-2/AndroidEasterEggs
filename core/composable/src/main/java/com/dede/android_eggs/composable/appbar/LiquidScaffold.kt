@@ -30,7 +30,6 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
-import com.kyant.backdrop.shapes.RoundedRectangularShape
 
 @Composable
 fun LiquidScaffold(
@@ -121,7 +120,7 @@ object LiquidScaffoldDefaults {
             return this
         }
         val safeShape = if (shape === RectangleShape) RoundedCornerShape(0.dp) else shape
-        val supportsLens = safeShape is CornerBasedShape || safeShape is RoundedRectangularShape
+        val supportsLens = safeShape is CornerBasedShape
         val blurRadius = LocalLiquidGlassBlurRadius.current
         return drawBackdrop(
             backdrop = backdrop,
